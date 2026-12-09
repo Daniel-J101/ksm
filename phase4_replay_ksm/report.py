@@ -38,6 +38,8 @@ def main():
     for f in sorted(glob.glob(os.path.join(HERE, "results", "*.json")), key=lambda f: f[-20:]):
         r = json.load(open(f))
         s = r["summary"]
+        if "@" in s["tag"]:                              # run_sweep.sh runs: see sweep_report.py
+            continue
         if a.tag is not None and s["tag"] != a.tag:
             continue
         reps = by[s["cohort"], s["tag"]][s["config"]]

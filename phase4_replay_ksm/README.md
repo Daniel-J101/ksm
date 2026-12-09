@@ -17,6 +17,13 @@ $R2E_DIR/.venv/bin/python report.py --tag fresh1209               # print one ta
 sudo -E python3 replay.py --template-dir $T --cohort ../traces/aiohttp/f0d74880deec/rollout --config ksm --rep 0
 ```
 
+Scan-rate sweep (6 settings + KSM off, 3 reps, ~70 min; safe to re-run, finished runs are skipped):
+
+```bash
+sudo -E bash run_sweep.sh $T ../traces/aiohttp/f0d74880deec
+$R2E_DIR/.venv/bin/python sweep_report.py                         # -> results/sweep-scanrate.{md,png}
+```
+
 Runs with different `TAG`s are never mixed: `report.py` gives each cohort + tag its own
 row and plot. `replay.py` refuses traces that were not recorded for the given template.
 
@@ -33,8 +40,8 @@ row and plot. `replay.py` refuses traces that were not recorded for the given te
     pinned to NUMA node 0.
   - **NoComp:** `ksm_ctl.sh off`.
   - **KSM:** `ksm_ctl.sh on` (`pages_to_scan=10000`, `sleep_millisecs=20`,
-    `merge_across_nodes=1`, `use_zero_pages=0`). This aggressive scan rate gives
-    roughly an upper bound on what KSM can find.
+    `merge_across_nodes=1`, `use_zero_pages=0`). This is an aggressive scan rate;
+    see the scan-rate sweep below for slower ones.
   - Runs are interleaved NoComp/KSM within each repetition.
 - **What KSM scans** (verified 2026-11-19 via `/proc/<serve>/smaps` VmFlags `mg`):
   - Only each sandbox's **guest-RAM mapping**: a `MAP_PRIVATE` view of the template
@@ -128,6 +135,96 @@ passed first (0 diffs vs docker).
 - So the ± above is replay noise on one template only. It does not include
   template-to-template variation. Compare NoComp and KSM only on the same template build.
 
-Caveats: one small task (aiohttp, short trajectories, ~80 s); KSM at an aggressive
-scan rate; a single NUMA node. Next: scan-rate sensitivity, §6.5-style similarity
-analysis (how much of what KSM misses is near-duplicate), and the 10-repo collection.
+## Scan-rate sweep (2026-12-09)
+
+`run_sweep.sh`, aiohttp#0, the fresh node and template build of the rerun above. 3 reps;
+each setting is paired with the KSM-off run of the same rep. All exit codes match (12 243 commands).
+Full table: [`results/sweep-scanrate.md`](results/sweep-scanrate.md).
+
+| pages × sleep | max rate (MiB/s) | **S Rollout** | **S GAF** | ksmd, cores (Rollout / GAF) | Rollout cmd median (ms) |
+|---|---|---|---|---|---|
+| KSM off | 0 | – | – | 0 | 132.8 |
+| 100 × 200 ms (this image's boot setting) | 2 | −0.2 ± 0.2 % | 0.0 ± 0.0 % | 0.001 / 0.001 | 133.8 |
+| 100 × 20 ms (kernel default) | 20 | 0.4 ± 0.9 % | 1.8 ± 0.1 % | 0.011 / 0.021 | 133.8 |
+| 300 × 20 ms | 59 | 3.5 ± 0.7 % | 2.7 ± 0.1 % | 0.055 / 0.082 | 135.2 |
+| 1000 × 20 ms | 195 | 7.2 ± 0.7 % | 3.5 ± 0.3 % | 0.21 / 0.22 | 142.2 |
+| 3000 × 20 ms | 586 | 9.0 ± 0.2 % | 4.1 ± 0.2 % | 0.44 / 0.43 | 149.5 |
+| 10000 × 20 ms (pilot setting) | 1953 | 10.4 ± 0.1 % | 4.5 ± 0.3 % | 0.58 / 0.55 | 157.3 |
+
+![scan-rate sweep](results/sweep-scanrate.png)
+
+- **At stock settings KSM saves almost nothing here.** ksmd only completes 1 to 6 full
+  scans of the 16 Rollout sandboxes in 80 s, and it needs at least two to merge a page.
+- **Rollout needs faster scanning than GAF** because there is more memory to cover: at
+  the kernel default it saves less than GAF, at the pilot setting more than twice as much.
+- **Diminishing returns.** 1000 × 20 ms gets about 70% of the pilot setting's Rollout
+  saving (78% for GAF) for under 40% of the ksmd CPU, with +7% median command time instead of +18%.
+- **The saving is still rising at the fastest setting** (Rollout 9.0 → 10.4 %), so the pilot
+  number is the best measured, not KSM's ceiling (see the similarity section: smart_scan holds it back).
+- End-to-end slowdown is at most 1.4% at every setting.
+- These are ~80 s trajectories. Longer-lived sandboxes give a slow ksmd more time, so the
+  rate needed should drop; not tested.
+
+## Page similarity: what can KSM merge at best? (2026-12-09)
+
+`similarity_capture.py` replays a cohort with KSM off and copies every sandbox's private
+pages every 5 s (and at 25/50/75/100 % of each sandbox's own commands).
+`similarity_analyze.py` then counts duplicates and near-duplicates offline. aiohttp#0,
+same node and template build as the sweep, 3 replays per cohort, all exit codes match. Dumped pages
+agree with the kernel's count to within 3 MiB. Full tables: [`results/similarity.md`](results/similarity.md).
+
+```bash
+sudo -E $R2E_DIR/.venv/bin/python similarity_capture.py --template-dir $T --cohort ../traces/aiohttp/f0d74880deec/rollout  # also gaf, --rep 1, 2
+$R2E_DIR/.venv/bin/python similarity_analyze.py                   # ~2 min -> results/similarity.{md,json,png}
+sudo -E SMART_SCAN=0 $R2E_DIR/.venv/bin/python similarity_capture.py ... --ksm-check 30   # does ksmd reach the ceiling?
+```
+Dumps go to `/mnt/data/pagedumps` (59 GB for all six; safe to delete, the capture can be rerun).
+
+| % of private memory, averaged over the replay | Rollout | GAF |
+|---|---|---|
+| **identical pages: KSM's ceiling** | **16.8 ± 0.1** | **7.6 ± 0.0** |
+| merged by KSM in the sweep (10000 × 20 ms, smart_scan on) | 9.8 ± 0.2 | 4.4 ± 0.1 |
+| zlib on each page alone | 73.3 | 73.2 |
+| XOR with the template page, then zlib | 57.9 | 57.6 |
+| merge identical pages, then the better of those two | 80.0 | 77.5 |
+
+![page similarity](results/similarity.png)
+
+The solid and dashed lines come from different runs, matched by share of the replay completed, so they can
+cross slightly near the end, when sandboxes exit.
+
+**`smart_scan` keeps KSM from reaching its ceiling.** `--ksm-check 30` freezes the replay at
+30 s with KSM on, waits 30 s, then counts duplicates in that same memory (one run each):
+
+| 10000 × 20 ms | identical pages | merged, smart_scan = 1 (kernel default; every run so far) | merged, smart_scan = 0 |
+|---|---|---|---|
+| Rollout | 17.2 % | 14.5 % after 30 s frozen (9.5 % when frozen) | **17.2 %** (14.1 % when frozen) |
+| GAF | 7.7 % | 4.9 % (4.2 %) | **7.7 %** (7.1 %) |
+
+- With smart_scan off, KSM merges exactly the pages we count, so the ceiling is right.
+- With it on, KSM stops short even after 80–300 more scans of frozen memory. smart_scan makes ksmd
+  skip pages that did not merge on earlier scans; why some duplicates stay unmerged for good
+  was not traced.
+- So **the 10.4 % / 4.5 % above are smart_scan = 1 results.** The time-averaged saving with
+  it off, and its CPU cost (fewer, longer scans), are not measured yet.
+
+Other readings:
+- **Duplicates fade as agents diverge:** Rollout's ceiling falls from 22.7 % of private memory at
+  25 % progress to 13.5 % at completion.
+- **More siblings help, with diminishing returns:** Rollout 3.2 % (1 sandbox), 8.3 % (2), 11.2 % (4),
+  15.4 % (8), 17.8 % (16).
+- **Most private memory is new data, not edited template pages:** 67 % of pages differ from their
+  template page in more than 1 KiB; 23 % differ in 1–64 bytes. So the template helps
+  less here than compressing each page alone.
+- The compression rows are space bounds: no metadata, no CPU or fault cost. Cohort
+  dictionaries (the paper's other codec) were not tried.
+
+**The paper's 76–96 % (§6.5) is not reproduced.** It reports the share of Rollout pages whose content matches
+siblings at the same address. Over private pages we get 17 % → 9 % (25 % → 100 % progress); over
+all guest pages, 98.8 % → 97.6 %, because most are still shared. The paper does not say which
+pages it counts. Its figure is therefore no evidence that KSM should save 76–96 %.
+
+## Caveats and next
+
+One small task (aiohttp, short trajectories, ~80 s); a single NUMA node. Next: rerun
+the matrix and sweep with smart_scan off, then the 10-repo collection.

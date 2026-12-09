@@ -85,6 +85,7 @@ replay them. It needs the same template: same R2E task. `replay.py` checks this
 | Thing | Where | In git? | If lost |
 |---|---|---|---|
 | scripts, patches, docs, compact traces, Phase 1/2/4 results | `ksm/` | yes | — |
+| page dumps (59 GB) | `/mnt/data/pagedumps` | no | rerun `similarity_capture.py` (~2 min each); results are in git |
 | Zeroboot checkout + build | `~/zeroboot` | no | `zeroboot-pin/setup_zeroboot.sh` |
 | R2E task templates (rootfs, 3 GiB snapshot) | `/mnt/data/templates/<repo>/<commit12>/` | no | `20_build_r2e_template.py` (~3 min each) |
 | **full traces** (agent thoughts, all observations, LLM calls, logs) | `/mnt/data/traces/...*.full.json.gz` | **no** | **re-recording costs money and gives different trajectories**. Compact traces are enough to replay. Full ones are for analysis (6 MB for the pilot). |
@@ -165,10 +166,16 @@ Details are in each phase's README; here's why things are the way they are.
 - `M(t) = serve Anonymous − baseline − pages_sharing × 4 KiB` (validated in the
   1b gate). NoComp and KSM both run with mergeable mappings; only ksmd differs.
 - KSM pilot knobs are **aggressive** (10 000 pages / 20 ms = 100× the kernel
-  default; 1000× this image's boot setting) → an upper bound. ksmd ran ~460 full
+  default; 1000× this image's boot setting) → the best saving
+  measured, not a ceiling: in the scan-rate sweep S was still rising there, and was ≈ 0 at the boot
+  setting and 0.4% (Rollout) / 1.8% (GAF) at the kernel default. ksmd ran ~460 full
   scans per 80 s Rollout run. It slows tool execution (median command +17%
   Rollout / +9% GAF) but barely the wall time (+1%), because agents are idle in
-  LLM think time most of the time. The scan-rate sweep is next.
+  LLM think time most of the time. Sweep table:
+  `phase4_replay_ksm/README.md`.
+- **All KSM results so far have `smart_scan=1` (kernel default), which leaves mergeable pages unmerged.** Identical
+  pages are 16.8% (Rollout) / 7.6% (GAF) of private memory; KSM merged 9.8% / 4.4%. With `SMART_SCAN=0` it
+  reached the full ceiling in a frozen-replay check. The saving with it off is not measured yet.
 
 ## Conventions
 
