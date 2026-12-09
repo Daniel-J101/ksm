@@ -42,6 +42,7 @@ from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 KSM_ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(KSM_ROOT, "phase2_sandbox"))
+from template_id import build_sha, template_id, trace_mismatches  # noqa: E402
 from zbsandbox import ZerobootRuntime  # noqa: E402
 
 KSMD = "/sys/kernel/mm/ksm"
@@ -146,11 +147,16 @@ def main():
         sys.exit("run as root: controls KSM, starts serve, reads its smaps")
 
     T = os.path.abspath(a.template_dir)
-    man = json.load(open(os.path.join(T, "manifest.json")))
+    man_path = os.path.join(T, "manifest.json")
+    man = json.load(open(man_path))
     traces = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(a.cohort, "*.json")))]
     if not traces:
         sys.exit(f"no traces in {a.cohort}")
-    tm = {t["meta"]["template_manifest_sha"] for t in traces}
+    for t in traces:
+        bad = trace_mismatches(t["meta"], man)
+        if bad:
+            sys.exit(f"trace {t['meta']['cohort']}#{t['meta']['k']} was not recorded for template {T}:\n  "
+                     + "\n  ".join(bad))
     cohort = traces[0]["meta"]["cohort"]
 
     serve = os.path.join(KSM_ROOT, "phase1_zeroboot_cow", "30_serve.sh")
@@ -218,7 +224,7 @@ def main():
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     os.makedirs(os.path.join(HERE, "results"), exist_ok=True)
     name = f"{cohort}-{a.config}{('-' + a.tag) if a.tag else ''}-r{a.rep}-{stamp}.json"
-    json.dump({"summary": summary, "template": T, "template_manifest_sha": sorted(tm),
+    json.dump({"summary": summary, "template": T, "template_id": template_id(man), "template_build_sha": build_sha(man_path),
                "template_mem_mib": man["mem_mib"], "numa_node": a.numa_node, "interval_s": a.interval,
                "ksm_status": knobs, "uname": os.uname().release, "trajectories": results, "series": series},
               open(os.path.join(HERE, "results", name), "w"), indent=1)

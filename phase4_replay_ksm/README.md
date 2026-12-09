@@ -12,9 +12,13 @@ source ../env.sh
 T=$TEMPLATES_DIR/aiohttp/f0d74880deec
 sudo -E bash run_matrix.sh $T ../traces/aiohttp/f0d74880deec      # 3 reps x {rollout,gaf} x {nocomp,ksm}, ~30 min
 $R2E_DIR/.venv/bin/python report.py                               # table -> results/summary.md, plots -> results/mt-*.png
+$R2E_DIR/.venv/bin/python report.py --tag fresh1209               # print one tag only, write nothing ('' = untagged)
 # one run:
 sudo -E python3 replay.py --template-dir $T --cohort ../traces/aiohttp/f0d74880deec/rollout --config ksm --rep 0
 ```
+
+Runs with different `TAG`s are never mixed: `report.py` gives each cohort + tag its own
+row and plot. `replay.py` refuses traces that were not recorded for the given template.
 
 ## Method
 
@@ -99,6 +103,30 @@ node-0 memory remotely). So these latencies are the **best case for KSM**: no
 sandbox ever read a merged page across the socket interconnect. A deployment
 spanning both sockets faces `merge_across_nodes=1` (remote reads of merged pages)
 vs `=0` (local, but one copy per node, so less saving). That's a planned experiment.
+
+### Rerun on a freshly provisioned node (2026-12-09)
+
+New node (same CPU model and host kernel), provisioned only from `ksm`, template
+rebuilt, same committed traces, 3 reps. Files are tagged `fresh1209`. The Phase 2 gate
+passed first (0 diffs vs docker).
+
+| cohort | run | M_avg NoComp (MiB) | M_avg KSM (MiB) | **S** | slowdown | exit codes match |
+|---|---|---|---|---|---|---|
+| Rollout | pilot | 679.7 ± 1.3 | 609.2 ± 4.4 | 10.4 ± 0.6 % | 1.011× | 2778/2778 |
+| Rollout | fresh | 764.4 ± 1.6 | 684.1 ± 0.4 | **10.5 ± 0.1 %** | 1.013× | 2778/2778 |
+| GAF | pilot | 207.0 ± 0.5 | 199.8 ± 0.7 | 3.5 ± 0.5 % | 1.008× | 720/720 |
+| GAF | fresh | 224.2 ± 0.2 | 214.1 ± 0.5 | **4.5 ± 0.1 %** | 1.007× | 720/720 |
+
+- **Reproduces:** Rollout S, slowdown, command latency, ksmd CPU (within 3%), exit codes.
+- **Does not reproduce within noise:** absolute memory (NoComp +12% Rollout, +8% GAF)
+  and, by about 1 point, GAF S.
+- The extra memory is zero at the start and grows as commands run (Rollout: +0.6
+  MiB/sandbox at 2 s, +7.8 at 40 s). Guest RAM size, content size and serve's baseline are
+  the same as in the pilot. **Cause not established.** Untested hypothesis: each template
+  build snapshots a different guest memory layout, which changes how many host pages the
+  same work dirties. Test: rebuild the template on one node and replay again.
+- So the ± above is replay noise on one template only. It does not include
+  template-to-template variation. Compare NoComp and KSM only on the same template build.
 
 Caveats: one small task (aiohttp, short trajectories, ~80 s); KSM at an aggressive
 scan rate; a single NUMA node. Next: scan-rate sensitivity, §6.5-style similarity

@@ -2,10 +2,14 @@
 """Aggregate Phase 4 replay results into a table (+ an M(t) plot if matplotlib exists).
 
   python3 report.py                       # all results/*.json
-  python3 report.py --tag ""              # only untagged (main) runs
+  python3 report.py --tag ""              # print only the untagged (pilot) runs; writes nothing
   $R2E_DIR/.venv/bin/python report.py     # same, plus results/mt-<cohort>.png
 
-Per cohort:
+Runs are grouped by cohort AND tag, so a tagged run (knob sweep, other node) is
+never paired with, or overwrites, a run with another tag. If one rep was run
+twice, the newest is used and the report says so.
+
+Per cohort and tag:
   M_avg (MiB)  time-averaged sandbox-owned memory, mean +- sd over reps
   S            KSM saving = 1 - M_avg(ksm)/M_avg(nocomp), per rep pair, mean +- sd
   slowdown     wall(ksm)/wall(nocomp), per rep pair
@@ -27,19 +31,27 @@ def ms(v):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", default=None, help="only runs with this tag ('' = untagged)")
+    ap.add_argument("--tag", default=None, help="only print runs with this tag ('' = untagged)")
     a = ap.parse_args()
-    runs = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(HERE, "results", "*.json")))]
-    runs = [r for r in runs if a.tag is None or r["summary"]["tag"] == a.tag]
-    by = defaultdict(lambda: defaultdict(dict))          # cohort -> config -> rep -> run
-    for r in runs:
+    by = defaultdict(lambda: defaultdict(dict))          # (cohort, tag) -> config -> rep -> run
+    # names end in the UTC stamp: sort on it so that the newest run of a rep wins
+    for f in sorted(glob.glob(os.path.join(HERE, "results", "*.json")), key=lambda f: f[-20:]):
+        r = json.load(open(f))
         s = r["summary"]
-        by[s["cohort"]][s["config"]][s["rep"]] = r
+        if a.tag is not None and s["tag"] != a.tag:
+            continue
+        reps = by[s["cohort"], s["tag"]][s["config"]]
+        if s["rep"] in reps:
+            print(f"NOTE: rep {s['rep']} was run more than once; using the newest: {os.path.basename(f)}")
+        reps[s["rep"]] = r
 
-    lines = ["| cohort | sandboxes | M_avg NoComp (MiB) | M_avg KSM (MiB) | **KSM saving S** | wall NoComp (s) | slowdown | ksmd CPU (s) | exit codes match | reps |",
-             "|---|---|---|---|---|---|---|---|---|---|"]
-    for cohort, cfg in sorted(by.items()):
+    lines = ["| cohort | tag | sandboxes | M_avg NoComp (MiB) | M_avg KSM (MiB) | **KSM saving S** | wall NoComp (s) | slowdown | ksmd CPU (s) | exit codes match | reps |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for (cohort, tag), cfg in sorted(by.items()):
         reps = sorted(set(cfg.get("nocomp", {})) & set(cfg.get("ksm", {})))
+        unpaired = sorted(set(cfg.get("nocomp", {})) ^ set(cfg.get("ksm", {})))
+        if unpaired:
+            print(f"NOTE: {cohort} tag={tag or '-'}: reps {unpaired} lack a nocomp/ksm partner; left out")
         if not reps:
             continue
         mn = [cfg["nocomp"][k]["summary"]["M_avg_MiB"] for k in reps]
@@ -51,10 +63,12 @@ def main():
         allr = [cfg[c][k]["summary"] for c in ("nocomp", "ksm") for k in reps]
         match = f"{sum(x['code_match'] for x in allr)}/{sum(x['cmds'] for x in allr)}"
         n = allr[0]["n_trajectories"]
-        lines.append(f"| {cohort} | {n} | {ms(mn)} | {ms(mk)} | **{ms(S)} %** | {ms(wn)} | "
+        lines.append(f"| {cohort} | {tag or '-'} | {n} | {ms(mn)} | {ms(mk)} | **{ms(S)} %** | {ms(wn)} | "
                      f"{st.mean(sl):.3f}× | {ms(cpu)} | {match} | {len(reps)} |")
     table = "\n".join(lines)
     print(table)
+    if a.tag is not None:
+        return                                           # partial view: keep the full summary and plots
     out = os.path.join(HERE, "results", "summary.md")
     open(out, "w").write(table + "\n")
     print(f"\nwrote {out}")
@@ -66,7 +80,7 @@ def main():
     except ImportError:
         print("(matplotlib not available: skipping plots)")
         return
-    for cohort, cfg in sorted(by.items()):
+    for (cohort, tag), cfg in sorted(by.items()):
         if 0 not in cfg.get("nocomp", {}) or 0 not in cfg.get("ksm", {}):
             continue
         fig, ax = plt.subplots(figsize=(7, 3.2))
@@ -76,13 +90,13 @@ def main():
                     label=f"{'NoComp' if c == 'nocomp' else 'KSM'} (avg {cfg[c][0]['summary']['M_avg_MiB']:.0f} MiB)")
         ax.set_xlabel("time since replay start (s)")
         ax.set_ylabel("sandbox-owned memory M(t), MiB")
-        ax.set_title(f"{cohort}, rep 0", fontsize=10)
+        ax.set_title(f"{cohort}{' ' + tag if tag else ''}, rep 0", fontsize=10)
         ax.grid(alpha=0.25)
         ax.legend(frameon=False, fontsize=8)
         for s in ("top", "right"):
             ax.spines[s].set_visible(False)
         fig.tight_layout()
-        p = os.path.join(HERE, "results", f"mt-{cohort}.png")
+        p = os.path.join(HERE, "results", f"mt-{cohort}{'-' + tag if tag else ''}.png")
         fig.savefig(p, dpi=130)
         print(f"wrote {p}")
 

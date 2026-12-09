@@ -26,6 +26,7 @@ Quick gate while iterating: `... 50_sandbox_gate.py <template> --n 2 --hold-min 
 | `agent/zbagent.c` | Guest PID 1. Template boot: copy the root fs into tmpfs, `pivot_root`, detach the disk (forks have no disk), mount proc/sys/dev/shm, quiet the kernel console, print `ZEROBOOT_TEMPLATE_READY`. Then serves the framed serial protocol documented at the top of the file. |
 | `10_image_to_rootfs.sh` | docker image (or `container:<id>`) → `rootfs.ext4` with `/zb-init`, `/zb-env` (image env; `ENV_PATH` overrides PATH), `/zb-config`; `manifest.json`. |
 | `20_build_r2e_template.py` | One R2E-Gym task → template under `$TEMPLATES_DIR/<repo>/<commit12>/`. Runs **R2E-Gym's own** `RepoEnv` (setup_env) + `add_commands` (file_editor, search, execute_bash, finish) in docker, exports that container, snapshots with guest RAM = content/0.9 + 1.5 GB. |
+| `template_id.py` | Template identity that survives rebuilds, and the trace ↔ template check used by Phases 3 and 4. |
 | `zbsandbox.py` | Client: `Sandbox` (create/exec/put/close) and `ZerobootRuntime`, which has the same `run()` / `run_tests()` / `copy_to_container()` behaviour as R2E's `DockerRuntime`. |
 | `50_sandbox_gate.py` | The Phase 2 gate: docker reference vs. one sandbox vs. N concurrent sandboxes held ≥ 10 min. |
 | `00_provision.sh` | Node prep for this phase (see root README table). |

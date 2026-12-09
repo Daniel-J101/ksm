@@ -1,0 +1,48 @@
+Loading snapshot from /tmp/zb-workdir-agent...
+  Memory: 512 MiB
+  CPU state loaded: RIP=0xffffffff819a220b, RSP=0xffffffff82203e28, CR3=0x38a0005
+  MSRs: 9 entries
+  CPUID: 34 entries from Firecracker snapshot
+
+=== Zeroboot Fork Benchmark ===
+
+  Pure mmap CoW (10000 iterations):
+    Min:       1.7 µs (0.002 ms)
+    Avg:       1.9 µs (0.002 ms)
+    P50:       1.8 µs (0.002 ms)
+    P95:       3.1 µs (0.003 ms)
+    P99:       5.1 µs (0.005 ms)
+    Max:      59.0 µs (0.059 ms)
+
+  Full fork (KVM + CoW + CPU restore) (1000 iterations):
+    Min:    2127.8 µs (2.128 ms)
+    Avg:    3001.5 µs (3.001 ms)
+    P50:    3182.5 µs (3.182 ms)
+    P95:    3203.2 µs (3.203 ms)
+    P99:    3287.6 µs (3.288 ms)
+    Max:    3331.5 µs (3.332 ms)
+
+Phase 3: Fork + execute 'echo hello' (100 iterations)...
+  Fork + exec echo (100/100 successful):
+    P50:     5.926 ms
+    P95:     5.991 ms
+    P99:     6.064 ms
+
+Phase 4: Concurrent fork test
+  10 concurrent: 29.2ms total, 2916.4µs/fork, RSS: 4.0MB (414.4KB/fork)
+  100 concurrent: 204.1ms total, 2041.1µs/fork, RSS: 9.7MB (99.7KB/fork)
+  1000 concurrent: 2909.7ms total, 2909.7µs/fork, RSS: 80.8MB (82.8KB/fork)
+
+Phase 5: Memory isolation test
+  PASS: Isolation verified (Fork B reads 0x0, not secret 0xdeadbeefcafebabe)
+  PASS: Bidirectional isolation OK
+
+=== Comparison Table ===
+| Metric               |     Zeroboot |          E2B | microsandbox |      Daytona |
+|----------------------|--------------|--------------|--------------|--------------|
+| Spawn latency p50    |     3.182ms |      ~150ms |      ~200ms |       ~27ms |
+| Spawn latency p99    |     3.288ms |      ~300ms |      ~400ms |       ~90ms |
+| Memory per sandbox   |      ~265KB |      ~128MB |       ~50MB |       ~50MB |
+| Max concurrent       |     1000+ |      ~100 |      ~100 |     ~1000 |
+
+Speedup vs Daytona: 8x faster

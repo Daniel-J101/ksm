@@ -61,8 +61,8 @@ $R2E_DIR/.venv/bin/python report.py                  # -> results/summary.md + p
 ```
 
 The traces in `traces/` are committed, so **another node can skip Phase 3** and
-replay them. It needs the same template: same R2E task. Each trace records the
-template's `manifest.json` hash for checking.
+replay them. It needs the same template: same R2E task. `replay.py` checks this
+(`phase2_sandbox/template_id.py`) and refuses traces recorded for another template.
 
 ## Layout
 

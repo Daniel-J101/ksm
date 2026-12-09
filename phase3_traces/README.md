@@ -58,7 +58,7 @@ The superseded probe is kept in `$DATA_DIR/traces/_superseded/`.
 
 | Path | What |
 |---|---|
-| `ksm/traces/<repo>/<commit12>/<mode>/<k>.json` | **compact trace** (committed; Phase 4's input): `meta` (model, temperature, role, task, template manifest hash, R2E commit, UTC time), `result` (exit reason, reward, steps, tokens, cost estimate), `setup` (what the template already contains), `replay` (per command: `think_time_ms_before`, `code`, `timeout`, `workdir`, recorded exit code, output length and hash), `llm_calls` |
+| `ksm/traces/<repo>/<commit12>/<mode>/<k>.json` | **compact trace** (committed; Phase 4's input): `meta` (model, temperature, role, task, template id (pilot traces: an old manifest hash that replay ignores), R2E commit, UTC time), `result` (exit reason, reward, steps, tokens, cost estimate), `setup` (what the template already contains), `replay` (per command: `think_time_ms_before`, `code`, `timeout`, `workdir`, recorded exit code, output length and hash), `llm_calls` |
 | `$DATA_DIR/traces/.../<k>.full.json.gz` | full R2E `Trajectory` (thoughts, actions, observations), every command's output, LLM calls |
 | `$DATA_DIR/traces/.../<k>.log` | the child's R2E log |
 

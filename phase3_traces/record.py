@@ -44,6 +44,9 @@ from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KSM = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(KSM, "phase2_sandbox"))
+from template_id import template_id  # noqa: E402
+
 R2E_DIR = os.environ.get("R2E_DIR", "/mnt/data/r2e/R2E-Gym")
 DATA_DIR = os.environ.get("DATA_DIR", "/mnt/data")
 KEY_FILE = os.path.expanduser(os.environ.get("DEEPSEEK_ENV_FILE",
@@ -220,7 +223,7 @@ def child(spec_path):
                  "model": MODEL, "served_models": sorted({x.get("served_model") or "?" for x in llm}),
                  "scaffold": "r2egym/fn_calling", "r2e_config": CONFIG, "r2e_llm_label": R2E_LLM_LABEL,
                  "r2e_commit": subprocess.check_output(["git", "-C", R2E_DIR, "rev-parse", "HEAD"], text=True).strip(),
-                 "task": spec["task"], "template_manifest_sha": spec["template_manifest_sha"],
+                 "task": spec["task"], "template_id": spec["template_id"],
                  "recorded_utc": datetime.fromtimestamp(t_run, timezone.utc).isoformat(timespec="seconds"),
                  "recorder": "ksm/phase3_traces/record.py"},
         "result": {"exit_reason": traj.exit_reason, "reward": reward, "n_steps": len(traj.trajectory_steps),
@@ -270,8 +273,7 @@ def main():
 
     key = load_key()
     T = os.path.abspath(a.template_dir)
-    man_raw = open(os.path.join(T, "manifest.json"), "rb").read()
-    man = json.loads(man_raw)
+    man = json.load(open(os.path.join(T, "manifest.json")))
     task = man["task"]
     cohort = f"{task['repo']}-{task['commit'][:12]}-{a.mode}"
     rel = os.path.join(task["repo"], task["commit"][:12], a.mode)
@@ -290,7 +292,7 @@ def main():
     os.makedirs(run_dir, exist_ok=True)
     for s in specs:
         s.update(mode=a.mode, cohort=cohort, task=task, task_json=os.path.join(T, "task.json"),
-                 template_manifest_sha=hashlib.sha256(man_raw).hexdigest()[:16],
+                 template_id=template_id(man),
                  max_steps=a.max_steps, max_steps_absolute=a.max_steps_absolute,
                  out_compact=os.path.join(KSM, "traces", rel, f"{s['k']:02d}.json"),
                  out_full=os.path.join(run_dir, f"{s['k']:02d}.full.json.gz"))

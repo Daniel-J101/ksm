@@ -1,0 +1,1632 @@
+{
+ "when_utc": "20261209-204600",
+ "template": "/mnt/data/templates/aiohttp/f0d74880deec",
+ "task": {
+  "repo": "aiohttp",
+  "repo_index": 0,
+  "dataset": "R2E-Gym/R2E-Gym-Lite",
+  "split": "train",
+  "dataset_row": 0,
+  "commit": "f0d74880deec8fcd982bce639c93c5e130d41198",
+  "docker_image": "namanjain12/aiohttp_final:f0d74880deec8fcd982bce639c93c5e130d41198"
+ },
+ "mem_mib": 3072,
+ "n": 16,
+ "hold_min": 10.0,
+ "gap_s": [
+  5.0,
+  40.0
+ ],
+ "serve_load_s": 5.3,
+ "pass": true,
+ "checks": [
+  {
+   "name": "docker reference: tests fail before fix, pass after",
+   "pass": true,
+   "detail": "0.0 -> 1.0"
+  },
+  {
+   "name": "single sandbox == docker on every step",
+   "pass": true,
+   "detail": "0 diffs"
+  },
+  {
+   "name": "16 concurrent sandboxes == docker on every step of every round",
+   "pass": true,
+   "detail": "0 diffs; rounds/sandbox [3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]"
+  },
+  {
+   "name": "each sandbox held >= 10.0 min",
+   "pass": true,
+   "detail": "13.5 min"
+  }
+ ],
+ "reference": [
+  {
+   "code": "Error: Exit code 1",
+   "tests": {
+    "TestUrlDispatcher.test_add_invalid_path": "PASSED",
+    "TestUrlDispatcher.test_add_route_invalid_method": "PASSED",
+    "TestUrlDispatcher.test_add_route_not_started_with_slash": "PASSED",
+    "TestUrlDispatcher.test_add_route_root": "PASSED",
+    "TestUrlDispatcher.test_add_route_simple": "PASSED",
+    "TestUrlDispatcher.test_add_route_with_invalid_re": "FAILED",
+    "TestUrlDispatcher.test_add_route_with_re": "PASSED",
+    "TestUrlDispatcher.test_add_route_with_re_and_slashes": "PASSED",
+    "TestUrlDispatcher.test_add_route_with_re_including_slashes": "PASSED",
+    "TestUrlDispatcher.test_add_route_with_re_not_match": "PASSED",
+    "TestUrlDispatcher.test_add_static": "PASSED",
+    "TestUrlDispatcher.test_add_url_escaping": "PASSED",
+    "TestUrlDispatcher.test_add_url_invalid1": "PASSED",
+    "TestUrlDispatcher.test_add_url_invalid2": "PASSED",
+    "TestUrlDispatcher.test_add_url_invalid3": "PASSED",
+    "TestUrlDispatcher.test_add_url_invalid4": "PASSED",
+    "TestUrlDispatcher.test_add_with_matchdict": "PASSED",
+    "TestUrlDispatcher.test_add_with_name": "PASSED",
+    "TestUrlDispatcher.test_add_with_tailing_slash": "PASSED",
+    "TestUrlDispatcher.test_any_method": "PASSED",
+    "TestUrlDispatcher.test_contains": "PASSED",
+    "TestUrlDispatcher.test_custom_expect_handler_dynamic": "PASSED",
+    "TestUrlDispatcher.test_custom_expect_handler_plain": "PASSED",
+    "TestUrlDispatcher.test_default_expect_handler": "PASSED",
+    "TestUrlDispatcher.test_double_add_url_with_the_same_name": "PASSED",
+    "TestUrlDispatcher.test_dynamic_match_non_ascii": "PASSED",
+    "TestUrlDispatcher.test_dynamic_match_two_part2": "PASSED",
+    "TestUrlDispatcher.test_dynamic_match_unquoted_path": "PASSED",
+    "TestUrlDispatcher.test_dynamic_match_with_static_part": "PASSED",
+    "TestUrlDispatcher.test_dynamic_not_match": "PASSED",
+    "TestUrlDispatcher.test_dynamic_repr": "PASSED",
+    "TestUrlDispatcher.test_dynamic_with_trailing_slash": "PASSED",
+    "TestUrlDispatcher.test_expect_handler_non_coroutine": "PASSED",
+    "TestUrlDispatcher.test_iter": "PASSED",
+    "TestUrlDispatcher.test_len": "PASSED",
+    "TestUrlDispatcher.test_match_second_result_in_table": "PASSED",
+    "TestUrlDispatcher.test_not_allowed_repr": "PASSED",
+    "TestUrlDispatcher.test_not_found_repr": "PASSED",
+    "TestUrlDispatcher.test_plain_not_match": "PASSED",
+    "TestUrlDispatcher.test_plain_repr": "PASSED",
+    "TestUrlDispatcher.test_raise_method_not_allowed": "PASSED",
+    "TestUrlDispatcher.test_raise_method_not_found": "PASSED",
+    "TestUrlDispatcher.test_register_route": "PASSED",
+    "TestUrlDispatcher.test_register_route_checks": "FAILED",
+    "TestUrlDispatcher.test_regular_match_info": "PASSED",
+    "TestUrlDispatcher.test_route_dynamic": "PASSED",
+    "TestUrlDispatcher.test_route_dynamic_with_regex": "PASSED",
+    "TestUrlDispatcher.test_route_dynamic_with_regex_spec": "PASSED",
+    "TestUrlDispatcher.test_route_dynamic_with_regex_spec_and_trailing_slash": "PASSED",
+    "TestUrlDispatcher.test_route_plain": "PASSED",
+    "TestUrlDispatcher.test_route_unknown_route_name": "PASSED",
+    "TestUrlDispatcher.test_route_with_qs": "PASSED",
+    "TestUrlDispatcher.test_routes_abc": "PASSED",
+    "TestUrlDispatcher.test_routes_view_contains": "PASSED",
+    "TestUrlDispatcher.test_routes_view_iter": "PASSED",
+    "TestUrlDispatcher.test_routes_view_len": "PASSED",
+    "TestUrlDispatcher.test_static_adds_slash": "PASSED",
+    "TestUrlDispatcher.test_static_dont_add_trailing_slash": "PASSED",
+    "TestUrlDispatcher.test_static_handle_again": "PASSED",
+    "TestUrlDispatcher.test_static_handle_eof": "PASSED",
+    "TestUrlDispatcher.test_static_handle_exception": "PASSED",
+    "TestUrlDispatcher.test_static_not_match": "PASSED",
+    "TestUrlDispatcher.test_static_repr": "PASSED",
+    "TestUrlDispatcher.test_system_route": "PASSED"
+   },
+   "reward": 0.0,
+   "step": "tests_before",
+   "secs": 2.752,
+   "out_len": 8492
+  },
+  {
+   "code": "0",
+   "text": "Here is a condensed view for file: /testbed/aiohttp/web_urldispatcher.py; [Note: Useful for understanding file structure in a concise manner. Please use specific view_range without concise cmd if you want to explore further into the relevant parts.]\n     1 import abc\n     2 import asyncio\n     3 \n     4 import keyword\n     5 import collections\n     6 import mimetypes\n     7 import re\n     8 import os\n     9 import inspect\n    10 \n    11 from collections.abc import Sized, Iterable, Container\n    12 from urllib.parse import urlencode, unquote\n    13 \n    14 from . import hdrs\n    15 from .abc import AbstractRouter, AbstractMatchInfo\n    16 from .protocol import HttpVersion11\n    17 from .web_exceptions import HTTPMethodNotAllowed, HTTPNotFound, HTTPNotModified\n    18 from .web_reqrep import StreamResponse\n    19 from .multidict import upstr\n    20 \n    21 \n    22 __all__ = ('UrlDispatcher', 'UrlMappingMatchInfo',\n    23            'Route', 'PlainRoute', 'DynamicRoute', 'StaticRoute')\n    24 \n    25 \n    26 class UrlMappingMatchInfo(dict, AbstractMatchInfo):\n    27 \n    28     def __init__(self, match_dict, route):\n    29         super().__init__(match_dict)\n    30         self._route = route\n    31 \n    32     @property\n    33     def handler(self):\n    34         return self._route.handler\n    35 \n    36     @property\n    37     def route(self):\n    38         return self._route\n    39 \n    40     def __repr__(self):\n    41         return \"<MatchInfo {}: {}>\".format(super().__repr__(), self._route)\n    42 \n    43 \n    44 @asyncio.coroutine\n    45 def _defaultExpectHandler(request):\n    46     \"\"\"Default handler for Except: 100-continue\"\"\"\n    47     if request.version == HttpVersion11:\n    48         request.transport.write(b\"HTTP/1.1 100 Continue\\r\\n\\r\\n\")\n    49 \n    50 \n    51 class Route(metaclass=abc.ABCMeta):\n    52 \n    53     def __init__(self, method, handler, name, *, expect_handler=None):\n    54 ... eliding lines 54-62 ...\n    63 \n    64     @property\n    65     def method(self):\n    66         return self._method\n    67 \n    68     @property\n    69     def handler(self):\n    70         return self._handler\n    71 \n    72     @property\n    73     def name(self):\n    74         return self._name\n    75 \n    76     @abc.abstractmethod  # pragma: no branch\n    77     def match(self, path):\n    78         \"\"\"Return dict with info for given path or\n    79         None if route cannot process path.\"\"\"\n    80 \n    81     @abc.abstractmethod  # pragma: no branch\n    82     def url(self, **kwargs):\n    83         \"\"\"Construct url for route with additional params.\"\"\"\n    84 \n    85     @asyncio.coroutine\n    86     def handle_expect_header(self, request):\n    87         return (yield from self._expect_handler(request))\n    88 \n    89     @staticmethod\n    90     def _append_query(url, query):\n    91 ... eliding lines 91-94 ...\n    95 \n    96 \n    97 class PlainRoute(Route):\n    98 \n    99     def __init__(self, method, handler, name, path, *, expect_handler=None):\n   100         super().__init__(method, handler, name, expect_handler=expect_handler)\n   101         self._path = path\n   102 \n   103     def match(self, path):\n   104         # string comparison is about 10 times faster than regexp matching\n   105 ... eliding lines 105-108 ...\n   109 \n   110     def url(self, *, query=None):\n   111         return self._append_query(self._path, query)\n   112 \n   113     def __repr__(self):\n   114 ... eliding lines 114-117 ...\n   118 \n   119 \n   120 class DynamicRoute(Route):\n   121 \n   122     def __init__(self, method, handler, name, pattern, formatter, *,\n   123                  expect_handler=None):\n   124         super().__init__(method, handler, name, expect_handler=expect_handler)\n   125         self._pattern = pattern\n   126         self._formatter = formatter\n   127 \n   128     def match(self, path):\n   129 ... eliding lines 129-133 ...\n   134 \n   135     def url(self, *, parts, query=None):\n   136         url = self._formatter.format_map(parts)\n   137         return self._append_query(url, query)\n   138 \n   139     def __repr__(self):\n   140 ... eliding lines 140-143 ...\n   144 \n   145 \n   146 class StaticRoute(Route):\n   147 \n   148     def __init__(self, name, prefix, directory, *,\n   149                  expect_handler=None, chunk_size=256*1024,\n   150                  response_factory=StreamResponse):\n   151 ... eliding lines 151-163 ...\n   164 \n   165     def match(self, path):\n   166         if not path.startswith(self._prefix):\n   167             return None\n   168         return {'filename': path[self._prefix_len:]}\n   169 \n   170     def url(self, *, filename, query=None):\n   171 ... eliding lines 171-174 ...\n   175 \n   176     def _sendfile_cb(self, fut, out_fd, in_fd, offset, count, loop,\n   177                      registered):\n   178 ... eliding lines 178-194 ...\n   195 \n   196     @asyncio.coroutine\n   197     def _sendfile_system(self, req, resp, fobj, count):\n   198 ... eliding lines 198-227 ...\n   228 \n   229     @asyncio.coroutine\n   230     def _sendfile_fallback(self, req, resp, fobj, count):\n   231 ... eliding lines 231-251 ...\n   252 \n   253     if hasattr(os, \"sendfile\"):  # pragma: no cover\n   254         _sendfile = _sendfile_system\n   255     else:  # pragma: no cover\n   256         _sendfile = _sendfile_fallback\n   257 \n   258     @asyncio.coroutine\n   259     def handle(self, request):\n   260 ... eliding lines 260-291 ...\n   292 \n   293     def __repr__(self):\n   294 ... eliding lines 294-297 ...\n   298 \n   299 \n   300 class SystemRoute(Route):\n   301 \n   302     def __init__(self, status, reason):\n   303         super().__init__(hdrs.METH_ANY, None, None)\n   304         self._status = status\n   305         self._reason = reason\n   306 \n   307     def url(self, **kwargs):\n   308         raise RuntimeError(\".url() is not allowed for SystemRoute\")\n   309 \n   310     def match(self, path):\n   311         return None\n   312 \n   313     @property\n   314     def status(self):\n   315         return self._status\n   316 \n   317     @property\n   318     def reason(self):\n   319         return self._reason\n   320 \n   321     def __repr__(self):\n   322         return \"<SystemRoute {status}: {reason}>\".format(status=self._status,\n   323                                                          reason=self._reason)\n   324 \n   325 \n   326 class _NotFoundMatchInfo(UrlMappingMatchInfo):\n   327 \n   328     route = SystemRoute(404, 'Not Found')\n   329 \n   330     def __init__(self):\n   331         super().__init__({}, None)\n   332 \n   333     @property\n   334     def handler(self):\n   335         return self._not_found\n   336 \n   337     @asyncio.coroutine\n   338     def _not_found(self, request):\n   339         raise HTTPNotFound()\n   340 \n   341     def __repr__(self):\n   342         return \"<MatchInfo: not found>\"\n   343 \n   344 \n   345 class _MethodNotAllowedMatchInfo(UrlMappingMatchInfo):\n   346 \n   347     route = SystemRoute(405, 'Method Not Allowed')\n   348 \n   349     def __init__(self, method, allowed_methods):\n   350         super().__init__({}, None)\n   351         self._method = method\n   352         self._allowed_methods = allowed_methods\n   353 \n   354     @property\n   355     def handler(self):\n   356         return self._not_allowed\n   357 \n   358     @asyncio.coroutine\n   359     def _not_allowed(self, request):\n   360         raise HTTPMethodNotAllowed(self._method, self._allowed_methods)\n   361 \n   362     def __repr__(self):\n   363         return (\"<MatchInfo: method {} is not allowed (allowed methods: {}>\"\n   364                 .format(self._method,\n   365                         ', '.join(sorted(self._allowed_methods))))\n   366 \n   367 \n   368 class RoutesView(Sized, Iterable, Container):\n   369 \n   370     __slots__ = '_urls'\n   371 \n   372     def __init__(self, urls):\n   373         self._urls = urls\n   374 \n   375     def __len__(self):\n   376         return len(self._urls)\n   377 \n   378     def __iter__(self):\n   379         yield from self._urls\n   380 \n   381     def __contains__(self, route):\n   382         return route in self._urls\n   383 \n   384 \n   385 class UrlDispatcher(AbstractRouter, collections.abc.Mapping):\n   386 \n   387     DYN = re.compile(r'^\\{(?P<var>[a-zA-Z][_a-zA-Z0-9]*)\\}$')\n   388     DYN_WITH_RE = re.compile(\n   389         r'^\\{(?P<var>[a-zA-Z][_a-zA-Z0-9]*):(?P<re>.+)\\}$')\n   390     GOOD = r'[^{}/]+'\n   391     ROUTE_RE = re.compile(r'(\\{[_a-zA-Z][^{}]*(?:\\{[^{}]*\\}[^{}]*)*\\})')\n   392 \n   393     METHODS = {hdrs.METH_ANY, hdrs.METH_POST,\n   394                hdrs.METH_GET, hdrs.METH_PUT, hdrs.METH_DELETE,\n   395                hdrs.METH_PATCH, hdrs.METH_HEAD, hdrs.METH_OPTIONS}\n   396 \n   397     def __init__(self):\n   398         super().__init__()\n   399         self._urls = []\n   400         self._routes = {}\n   401 \n   402     @asyncio.coroutine\n   403     def resolve(self, request):\n   404 ... eliding lines 404-425 ...\n   426 \n   427     def __iter__(self):\n   428         return iter(self._routes)\n   429 \n   430     def __len__(self):\n   431         return len(self._routes)\n   432 \n   433     def __contains__(self, name):\n   434         return name in self._routes\n   435 \n   436     def __getitem__(self, name):\n   437         return self._routes[name]\n   438 \n   439     def routes(self):\n   440         return RoutesView(self._urls)\n   441 \n   442     def register_route(self, route):\n   443 ... eliding lines 443-457 ...\n   458 \n   459     def add_route(self, method, path, handler,\n   460                   *, name=None, expect_handler=None):\n   461 \n   462 ... eliding lines 462-510 ...\n   511 \n   512     def add_static(self, prefix, path, *, name=None, expect_handler=None,\n   513                    chunk_size=256*1024, response_factory=StreamResponse):\n   514 ... eliding lines 514-527 ...\n",
+   "step": "view",
+   "secs": 0.315,
+   "out_len": 9847
+  },
+  {
+   "code": "0",
+   "text": "./aiohttp/abc.py (3 matches)\n./aiohttp/client.py (39 matches)\n./aiohttp/client_reqrep.py (36 matches)\n./aiohttp/connector.py (40 matches)\n./aiohttp/errors.py (9 matches)\n./aiohttp/helpers.py (22 matches)\n./aiohttp/multidict.py (52 matches)\n./aiohttp/multipart.py (68 matches)\n./aiohttp/parsers.py (34 matches)\n./aiohttp/protocol.py (37 matches)\n./aiohttp/server.py (16 matches)\n./aiohttp/signals.py (8 matches)\n./aiohttp/streams.py (56 matches)\n./aiohttp/test_utils.py (16 matches)\n./aiohttp/web.py (26 matches)\n./aiohttp/web_exceptions.py (3 matches)\n./aiohttp/web_reqrep.py (74 matches)\n./aiohttp/web_urldispatcher.py (57 matches)\n./aiohttp/web_ws.py (23 matches)\n./aiohttp/websocket.py (11 matches)\n./aiohttp/websocket_client.py (12 matches)\n./aiohttp/worker.py (9 matches)\n./aiohttp/wsgi.py (9 matches)\nEnd of matches for \"def \" in /testbed/aiohttp\nFound 660 matches for \"def \" in /testbed/aiohttp:",
+   "step": "search",
+   "secs": 0.124,
+   "out_len": 903
+  },
+  {
+   "code": "0",
+   "step": "put_patch",
+   "secs": 0.006,
+   "out_len": 0
+  },
+  {
+   "code": "0",
+   "text": "",
+   "step": "apply",
+   "secs": 0.073,
+   "out_len": 0
+  },
+  {
+   "code": "0",
+   "text": "File created at /testbed/zb_probe.py. Here's the result of running `cat -n` on /testbed/zb_probe.py:\n     1\tprint(6*7)\nReview the file and make sure that it is as expected. Edit the file if necessary.\n",
+   "step": "create",
+   "secs": 0.159,
+   "out_len": 201
+  },
+  {
+   "code": "0",
+   "text": "42\n",
+   "step": "run_probe",
+   "secs": 0.091,
+   "out_len": 3
+  },
+  {
+   "code": "Error: Exit code 1",
+   "tests": {
+    "TestUrlDispatcher.test_add_invalid_path": "PASSED",
+    "TestUrlDispatcher.test_add_route_invalid_method": "PASSED",
+    "TestUrlDispatcher.test_add_route_not_started_with_slash": "PASSED",
+    "TestUrlDispatcher.test_add_route_root": "PASSED",
+    "TestUrlDispatcher.test_add_route_simple": "PASSED",
+    "TestUrlDispatcher.test_add_route_with_invalid_re": "FAILED",
+    "TestUrlDispatcher.test_add_route_with_re": "PASSED",
+    "TestUrlDispatcher.test_add_route_with_re_and_slashes": "PASSED",
+    "TestUrlDispatcher.test_add_route_with_re_including_slashes": "PASSED",
+    "TestUrlDispatcher.test_add_route_with_re_not_match": "PASSED",
+    "TestUrlDispatcher.test_add_static": "PASSED",
+    "TestUrlDispatcher.test_add_url_escaping": "PASSED",
+    "TestUrlDispatcher.test_add_url_invalid1": "PASSED",
+    "TestUrlDispatcher.test_add_url_invalid2": "PASSED",
+    "TestUrlDispatcher.test_add_url_invalid3": "PASSED",
+    "TestUrlDispatcher.test_add_url_invalid4": "PASSED",
+    "TestUrlDispatcher.test_add_with_matchdict": "PASSED",
+    "TestUrlDispatcher.test_add_with_name": "PASSED",
+    "TestUrlDispatcher.test_add_with_tailing_slash": "PASSED",
+    "TestUrlDispatcher.test_any_method": "PASSED",
+    "TestUrlDispatcher.test_contains": "PASSED",
+    "TestUrlDispatcher.test_custom_expect_handler_dynamic": "PASSED",
+    "TestUrlDispatcher.test_custom_expect_handler_plain": "PASSED",
+    "TestUrlDispatcher.test_default_expect_handler": "PASSED",
+    "TestUrlDispatcher.test_double_add_url_with_the_same_name": "PASSED",
+    "TestUrlDispatcher.test_dynamic_match_non_ascii": "PASSED",
+    "TestUrlDispatcher.test_dynamic_match_two_part2": "PASSED",
+    "TestUrlDispatcher.test_dynamic_match_unquoted_path": "PASSED",
+    "TestUrlDispatcher.test_dynamic_match_with_static_part": "PASSED",
+    "TestUrlDispatcher.test_dynamic_not_match": "PASSED",
+    "TestUrlDispatcher.test_dynamic_repr": "PASSED",
+    "TestUrlDispatcher.test_dynamic_with_trailing_slash": "PASSED",
+    "TestUrlDispatcher.test_expect_handler_non_coroutine": "PASSED",
+    "TestUrlDispatcher.test_iter": "PASSED",
+    "TestUrlDispatcher.test_len": "PASSED",
+    "TestUrlDispatcher.test_match_second_result_in_table": "PASSED",
+    "TestUrlDispatcher.test_not_allowed_repr": "PASSED",
+    "TestUrlDispatcher.test_not_found_repr": "PASSED",
+    "TestUrlDispatcher.test_plain_not_match": "PASSED",
+    "TestUrlDispatcher.test_plain_repr": "PASSED",
+    "TestUrlDispatcher.test_raise_method_not_allowed": "PASSED",
+    "TestUrlDispatcher.test_raise_method_not_found": "PASSED",
+    "TestUrlDispatcher.test_register_route": "PASSED",
+    "TestUrlDispatcher.test_register_route_checks": "PASSED",
+    "TestUrlDispatcher.test_regular_match_info": "PASSED",
+    "TestUrlDispatcher.test_route_dynamic": "PASSED",
+    "TestUrlDispatcher.test_route_dynamic_with_regex": "PASSED",
+    "TestUrlDispatcher.test_route_dynamic_with_regex_spec": "PASSED",
+    "TestUrlDispatcher.test_route_dynamic_with_regex_spec_and_trailing_slash": "PASSED",
+    "TestUrlDispatcher.test_route_plain": "PASSED",
+    "TestUrlDispatcher.test_route_unknown_route_name": "PASSED",
+    "TestUrlDispatcher.test_route_with_qs": "PASSED",
+    "TestUrlDispatcher.test_routes_abc": "PASSED",
+    "TestUrlDispatcher.test_routes_view_contains": "PASSED",
+    "TestUrlDispatcher.test_routes_view_iter": "PASSED",
+    "TestUrlDispatcher.test_routes_view_len": "PASSED",
+    "TestUrlDispatcher.test_static_adds_slash": "PASSED",
+    "TestUrlDispatcher.test_static_dont_add_trailing_slash": "PASSED",
+    "TestUrlDispatcher.test_static_handle_again": "PASSED",
+    "TestUrlDispatcher.test_static_handle_eof": "PASSED",
+    "TestUrlDispatcher.test_static_handle_exception": "PASSED",
+    "TestUrlDispatcher.test_static_not_match": "PASSED",
+    "TestUrlDispatcher.test_static_repr": "PASSED",
+    "TestUrlDispatcher.test_system_route": "PASSED"
+   },
+   "reward": 1.0,
+   "step": "tests_after",
+   "secs": 0.681,
+   "out_len": 6719
+  },
+  {
+   "code": "0",
+   "text": " Makefile                     |  8 ++++----\n aiohttp/client_reqrep.py     |  2 +-\n aiohttp/server.py            |  2 +-\n aiohttp/web_urldispatcher.py | 16 ++++++++++------\n aiohttp/worker.py            |  2 +-\n 5 files changed, 17 insertions(+), 13 deletions(-)\n",
+   "step": "diffstat",
+   "secs": 0.193,
+   "out_len": 262
+  }
+ ],
+ "single": [
+  {
+   "code": "Error: Exit code 1",
+   "tests": {
+    "TestUrlDispatcher.test_add_invalid_path": "PASSED",
+    "TestUrlDispatcher.test_add_route_invalid_method": "PASSED",
+    "TestUrlDispatcher.test_add_route_not_started_with_slash": "PASSED",
+    "TestUrlDispatcher.test_add_route_root": "PASSED",
+    "TestUrlDispatcher.test_add_route_simple": "PASSED",
+    "TestUrlDispatcher.test_add_route_with_invalid_re": "FAILED",
+    "TestUrlDispatcher.test_add_route_with_re": "PASSED",
+    "TestUrlDispatcher.test_add_route_with_re_and_slashes": "PASSED",
+    "TestUrlDispatcher.test_add_route_with_re_including_slashes": "PASSED",
+    "TestUrlDispatcher.test_add_route_with_re_not_match": "PASSED",
+    "TestUrlDispatcher.test_add_static": "PASSED",
+    "TestUrlDispatcher.test_add_url_escaping": "PASSED",
+    "TestUrlDispatcher.test_add_url_invalid1": "PASSED",
+    "TestUrlDispatcher.test_add_url_invalid2": "PASSED",
+    "TestUrlDispatcher.test_add_url_invalid3": "PASSED",
+    "TestUrlDispatcher.test_add_url_invalid4": "PASSED",
+    "TestUrlDispatcher.test_add_with_matchdict": "PASSED",
+    "TestUrlDispatcher.test_add_with_name": "PASSED",
+    "TestUrlDispatcher.test_add_with_tailing_slash": "PASSED",
+    "TestUrlDispatcher.test_any_method": "PASSED",
+    "TestUrlDispatcher.test_contains": "PASSED",
+    "TestUrlDispatcher.test_custom_expect_handler_dynamic": "PASSED",
+    "TestUrlDispatcher.test_custom_expect_handler_plain": "PASSED",
+    "TestUrlDispatcher.test_default_expect_handler": "PASSED",
+    "TestUrlDispatcher.test_double_add_url_with_the_same_name": "PASSED",
+    "TestUrlDispatcher.test_dynamic_match_non_ascii": "PASSED",
+    "TestUrlDispatcher.test_dynamic_match_two_part2": "PASSED",
+    "TestUrlDispatcher.test_dynamic_match_unquoted_path": "PASSED",
+    "TestUrlDispatcher.test_dynamic_match_with_static_part": "PASSED",
+    "TestUrlDispatcher.test_dynamic_not_match": "PASSED",
+    "TestUrlDispatcher.test_dynamic_repr": "PASSED",
+    "TestUrlDispatcher.test_dynamic_with_trailing_slash": "PASSED",
+    "TestUrlDispatcher.test_expect_handler_non_coroutine": "PASSED",
+    "TestUrlDispatcher.test_iter": "PASSED",
+    "TestUrlDispatcher.test_len": "PASSED",
+    "TestUrlDispatcher.test_match_second_result_in_table": "PASSED",
+    "TestUrlDispatcher.test_not_allowed_repr": "PASSED",
+    "TestUrlDispatcher.test_not_found_repr": "PASSED",
+    "TestUrlDispatcher.test_plain_not_match": "PASSED",
+    "TestUrlDispatcher.test_plain_repr": "PASSED",
+    "TestUrlDispatcher.test_raise_method_not_allowed": "PASSED",
+    "TestUrlDispatcher.test_raise_method_not_found": "PASSED",
+    "TestUrlDispatcher.test_register_route": "PASSED",
+    "TestUrlDispatcher.test_register_route_checks": "FAILED",
+    "TestUrlDispatcher.test_regular_match_info": "PASSED",
+    "TestUrlDispatcher.test_route_dynamic": "PASSED",
+    "TestUrlDispatcher.test_route_dynamic_with_regex": "PASSED",
+    "TestUrlDispatcher.test_route_dynamic_with_regex_spec": "PASSED",
+    "TestUrlDispatcher.test_route_dynamic_with_regex_spec_and_trailing_slash": "PASSED",
+    "TestUrlDispatcher.test_route_plain": "PASSED",
+    "TestUrlDispatcher.test_route_unknown_route_name": "PASSED",
+    "TestUrlDispatcher.test_route_with_qs": "PASSED",
+    "TestUrlDispatcher.test_routes_abc": "PASSED",
+    "TestUrlDispatcher.test_routes_view_contains": "PASSED",
+    "TestUrlDispatcher.test_routes_view_iter": "PASSED",
+    "TestUrlDispatcher.test_routes_view_len": "PASSED",
+    "TestUrlDispatcher.test_static_adds_slash": "PASSED",
+    "TestUrlDispatcher.test_static_dont_add_trailing_slash": "PASSED",
+    "TestUrlDispatcher.test_static_handle_again": "PASSED",
+    "TestUrlDispatcher.test_static_handle_eof": "PASSED",
+    "TestUrlDispatcher.test_static_handle_exception": "PASSED",
+    "TestUrlDispatcher.test_static_not_match": "PASSED",
+    "TestUrlDispatcher.test_static_repr": "PASSED",
+    "TestUrlDispatcher.test_system_route": "PASSED"
+   },
+   "reward": 0.0,
+   "step": "tests_before",
+   "secs": 1.72,
+   "out_len": 8492
+  },
+  {
+   "code": "0",
+   "text": "Here is a condensed view for file: /testbed/aiohttp/web_urldispatcher.py; [Note: Useful for understanding file structure in a concise manner. Please use specific view_range without concise cmd if you want to explore further into the relevant parts.]\n     1 import abc\n     2 import asyncio\n     3 \n     4 import keyword\n     5 import collections\n     6 import mimetypes\n     7 import re\n     8 import os\n     9 import inspect\n    10 \n    11 from collections.abc import Sized, Iterable, Container\n    12 from urllib.parse import urlencode, unquote\n    13 \n    14 from . import hdrs\n    15 from .abc import AbstractRouter, AbstractMatchInfo\n    16 from .protocol import HttpVersion11\n    17 from .web_exceptions import HTTPMethodNotAllowed, HTTPNotFound, HTTPNotModified\n    18 from .web_reqrep import StreamResponse\n    19 from .multidict import upstr\n    20 \n    21 \n    22 __all__ = ('UrlDispatcher', 'UrlMappingMatchInfo',\n    23            'Route', 'PlainRoute', 'DynamicRoute', 'StaticRoute')\n    24 \n    25 \n    26 class UrlMappingMatchInfo(dict, AbstractMatchInfo):\n    27 \n    28     def __init__(self, match_dict, route):\n    29         super().__init__(match_dict)\n    30         self._route = route\n    31 \n    32     @property\n    33     def handler(self):\n    34         return self._route.handler\n    35 \n    36     @property\n    37     def route(self):\n    38         return self._route\n    39 \n    40     def __repr__(self):\n    41         return \"<MatchInfo {}: {}>\".format(super().__repr__(), self._route)\n    42 \n    43 \n    44 @asyncio.coroutine\n    45 def _defaultExpectHandler(request):\n    46     \"\"\"Default handler for Except: 100-continue\"\"\"\n    47     if request.version == HttpVersion11:\n    48         request.transport.write(b\"HTTP/1.1 100 Continue\\r\\n\\r\\n\")\n    49 \n    50 \n    51 class Route(metaclass=abc.ABCMeta):\n    52 \n    53     def __init__(self, method, handler, name, *, expect_handler=None):\n    54 ... eliding lines 54-62 ...\n    63 \n    64     @property\n    65     def method(self):\n    66         return self._method\n    67 \n    68     @property\n    69     def handler(self):\n    70         return self._handler\n    71 \n    72     @property\n    73     def name(self):\n    74         return self._name\n    75 \n    76     @abc.abstractmethod  # pragma: no branch\n    77     def match(self, path):\n    78         \"\"\"Return dict with info for given path or\n    79         None if route cannot process path.\"\"\"\n    80 \n    81     @abc.abstractmethod  # pragma: no branch\n    82     def url(self, **kwargs):\n    83         \"\"\"Construct url for route with additional params.\"\"\"\n    84 \n    85     @asyncio.coroutine\n    86     def handle_expect_header(self, request):\n    87         return (yield from self._expect_handler(request))\n    88 \n    89     @staticmethod\n    90     def _append_query(url, query):\n    91 ... eliding lines 91-94 ...\n    95 \n    96 \n    97 class PlainRoute(Route):\n    98 \n    99     def __init__(self, method, handler, name, path, *, expect_handler=None):\n   100         super().__init__(method, handler, name, expect_handler=expect_handler)\n   101         self._path = path\n   102 \n   103     def match(self, path):\n   104         # string comparison is about 10 times faster than regexp matching\n   105 ... eliding lines 105-108 ...\n   109 \n   110     def url(self, *, query=None):\n   111         return self._append_query(self._path, query)\n   112 \n   113     def __repr__(self):\n   114 ... eliding lines 114-117 ...\n   118 \n   119 \n   120 class DynamicRoute(Route):\n   121 \n   122     def __init__(self, method, handler, name, pattern, formatter, *,\n   123                  expect_handler=None):\n   124         super().__init__(method, handler, name, expect_handler=expect_handler)\n   125         self._pattern = pattern\n   126         self._formatter = formatter\n   127 \n   128     def match(self, path):\n   129 ... eliding lines 129-133 ...\n   134 \n   135     def url(self, *, parts, query=None):\n   136         url = self._formatter.format_map(parts)\n   137         return self._append_query(url, query)\n   138 \n   139     def __repr__(self):\n   140 ... eliding lines 140-143 ...\n   144 \n   145 \n   146 class StaticRoute(Route):\n   147 \n   148     def __init__(self, name, prefix, directory, *,\n   149                  expect_handler=None, chunk_size=256*1024,\n   150                  response_factory=StreamResponse):\n   151 ... eliding lines 151-163 ...\n   164 \n   165     def match(self, path):\n   166         if not path.startswith(self._prefix):\n   167             return None\n   168         return {'filename': path[self._prefix_len:]}\n   169 \n   170     def url(self, *, filename, query=None):\n   171 ... eliding lines 171-174 ...\n   175 \n   176     def _sendfile_cb(self, fut, out_fd, in_fd, offset, count, loop,\n   177                      registered):\n   178 ... eliding lines 178-194 ...\n   195 \n   196     @asyncio.coroutine\n   197     def _sendfile_system(self, req, resp, fobj, count):\n   198 ... eliding lines 198-227 ...\n   228 \n   229     @asyncio.coroutine\n   230     def _sendfile_fallback(self, req, resp, fobj, count):\n   231 ... eliding lines 231-251 ...\n   252 \n   253     if hasattr(os, \"sendfile\"):  # pragma: no cover\n   254         _sendfile = _sendfile_system\n   255     else:  # pragma: no cover\n   256         _sendfile = _sendfile_fallback\n   257 \n   258     @asyncio.coroutine\n   259     def handle(self, request):\n   260 ... eliding lines 260-291 ...\n   292 \n   293     def __repr__(self):\n   294 ... eliding lines 294-297 ...\n   298 \n   299 \n   300 class SystemRoute(Route):\n   301 \n   302     def __init__(self, status, reason):\n   303         super().__init__(hdrs.METH_ANY, None, None)\n   304         self._status = status\n   305         self._reason = reason\n   306 \n   307     def url(self, **kwargs):\n   308         raise RuntimeError(\".url() is not allowed for SystemRoute\")\n   309 \n   310     def match(self, path):\n   311         return None\n   312 \n   313     @property\n   314     def status(self):\n   315         return self._status\n   316 \n   317     @property\n   318     def reason(self):\n   319         return self._reason\n   320 \n   321     def __repr__(self):\n   322         return \"<SystemRoute {status}: {reason}>\".format(status=self._status,\n   323                                                          reason=self._reason)\n   324 \n   325 \n   326 class _NotFoundMatchInfo(UrlMappingMatchInfo):\n   327 \n   328     route = SystemRoute(404, 'Not Found')\n   329 \n   330     def __init__(self):\n   331         super().__init__({}, None)\n   332 \n   333     @property\n   334     def handler(self):\n   335         return self._not_found\n   336 \n   337     @asyncio.coroutine\n   338     def _not_found(self, request):\n   339         raise HTTPNotFound()\n   340 \n   341     def __repr__(self):\n   342         return \"<MatchInfo: not found>\"\n   343 \n   344 \n   345 class _MethodNotAllowedMatchInfo(UrlMappingMatchInfo):\n   346 \n   347     route = SystemRoute(405, 'Method Not Allowed')\n   348 \n   349     def __init__(self, method, allowed_methods):\n   350         super().__init__({}, None)\n   351         self._method = method\n   352         self._allowed_methods = allowed_methods\n   353 \n   354     @property\n   355     def handler(self):\n   356         return self._not_allowed\n   357 \n   358     @asyncio.coroutine\n   359     def _not_allowed(self, request):\n   360         raise HTTPMethodNotAllowed(self._method, self._allowed_methods)\n   361 \n   362     def __repr__(self):\n   363         return (\"<MatchInfo: method {} is not allowed (allowed methods: {}>\"\n   364                 .format(self._method,\n   365                         ', '.join(sorted(self._allowed_methods))))\n   366 \n   367 \n   368 class RoutesView(Sized, Iterable, Container):\n   369 \n   370     __slots__ = '_urls'\n   371 \n   372     def __init__(self, urls):\n   373         self._urls = urls\n   374 \n   375     def __len__(self):\n   376         return len(self._urls)\n   377 \n   378     def __iter__(self):\n   379         yield from self._urls\n   380 \n   381     def __contains__(self, route):\n   382         return route in self._urls\n   383 \n   384 \n   385 class UrlDispatcher(AbstractRouter, collections.abc.Mapping):\n   386 \n   387     DYN = re.compile(r'^\\{(?P<var>[a-zA-Z][_a-zA-Z0-9]*)\\}$')\n   388     DYN_WITH_RE = re.compile(\n   389         r'^\\{(?P<var>[a-zA-Z][_a-zA-Z0-9]*):(?P<re>.+)\\}$')\n   390     GOOD = r'[^{}/]+'\n   391     ROUTE_RE = re.compile(r'(\\{[_a-zA-Z][^{}]*(?:\\{[^{}]*\\}[^{}]*)*\\})')\n   392 \n   393     METHODS = {hdrs.METH_ANY, hdrs.METH_POST,\n   394                hdrs.METH_GET, hdrs.METH_PUT, hdrs.METH_DELETE,\n   395                hdrs.METH_PATCH, hdrs.METH_HEAD, hdrs.METH_OPTIONS}\n   396 \n   397     def __init__(self):\n   398         super().__init__()\n   399         self._urls = []\n   400         self._routes = {}\n   401 \n   402     @asyncio.coroutine\n   403     def resolve(self, request):\n   404 ... eliding lines 404-425 ...\n   426 \n   427     def __iter__(self):\n   428         return iter(self._routes)\n   429 \n   430     def __len__(self):\n   431         return len(self._routes)\n   432 \n   433     def __contains__(self, name):\n   434         return name in self._routes\n   435 \n   436     def __getitem__(self, name):\n   437         return self._routes[name]\n   438 \n   439     def routes(self):\n   440         return RoutesView(self._urls)\n   441 \n   442     def register_route(self, route):\n   443 ... eliding lines 443-457 ...\n   458 \n   459     def add_route(self, method, path, handler,\n   460                   *, name=None, expect_handler=None):\n   461 \n   462 ... eliding lines 462-510 ...\n   511 \n   512     def add_static(self, prefix, path, *, name=None, expect_handler=None,\n   513                    chunk_size=256*1024, response_factory=StreamResponse):\n   514 ... eliding lines 514-527 ...\n",
+   "step": "view",
+   "secs": 0.239,
+   "out_len": 9847
+  },
+  {
+   "code": "0",
+   "text": "./aiohttp/abc.py (3 matches)\n./aiohttp/client.py (39 matches)\n./aiohttp/client_reqrep.py (36 matches)\n./aiohttp/connector.py (40 matches)\n./aiohttp/errors.py (9 matches)\n./aiohttp/helpers.py (22 matches)\n./aiohttp/multidict.py (52 matches)\n./aiohttp/multipart.py (68 matches)\n./aiohttp/parsers.py (34 matches)\n./aiohttp/protocol.py (37 matches)\n./aiohttp/server.py (16 matches)\n./aiohttp/signals.py (8 matches)\n./aiohttp/streams.py (56 matches)\n./aiohttp/test_utils.py (16 matches)\n./aiohttp/web.py (26 matches)\n./aiohttp/web_exceptions.py (3 matches)\n./aiohttp/web_reqrep.py (74 matches)\n./aiohttp/web_urldispatcher.py (57 matches)\n./aiohttp/web_ws.py (23 matches)\n./aiohttp/websocket.py (11 matches)\n./aiohttp/websocket_client.py (12 matches)\n./aiohttp/worker.py (9 matches)\n./aiohttp/wsgi.py (9 matches)\nEnd of matches for \"def \" in /testbed/aiohttp\nFound 660 matches for \"def \" in /testbed/aiohttp:",
+   "step": "search",
+   "secs": 0.063,
+   "out_len": 903
+  },
+  {
+   "code": "0",
+   "step": "put_patch",
+   "secs": 0.047,
+   "out_len": 0
+  },
+  {
+   "code": "0",
+   "text": "",
+   "step": "apply",
+   "secs": 0.009,
+   "out_len": 0
+  },
+  {
+   "code": "0",
+   "text": "File created at /testbed/zb_probe.py. Here's the result of running `cat -n` on /testbed/zb_probe.py:\n     1\tprint(6*7)\nReview the file and make sure that it is as expected. Edit the file if necessary.\n",
+   "step": "create",
+   "secs": 0.089,
+   "out_len": 201
+  },
+  {
+   "code": "0",
+   "text": "42\n",
+   "step": "run_probe",
+   "secs": 0.024,
+   "out_len": 3
+  },
+  {
+   "code": "Error: Exit code 1",
+   "tests": {
+    "TestUrlDispatcher.test_add_invalid_path": "PASSED",
+    "TestUrlDispatcher.test_add_route_invalid_method": "PASSED",
+    "TestUrlDispatcher.test_add_route_not_started_with_slash": "PASSED",
+    "TestUrlDispatcher.test_add_route_root": "PASSED",
+    "TestUrlDispatcher.test_add_route_simple": "PASSED",
+    "TestUrlDispatcher.test_add_route_with_invalid_re": "FAILED",
+    "TestUrlDispatcher.test_add_route_with_re": "PASSED",
+    "TestUrlDispatcher.test_add_route_with_re_and_slashes": "PASSED",
+    "TestUrlDispatcher.test_add_route_with_re_including_slashes": "PASSED",
+    "TestUrlDispatcher.test_add_route_with_re_not_match": "PASSED",
+    "TestUrlDispatcher.test_add_static": "PASSED",
+    "TestUrlDispatcher.test_add_url_escaping": "PASSED",
+    "TestUrlDispatcher.test_add_url_invalid1": "PASSED",
+    "TestUrlDispatcher.test_add_url_invalid2": "PASSED",
+    "TestUrlDispatcher.test_add_url_invalid3": "PASSED",
+    "TestUrlDispatcher.test_add_url_invalid4": "PASSED",
+    "TestUrlDispatcher.test_add_with_matchdict": "PASSED",
+    "TestUrlDispatcher.test_add_with_name": "PASSED",
+    "TestUrlDispatcher.test_add_with_tailing_slash": "PASSED",
+    "TestUrlDispatcher.test_any_method": "PASSED",
+    "TestUrlDispatcher.test_contains": "PASSED",
+    "TestUrlDispatcher.test_custom_expect_handler_dynamic": "PASSED",
+    "TestUrlDispatcher.test_custom_expect_handler_plain": "PASSED",
+    "TestUrlDispatcher.test_default_expect_handler": "PASSED",
+    "TestUrlDispatcher.test_double_add_url_with_the_same_name": "PASSED",
+    "TestUrlDispatcher.test_dynamic_match_non_ascii": "PASSED",
+    "TestUrlDispatcher.test_dynamic_match_two_part2": "PASSED",
+    "TestUrlDispatcher.test_dynamic_match_unquoted_path": "PASSED",
+    "TestUrlDispatcher.test_dynamic_match_with_static_part": "PASSED",
+    "TestUrlDispatcher.test_dynamic_not_match": "PASSED",
+    "TestUrlDispatcher.test_dynamic_repr": "PASSED",
+    "TestUrlDispatcher.test_dynamic_with_trailing_slash": "PASSED",
+    "TestUrlDispatcher.test_expect_handler_non_coroutine": "PASSED",
+    "TestUrlDispatcher.test_iter": "PASSED",
+    "TestUrlDispatcher.test_len": "PASSED",
+    "TestUrlDispatcher.test_match_second_result_in_table": "PASSED",
+    "TestUrlDispatcher.test_not_allowed_repr": "PASSED",
+    "TestUrlDispatcher.test_not_found_repr": "PASSED",
+    "TestUrlDispatcher.test_plain_not_match": "PASSED",
+    "TestUrlDispatcher.test_plain_repr": "PASSED",
+    "TestUrlDispatcher.test_raise_method_not_allowed": "PASSED",
+    "TestUrlDispatcher.test_raise_method_not_found": "PASSED",
+    "TestUrlDispatcher.test_register_route": "PASSED",
+    "TestUrlDispatcher.test_register_route_checks": "PASSED",
+    "TestUrlDispatcher.test_regular_match_info": "PASSED",
+    "TestUrlDispatcher.test_route_dynamic": "PASSED",
+    "TestUrlDispatcher.test_route_dynamic_with_regex": "PASSED",
+    "TestUrlDispatcher.test_route_dynamic_with_regex_spec": "PASSED",
+    "TestUrlDispatcher.test_route_dynamic_with_regex_spec_and_trailing_slash": "PASSED",
+    "TestUrlDispatcher.test_route_plain": "PASSED",
+    "TestUrlDispatcher.test_route_unknown_route_name": "PASSED",
+    "TestUrlDispatcher.test_route_with_qs": "PASSED",
+    "TestUrlDispatcher.test_routes_abc": "PASSED",
+    "TestUrlDispatcher.test_routes_view_contains": "PASSED",
+    "TestUrlDispatcher.test_routes_view_iter": "PASSED",
+    "TestUrlDispatcher.test_routes_view_len": "PASSED",
+    "TestUrlDispatcher.test_static_adds_slash": "PASSED",
+    "TestUrlDispatcher.test_static_dont_add_trailing_slash": "PASSED",
+    "TestUrlDispatcher.test_static_handle_again": "PASSED",
+    "TestUrlDispatcher.test_static_handle_eof": "PASSED",
+    "TestUrlDispatcher.test_static_handle_exception": "PASSED",
+    "TestUrlDispatcher.test_static_not_match": "PASSED",
+    "TestUrlDispatcher.test_static_repr": "PASSED",
+    "TestUrlDispatcher.test_system_route": "PASSED"
+   },
+   "reward": 1.0,
+   "step": "tests_after",
+   "secs": 0.695,
+   "out_len": 6719
+  },
+  {
+   "code": "0",
+   "text": " Makefile                     |  8 ++++----\n aiohttp/client_reqrep.py     |  2 +-\n aiohttp/server.py            |  2 +-\n aiohttp/web_urldispatcher.py | 16 ++++++++++------\n aiohttp/worker.py            |  2 +-\n 5 files changed, 17 insertions(+), 13 deletions(-)\n",
+   "step": "diffstat",
+   "secs": 0.094,
+   "out_len": 262
+  }
+ ],
+ "single_diffs": [],
+ "concurrent": {
+  "13": {
+   "rounds": 4,
+   "diffs": []
+  },
+  "11": {
+   "rounds": 3,
+   "diffs": []
+  },
+  "14": {
+   "rounds": 3,
+   "diffs": []
+  },
+  "3": {
+   "rounds": 3,
+   "diffs": []
+  },
+  "8": {
+   "rounds": 4,
+   "diffs": []
+  },
+  "10": {
+   "rounds": 3,
+   "diffs": []
+  },
+  "4": {
+   "rounds": 3,
+   "diffs": []
+  },
+  "2": {
+   "rounds": 4,
+   "diffs": []
+  },
+  "6": {
+   "rounds": 3,
+   "diffs": []
+  },
+  "12": {
+   "rounds": 4,
+   "diffs": []
+  },
+  "1": {
+   "rounds": 4,
+   "diffs": []
+  },
+  "0": {
+   "rounds": 4,
+   "diffs": []
+  },
+  "7": {
+   "rounds": 4,
+   "diffs": []
+  },
+  "15": {
+   "rounds": 4,
+   "diffs": []
+  },
+  "9": {
+   "rounds": 4,
+   "diffs": []
+  },
+  "5": {
+   "rounds": 4,
+   "diffs": []
+  }
+ },
+ "serve_mem_kB": [
+  {
+   "t": 0.0,
+   "Rss": 5400,
+   "Pss": 3046,
+   "Private_Dirty": 1488,
+   "Anonymous": 1484
+  },
+  {
+   "t": 5.0,
+   "Rss": 140416,
+   "Pss": 19419,
+   "Private_Dirty": 9784,
+   "Anonymous": 9720
+  },
+  {
+   "t": 10.0,
+   "Rss": 140416,
+   "Pss": 19419,
+   "Private_Dirty": 9784,
+   "Anonymous": 9720
+  },
+  {
+   "t": 15.0,
+   "Rss": 423868,
+   "Pss": 214135,
+   "Private_Dirty": 141716,
+   "Anonymous": 136132
+  },
+  {
+   "t": 20.0,
+   "Rss": 960320,
+   "Pss": 484503,
+   "Private_Dirty": 409196,
+   "Anonymous": 403720
+  },
+  {
+   "t": 25.1,
+   "Rss": 1552848,
+   "Pss": 768971,
+   "Private_Dirty": 690080,
+   "Anonymous": 685508
+  },
+  {
+   "t": 30.1,
+   "Rss": 1620012,
+   "Pss": 816051,
+   "Private_Dirty": 737616,
+   "Anonymous": 733036
+  },
+  {
+   "t": 35.2,
+   "Rss": 1744400,
+   "Pss": 876867,
+   "Private_Dirty": 797952,
+   "Anonymous": 793476
+  },
+  {
+   "t": 40.2,
+   "Rss": 2055404,
+   "Pss": 1019069,
+   "Private_Dirty": 940084,
+   "Anonymous": 933708
+  },
+  {
+   "t": 45.3,
+   "Rss": 2119316,
+   "Pss": 1059059,
+   "Private_Dirty": 979632,
+   "Anonymous": 975064
+  },
+  {
+   "t": 50.3,
+   "Rss": 2123436,
+   "Pss": 1059664,
+   "Private_Dirty": 980124,
+   "Anonymous": 975672
+  },
+  {
+   "t": 55.4,
+   "Rss": 2129824,
+   "Pss": 1060727,
+   "Private_Dirty": 980624,
+   "Anonymous": 976176
+  },
+  {
+   "t": 60.4,
+   "Rss": 2131116,
+   "Pss": 1060771,
+   "Private_Dirty": 980668,
+   "Anonymous": 976220
+  },
+  {
+   "t": 65.5,
+   "Rss": 2134264,
+   "Pss": 1060975,
+   "Private_Dirty": 980968,
+   "Anonymous": 976432
+  },
+  {
+   "t": 70.5,
+   "Rss": 2135096,
+   "Pss": 1061031,
+   "Private_Dirty": 981024,
+   "Anonymous": 976488
+  },
+  {
+   "t": 75.6,
+   "Rss": 2135928,
+   "Pss": 1061087,
+   "Private_Dirty": 981080,
+   "Anonymous": 976548
+  },
+  {
+   "t": 80.7,
+   "Rss": 2144092,
+   "Pss": 1064543,
+   "Private_Dirty": 981456,
+   "Anonymous": 977004
+  },
+  {
+   "t": 85.7,
+   "Rss": 2147628,
+   "Pss": 1064767,
+   "Private_Dirty": 981632,
+   "Anonymous": 977220
+  },
+  {
+   "t": 90.8,
+   "Rss": 2147756,
+   "Pss": 1064799,
+   "Private_Dirty": 981608,
+   "Anonymous": 977252
+  },
+  {
+   "t": 95.8,
+   "Rss": 2154912,
+   "Pss": 1065171,
+   "Private_Dirty": 981980,
+   "Anonymous": 977648
+  },
+  {
+   "t": 100.9,
+   "Rss": 2158192,
+   "Pss": 1065343,
+   "Private_Dirty": 982152,
+   "Anonymous": 977820
+  },
+  {
+   "t": 105.9,
+   "Rss": 2164720,
+   "Pss": 1065755,
+   "Private_Dirty": 982580,
+   "Anonymous": 978236
+  },
+  {
+   "t": 111.0,
+   "Rss": 2164720,
+   "Pss": 1065755,
+   "Private_Dirty": 982580,
+   "Anonymous": 978236
+  },
+  {
+   "t": 116.0,
+   "Rss": 2173880,
+   "Pss": 1066907,
+   "Private_Dirty": 983100,
+   "Anonymous": 978700
+  },
+  {
+   "t": 121.1,
+   "Rss": 2174528,
+   "Pss": 1066951,
+   "Private_Dirty": 983144,
+   "Anonymous": 978744
+  },
+  {
+   "t": 126.1,
+   "Rss": 2183704,
+   "Pss": 1067423,
+   "Private_Dirty": 983616,
+   "Anonymous": 979216
+  },
+  {
+   "t": 131.2,
+   "Rss": 2189568,
+   "Pss": 1067802,
+   "Private_Dirty": 984016,
+   "Anonymous": 979604
+  },
+  {
+   "t": 136.2,
+   "Rss": 2194472,
+   "Pss": 1068339,
+   "Private_Dirty": 984456,
+   "Anonymous": 980036
+  },
+  {
+   "t": 141.3,
+   "Rss": 2197688,
+   "Pss": 1068483,
+   "Private_Dirty": 984720,
+   "Anonymous": 980188
+  },
+  {
+   "t": 146.3,
+   "Rss": 2215728,
+   "Pss": 1085971,
+   "Private_Dirty": 1002112,
+   "Anonymous": 980908
+  },
+  {
+   "t": 151.4,
+   "Rss": 2216228,
+   "Pss": 1086271,
+   "Private_Dirty": 1002384,
+   "Anonymous": 981148
+  },
+  {
+   "t": 156.4,
+   "Rss": 2233912,
+   "Pss": 1087079,
+   "Private_Dirty": 986416,
+   "Anonymous": 981924
+  },
+  {
+   "t": 161.5,
+   "Rss": 2233956,
+   "Pss": 1087155,
+   "Private_Dirty": 986508,
+   "Anonymous": 982000
+  },
+  {
+   "t": 166.5,
+   "Rss": 2271704,
+   "Pss": 1088533,
+   "Private_Dirty": 987764,
+   "Anonymous": 983436
+  },
+  {
+   "t": 171.6,
+   "Rss": 2271796,
+   "Pss": 1088587,
+   "Private_Dirty": 987892,
+   "Anonymous": 983548
+  },
+  {
+   "t": 176.6,
+   "Rss": 2289188,
+   "Pss": 1089255,
+   "Private_Dirty": 988588,
+   "Anonymous": 984216
+  },
+  {
+   "t": 181.7,
+   "Rss": 2289408,
+   "Pss": 1089359,
+   "Private_Dirty": 988664,
+   "Anonymous": 984340
+  },
+  {
+   "t": 186.7,
+   "Rss": 2289652,
+   "Pss": 1089499,
+   "Private_Dirty": 988808,
+   "Anonymous": 984480
+  },
+  {
+   "t": 191.8,
+   "Rss": 2307236,
+   "Pss": 1090315,
+   "Private_Dirty": 989628,
+   "Anonymous": 985292
+  },
+  {
+   "t": 196.9,
+   "Rss": 2342484,
+   "Pss": 1091759,
+   "Private_Dirty": 991080,
+   "Anonymous": 986736
+  },
+  {
+   "t": 201.9,
+   "Rss": 2342800,
+   "Pss": 1091879,
+   "Private_Dirty": 991200,
+   "Anonymous": 986864
+  },
+  {
+   "t": 207.0,
+   "Rss": 2360500,
+   "Pss": 1092687,
+   "Private_Dirty": 992024,
+   "Anonymous": 987684
+  },
+  {
+   "t": 212.0,
+   "Rss": 2377848,
+   "Pss": 1093399,
+   "Private_Dirty": 992736,
+   "Anonymous": 988396
+  },
+  {
+   "t": 217.1,
+   "Rss": 2378008,
+   "Pss": 1093503,
+   "Private_Dirty": 992860,
+   "Anonymous": 988500
+  },
+  {
+   "t": 222.1,
+   "Rss": 2412748,
+   "Pss": 1094839,
+   "Private_Dirty": 994188,
+   "Anonymous": 989844
+  },
+  {
+   "t": 227.2,
+   "Rss": 2412748,
+   "Pss": 1094839,
+   "Private_Dirty": 994188,
+   "Anonymous": 989844
+  },
+  {
+   "t": 232.2,
+   "Rss": 2430116,
+   "Pss": 1095643,
+   "Private_Dirty": 995016,
+   "Anonymous": 990652
+  },
+  {
+   "t": 237.3,
+   "Rss": 2447468,
+   "Pss": 1096327,
+   "Private_Dirty": 995748,
+   "Anonymous": 991336
+  },
+  {
+   "t": 242.3,
+   "Rss": 2465016,
+   "Pss": 1097043,
+   "Private_Dirty": 996656,
+   "Anonymous": 992092
+  },
+  {
+   "t": 247.4,
+   "Rss": 2465312,
+   "Pss": 1097171,
+   "Private_Dirty": 996728,
+   "Anonymous": 992204
+  },
+  {
+   "t": 252.5,
+   "Rss": 2465324,
+   "Pss": 1097211,
+   "Private_Dirty": 996768,
+   "Anonymous": 992244
+  },
+  {
+   "t": 257.5,
+   "Rss": 2465324,
+   "Pss": 1097211,
+   "Private_Dirty": 996768,
+   "Anonymous": 992244
+  },
+  {
+   "t": 262.6,
+   "Rss": 2465416,
+   "Pss": 1097343,
+   "Private_Dirty": 996924,
+   "Anonymous": 992392
+  },
+  {
+   "t": 267.6,
+   "Rss": 2482884,
+   "Pss": 1097763,
+   "Private_Dirty": 997348,
+   "Anonymous": 993104
+  },
+  {
+   "t": 272.7,
+   "Rss": 2482892,
+   "Pss": 1097783,
+   "Private_Dirty": 997372,
+   "Anonymous": 993124
+  },
+  {
+   "t": 277.7,
+   "Rss": 2482984,
+   "Pss": 1097863,
+   "Private_Dirty": 997456,
+   "Anonymous": 993228
+  },
+  {
+   "t": 282.8,
+   "Rss": 2482984,
+   "Pss": 1097863,
+   "Private_Dirty": 997456,
+   "Anonymous": 993228
+  },
+  {
+   "t": 287.8,
+   "Rss": 2482992,
+   "Pss": 1097883,
+   "Private_Dirty": 997476,
+   "Anonymous": 993252
+  },
+  {
+   "t": 292.9,
+   "Rss": 2483064,
+   "Pss": 1097911,
+   "Private_Dirty": 997504,
+   "Anonymous": 993280
+  },
+  {
+   "t": 298.0,
+   "Rss": 2483068,
+   "Pss": 1097923,
+   "Private_Dirty": 997516,
+   "Anonymous": 993292
+  },
+  {
+   "t": 303.0,
+   "Rss": 2483152,
+   "Pss": 1097975,
+   "Private_Dirty": 997560,
+   "Anonymous": 993344
+  },
+  {
+   "t": 308.1,
+   "Rss": 2483540,
+   "Pss": 1098443,
+   "Private_Dirty": 997916,
+   "Anonymous": 993700
+  },
+  {
+   "t": 313.1,
+   "Rss": 2484196,
+   "Pss": 1099027,
+   "Private_Dirty": 998500,
+   "Anonymous": 994284
+  },
+  {
+   "t": 318.2,
+   "Rss": 2484324,
+   "Pss": 1099123,
+   "Private_Dirty": 998596,
+   "Anonymous": 994380
+  },
+  {
+   "t": 323.2,
+   "Rss": 2484452,
+   "Pss": 1099283,
+   "Private_Dirty": 998756,
+   "Anonymous": 994540
+  },
+  {
+   "t": 328.3,
+   "Rss": 2484848,
+   "Pss": 1099711,
+   "Private_Dirty": 999188,
+   "Anonymous": 994972
+  },
+  {
+   "t": 333.3,
+   "Rss": 2485060,
+   "Pss": 1099895,
+   "Private_Dirty": 999372,
+   "Anonymous": 995156
+  },
+  {
+   "t": 338.4,
+   "Rss": 2485340,
+   "Pss": 1100199,
+   "Private_Dirty": 999760,
+   "Anonymous": 995540
+  },
+  {
+   "t": 343.5,
+   "Rss": 2485344,
+   "Pss": 1100231,
+   "Private_Dirty": 999792,
+   "Anonymous": 995572
+  },
+  {
+   "t": 348.5,
+   "Rss": 2485412,
+   "Pss": 1100355,
+   "Private_Dirty": 999920,
+   "Anonymous": 995636
+  },
+  {
+   "t": 353.6,
+   "Rss": 2485480,
+   "Pss": 1100395,
+   "Private_Dirty": 999960,
+   "Anonymous": 995676
+  },
+  {
+   "t": 358.6,
+   "Rss": 2485480,
+   "Pss": 1100455,
+   "Private_Dirty": 1000040,
+   "Anonymous": 995740
+  },
+  {
+   "t": 363.7,
+   "Rss": 2485492,
+   "Pss": 1100495,
+   "Private_Dirty": 1000084,
+   "Anonymous": 995784
+  },
+  {
+   "t": 368.7,
+   "Rss": 2485636,
+   "Pss": 1100639,
+   "Private_Dirty": 1000176,
+   "Anonymous": 995892
+  },
+  {
+   "t": 373.8,
+   "Rss": 2485648,
+   "Pss": 1100679,
+   "Private_Dirty": 1000232,
+   "Anonymous": 995932
+  },
+  {
+   "t": 378.8,
+   "Rss": 2485720,
+   "Pss": 1100735,
+   "Private_Dirty": 1000288,
+   "Anonymous": 995992
+  },
+  {
+   "t": 383.9,
+   "Rss": 2485784,
+   "Pss": 1100751,
+   "Private_Dirty": 1000300,
+   "Anonymous": 996008
+  },
+  {
+   "t": 389.0,
+   "Rss": 2485864,
+   "Pss": 1100799,
+   "Private_Dirty": 1000296,
+   "Anonymous": 996056
+  },
+  {
+   "t": 394.0,
+   "Rss": 2485872,
+   "Pss": 1100827,
+   "Private_Dirty": 1000328,
+   "Anonymous": 996084
+  },
+  {
+   "t": 399.1,
+   "Rss": 2485892,
+   "Pss": 1100874,
+   "Private_Dirty": 1000376,
+   "Anonymous": 996152
+  },
+  {
+   "t": 404.1,
+   "Rss": 2485900,
+   "Pss": 1100887,
+   "Private_Dirty": 1000388,
+   "Anonymous": 996164
+  },
+  {
+   "t": 409.2,
+   "Rss": 2485912,
+   "Pss": 1100919,
+   "Private_Dirty": 1000420,
+   "Anonymous": 996200
+  },
+  {
+   "t": 414.2,
+   "Rss": 2485912,
+   "Pss": 1100927,
+   "Private_Dirty": 1000428,
+   "Anonymous": 996208
+  },
+  {
+   "t": 419.3,
+   "Rss": 2486048,
+   "Pss": 1100975,
+   "Private_Dirty": 1000480,
+   "Anonymous": 996256
+  },
+  {
+   "t": 424.3,
+   "Rss": 2486148,
+   "Pss": 1101051,
+   "Private_Dirty": 1000548,
+   "Anonymous": 996332
+  },
+  {
+   "t": 429.4,
+   "Rss": 2486252,
+   "Pss": 1101135,
+   "Private_Dirty": 1000632,
+   "Anonymous": 996416
+  },
+  {
+   "t": 434.5,
+   "Rss": 2486336,
+   "Pss": 1101167,
+   "Private_Dirty": 1000664,
+   "Anonymous": 996448
+  },
+  {
+   "t": 439.5,
+   "Rss": 2486408,
+   "Pss": 1101195,
+   "Private_Dirty": 1000692,
+   "Anonymous": 996476
+  },
+  {
+   "t": 444.6,
+   "Rss": 2486496,
+   "Pss": 1101251,
+   "Private_Dirty": 1000748,
+   "Anonymous": 996536
+  },
+  {
+   "t": 449.6,
+   "Rss": 2486580,
+   "Pss": 1101283,
+   "Private_Dirty": 1000780,
+   "Anonymous": 996572
+  },
+  {
+   "t": 454.7,
+   "Rss": 2486664,
+   "Pss": 1101339,
+   "Private_Dirty": 1000836,
+   "Anonymous": 996628
+  },
+  {
+   "t": 459.7,
+   "Rss": 2486736,
+   "Pss": 1101367,
+   "Private_Dirty": 1000872,
+   "Anonymous": 996656
+  },
+  {
+   "t": 464.8,
+   "Rss": 2486752,
+   "Pss": 1101399,
+   "Private_Dirty": 1000904,
+   "Anonymous": 996688
+  },
+  {
+   "t": 469.8,
+   "Rss": 2486788,
+   "Pss": 1101467,
+   "Private_Dirty": 1000972,
+   "Anonymous": 996756
+  },
+  {
+   "t": 474.9,
+   "Rss": 2486796,
+   "Pss": 1101475,
+   "Private_Dirty": 1000980,
+   "Anonymous": 996764
+  },
+  {
+   "t": 480.0,
+   "Rss": 2486796,
+   "Pss": 1101479,
+   "Private_Dirty": 1000984,
+   "Anonymous": 996768
+  },
+  {
+   "t": 485.0,
+   "Rss": 2486868,
+   "Pss": 1101499,
+   "Private_Dirty": 1001004,
+   "Anonymous": 996788
+  },
+  {
+   "t": 490.1,
+   "Rss": 2486884,
+   "Pss": 1101527,
+   "Private_Dirty": 1001032,
+   "Anonymous": 996816
+  },
+  {
+   "t": 495.1,
+   "Rss": 2487040,
+   "Pss": 1101595,
+   "Private_Dirty": 1001104,
+   "Anonymous": 996884
+  },
+  {
+   "t": 500.2,
+   "Rss": 2487040,
+   "Pss": 1101599,
+   "Private_Dirty": 1001108,
+   "Anonymous": 996888
+  },
+  {
+   "t": 505.2,
+   "Rss": 2487056,
+   "Pss": 1101619,
+   "Private_Dirty": 1001128,
+   "Anonymous": 996908
+  },
+  {
+   "t": 510.3,
+   "Rss": 2487156,
+   "Pss": 1101675,
+   "Private_Dirty": 1001184,
+   "Anonymous": 996964
+  },
+  {
+   "t": 515.3,
+   "Rss": 2487168,
+   "Pss": 1101699,
+   "Private_Dirty": 1001212,
+   "Anonymous": 996988
+  },
+  {
+   "t": 520.4,
+   "Rss": 2487176,
+   "Pss": 1101723,
+   "Private_Dirty": 1001236,
+   "Anonymous": 997012
+  },
+  {
+   "t": 525.5,
+   "Rss": 2487320,
+   "Pss": 1101827,
+   "Private_Dirty": 1001340,
+   "Anonymous": 997060
+  },
+  {
+   "t": 530.5,
+   "Rss": 2487388,
+   "Pss": 1101855,
+   "Private_Dirty": 1001368,
+   "Anonymous": 997092
+  },
+  {
+   "t": 535.6,
+   "Rss": 2487412,
+   "Pss": 1101911,
+   "Private_Dirty": 1001428,
+   "Anonymous": 997148
+  },
+  {
+   "t": 540.7,
+   "Rss": 2487476,
+   "Pss": 1101919,
+   "Private_Dirty": 1001376,
+   "Anonymous": 997156
+  },
+  {
+   "t": 545.7,
+   "Rss": 2487508,
+   "Pss": 1101979,
+   "Private_Dirty": 1001436,
+   "Anonymous": 997216
+  },
+  {
+   "t": 550.8,
+   "Rss": 2487592,
+   "Pss": 1102015,
+   "Private_Dirty": 1001472,
+   "Anonymous": 997256
+  },
+  {
+   "t": 555.8,
+   "Rss": 2487616,
+   "Pss": 1102071,
+   "Private_Dirty": 1001528,
+   "Anonymous": 997312
+  },
+  {
+   "t": 560.9,
+   "Rss": 2487692,
+   "Pss": 1102103,
+   "Private_Dirty": 1001504,
+   "Anonymous": 997340
+  },
+  {
+   "t": 565.9,
+   "Rss": 2487696,
+   "Pss": 1102127,
+   "Private_Dirty": 1001528,
+   "Anonymous": 997368
+  },
+  {
+   "t": 571.0,
+   "Rss": 2487724,
+   "Pss": 1102167,
+   "Private_Dirty": 1001568,
+   "Anonymous": 997408
+  },
+  {
+   "t": 576.0,
+   "Rss": 2487752,
+   "Pss": 1102231,
+   "Private_Dirty": 1001636,
+   "Anonymous": 997472
+  },
+  {
+   "t": 581.1,
+   "Rss": 2487752,
+   "Pss": 1102231,
+   "Private_Dirty": 1001636,
+   "Anonymous": 997472
+  },
+  {
+   "t": 586.2,
+   "Rss": 2487840,
+   "Pss": 1102275,
+   "Private_Dirty": 1001632,
+   "Anonymous": 997512
+  },
+  {
+   "t": 591.2,
+   "Rss": 2487852,
+   "Pss": 1102287,
+   "Private_Dirty": 1001644,
+   "Anonymous": 997524
+  },
+  {
+   "t": 596.3,
+   "Rss": 2487876,
+   "Pss": 1102323,
+   "Private_Dirty": 1001680,
+   "Anonymous": 997560
+  },
+  {
+   "t": 601.3,
+   "Rss": 2487980,
+   "Pss": 1102395,
+   "Private_Dirty": 1001752,
+   "Anonymous": 997632
+  },
+  {
+   "t": 606.4,
+   "Rss": 2488068,
+   "Pss": 1102463,
+   "Private_Dirty": 1001816,
+   "Anonymous": 997700
+  },
+  {
+   "t": 611.4,
+   "Rss": 2488076,
+   "Pss": 1102483,
+   "Private_Dirty": 1001836,
+   "Anonymous": 997720
+  },
+  {
+   "t": 616.5,
+   "Rss": 2333020,
+   "Pss": 1040374,
+   "Private_Dirty": 940172,
+   "Anonymous": 935716
+  },
+  {
+   "t": 621.5,
+   "Rss": 2178168,
+   "Pss": 977658,
+   "Private_Dirty": 877536,
+   "Anonymous": 873552
+  },
+  {
+   "t": 626.6,
+   "Rss": 2178488,
+   "Pss": 977707,
+   "Private_Dirty": 877524,
+   "Anonymous": 873600
+  },
+  {
+   "t": 631.6,
+   "Rss": 2178512,
+   "Pss": 977767,
+   "Private_Dirty": 877584,
+   "Anonymous": 873664
+  },
+  {
+   "t": 636.7,
+   "Rss": 2178716,
+   "Pss": 977819,
+   "Private_Dirty": 877644,
+   "Anonymous": 873724
+  },
+  {
+   "t": 641.7,
+   "Rss": 2178784,
+   "Pss": 977847,
+   "Private_Dirty": 877672,
+   "Anonymous": 873756
+  },
+  {
+   "t": 646.8,
+   "Rss": 2024120,
+   "Pss": 915715,
+   "Private_Dirty": 816012,
+   "Anonymous": 811708
+  },
+  {
+   "t": 651.8,
+   "Rss": 2024136,
+   "Pss": 915735,
+   "Private_Dirty": 816032,
+   "Anonymous": 811728
+  },
+  {
+   "t": 656.9,
+   "Rss": 1713916,
+   "Pss": 790559,
+   "Private_Dirty": 691624,
+   "Anonymous": 687340
+  },
+  {
+   "t": 661.9,
+   "Rss": 1714000,
+   "Pss": 790582,
+   "Private_Dirty": 691648,
+   "Anonymous": 687364
+  },
+  {
+   "t": 667.0,
+   "Rss": 1714008,
+   "Pss": 790591,
+   "Private_Dirty": 691656,
+   "Anonymous": 687372
+  },
+  {
+   "t": 672.0,
+   "Rss": 1714080,
+   "Pss": 790619,
+   "Private_Dirty": 691688,
+   "Anonymous": 687400
+  },
+  {
+   "t": 677.0,
+   "Rss": 1559280,
+   "Pss": 727863,
+   "Private_Dirty": 629216,
+   "Anonymous": 625232
+  },
+  {
+   "t": 682.1,
+   "Rss": 1559292,
+   "Pss": 727879,
+   "Private_Dirty": 629232,
+   "Anonymous": 625248
+  },
+  {
+   "t": 687.1,
+   "Rss": 1559292,
+   "Pss": 727883,
+   "Private_Dirty": 629236,
+   "Anonymous": 625252
+  },
+  {
+   "t": 692.2,
+   "Rss": 1559280,
+   "Pss": 727871,
+   "Private_Dirty": 629224,
+   "Anonymous": 625240
+  },
+  {
+   "t": 697.2,
+   "Rss": 1404300,
+   "Pss": 665530,
+   "Private_Dirty": 567268,
+   "Anonymous": 563128
+  },
+  {
+   "t": 702.2,
+   "Rss": 1404308,
+   "Pss": 665539,
+   "Private_Dirty": 567276,
+   "Anonymous": 563136
+  },
+  {
+   "t": 707.3,
+   "Rss": 1404316,
+   "Pss": 665555,
+   "Private_Dirty": 567292,
+   "Anonymous": 563152
+  },
+  {
+   "t": 712.3,
+   "Rss": 1404324,
+   "Pss": 665575,
+   "Private_Dirty": 567312,
+   "Anonymous": 563180
+  },
+  {
+   "t": 717.4,
+   "Rss": 1404324,
+   "Pss": 665575,
+   "Private_Dirty": 567312,
+   "Anonymous": 563180
+  },
+  {
+   "t": 722.4,
+   "Rss": 1404332,
+   "Pss": 665583,
+   "Private_Dirty": 567320,
+   "Anonymous": 563188
+  },
+  {
+   "t": 727.5,
+   "Rss": 1249316,
+   "Pss": 602898,
+   "Private_Dirty": 505160,
+   "Anonymous": 500976
+  },
+  {
+   "t": 732.5,
+   "Rss": 1249328,
+   "Pss": 602927,
+   "Private_Dirty": 505188,
+   "Anonymous": 501004
+  },
+  {
+   "t": 737.5,
+   "Rss": 1249340,
+   "Pss": 602943,
+   "Private_Dirty": 505204,
+   "Anonymous": 501020
+  },
+  {
+   "t": 742.6,
+   "Rss": 1093884,
+   "Pss": 539910,
+   "Private_Dirty": 442864,
+   "Anonymous": 438832
+  },
+  {
+   "t": 747.6,
+   "Rss": 783504,
+   "Pss": 414050,
+   "Private_Dirty": 318160,
+   "Anonymous": 314436
+  },
+  {
+   "t": 752.6,
+   "Rss": 783504,
+   "Pss": 414051,
+   "Private_Dirty": 318160,
+   "Anonymous": 314436
+  },
+  {
+   "t": 757.7,
+   "Rss": 783496,
+   "Pss": 414043,
+   "Private_Dirty": 318152,
+   "Anonymous": 314428
+  },
+  {
+   "t": 762.7,
+   "Rss": 473080,
+   "Pss": 287658,
+   "Private_Dirty": 193384,
+   "Anonymous": 190088
+  },
+  {
+   "t": 767.7,
+   "Rss": 473096,
+   "Pss": 287691,
+   "Private_Dirty": 193428,
+   "Anonymous": 190120
+  },
+  {
+   "t": 772.7,
+   "Rss": 473108,
+   "Pss": 287703,
+   "Private_Dirty": 193440,
+   "Anonymous": 190132
+  },
+  {
+   "t": 777.8,
+   "Rss": 162748,
+   "Pss": 160394,
+   "Private_Dirty": 158836,
+   "Anonymous": 65776
+  },
+  {
+   "t": 782.8,
+   "Rss": 162748,
+   "Pss": 160395,
+   "Private_Dirty": 158836,
+   "Anonymous": 65780
+  },
+  {
+   "t": 787.8,
+   "Rss": 162748,
+   "Pss": 160395,
+   "Private_Dirty": 158836,
+   "Anonymous": 65780
+  },
+  {
+   "t": 792.8,
+   "Rss": 162740,
+   "Pss": 160387,
+   "Private_Dirty": 158828,
+   "Anonymous": 65772
+  },
+  {
+   "t": 797.8,
+   "Rss": 162740,
+   "Pss": 160387,
+   "Private_Dirty": 158828,
+   "Anonymous": 65772
+  },
+  {
+   "t": 802.8,
+   "Rss": 162740,
+   "Pss": 160387,
+   "Private_Dirty": 158828,
+   "Anonymous": 65772
+  },
+  {
+   "t": 807.8,
+   "Rss": 162740,
+   "Pss": 160387,
+   "Private_Dirty": 158828,
+   "Anonymous": 65772
+  }
+ ]
+}
