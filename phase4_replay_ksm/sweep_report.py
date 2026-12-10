@@ -55,10 +55,14 @@ def main():
             if got != setting or k["run"] != 1:
                 raise SystemExit(f"{f}: tagged {setting} but KSM ran with {got}, run={k['run']}")
         runs[s["cohort"]][setting][s["rep"]] = r
+    smart = {r["ksm_status"].get("smart_scan") for by in runs.values() for s, v in by.items() if s != "nocomp"
+             for r in v.values()}
+    if len(smart) > 1:
+        raise SystemExit(f"sweep {a.sweep} mixes smart_scan values {smart}")
     if not runs:
         raise SystemExit(f"no results for sweep {a.sweep}")
 
-    lines = ["| cohort | pages × sleep | max rate (MiB/s) | M_avg (MiB) | **KSM saving S** | full scans | ksmd (cores) | cmd median (ms) | slowdown | exit codes match | reps |",
+    lines = [f"smart_scan = {smart.pop() if smart else '-'}", "", "| cohort | pages × sleep | max rate (MiB/s) | M_avg (MiB) | **KSM saving S** | full scans | ksmd (cores) | cmd median (ms) | slowdown | exit codes match | reps |",
              "|---|---|---|---|---|---|---|---|---|---|---|"]
     curves = {}
     for cohort, by in sorted(runs.items(), reverse=True):

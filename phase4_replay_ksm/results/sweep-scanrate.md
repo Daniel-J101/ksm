@@ -1,3 +1,5 @@
+smart_scan = 1
+
 | cohort | pages × sleep | max rate (MiB/s) | M_avg (MiB) | **KSM saving S** | full scans | ksmd (cores) | cmd median (ms) | slowdown | exit codes match | reps |
 |---|---|---|---|---|---|---|---|---|---|---|
 | aiohttp-f0d74880deec-rollout | KSM off | 0 | 763.8 ± 1.5 | – | 0 | 0 | 132.8 ± 1.1 | 1× | 1389/1389 | 3 |

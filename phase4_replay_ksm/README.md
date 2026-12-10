@@ -160,10 +160,39 @@ Full table: [`results/sweep-scanrate.md`](results/sweep-scanrate.md).
 - **Diminishing returns.** 1000 × 20 ms gets about 70% of the pilot setting's Rollout
   saving (78% for GAF) for under 40% of the ksmd CPU, with +7% median command time instead of +18%.
 - **The saving is still rising at the fastest setting** (Rollout 9.0 → 10.4 %), so the pilot
-  number is the best measured, not KSM's ceiling (see the similarity section: smart_scan holds it back).
+  number is the best measured with smart_scan on, not KSM's ceiling (see the similarity section: smart_scan holds it back).
 - End-to-end slowdown is at most 1.4% at every setting.
 - These are ~80 s trajectories. Longer-lived sandboxes give a slow ksmd more time, so the
   rate needed should drop; not tested.
+
+## Scan-rate sweep with smart_scan off (2026-12-09/10)
+
+Same sweep, node, template build and traces, with `smart_scan=0` and its own KSM-off runs
+(`sudo -E env SMART_SCAN=0 SWEEP=smartoff bash run_sweep.sh <template dir> <traces dir>`). 3 reps, all exit
+codes match. Full table: [`results/sweep-smartoff.md`](results/sweep-smartoff.md). The smart_scan = 1 sweep is in brackets.
+
+| pages × sleep | **S Rollout** | **S GAF** | ksmd cores, Rollout | Rollout cmd median (ms) |
+|---|---|---|---|---|
+| KSM off | – | – | 0 | 132.1 (132.8) |
+| 100 × 200 ms | 0.0 ± 1.1 % (−0.2) | 0.1 ± 0.2 % (0.0) | 0.001 (0.001) | 132.1 (133.8) |
+| 100 × 20 ms | 0.2 ± 1.0 % (0.4) | 2.1 ± 0.1 % (1.8) | 0.011 (0.011) | 133.4 (133.8) |
+| 300 × 20 ms | 3.1 ± 0.1 % (3.5) | 4.0 ± 0.2 % (2.7) | 0.050 (0.055) | 137.7 (135.2) |
+| 1000 × 20 ms | 9.0 ± 0.8 % (7.2) | 5.1 ± 0.5 % (3.5) | 0.22 (0.21) | 145.0 (142.2) |
+| 3000 × 20 ms | 12.2 ± 0.6 % (9.0) | 6.1 ± 0.5 % (4.1) | 0.47 (0.44) | 156.4 (149.5) |
+| 10000 × 20 ms | **13.6 ± 0.8 %** (10.4) | **7.2 ± 1.0 %** (4.5) | 0.67 (0.58) | 165.9 (157.3) |
+
+![scan-rate sweep, smart_scan off](results/sweep-smartoff.png)
+
+- **Turning smart_scan off raises the best saving** from 10.4 to 13.6 % (Rollout) and 4.5 to 7.2 % (GAF).
+- **That is close to the ceiling.** At 10000 × 20 ms KSM merges 13.7 % of private memory for Rollout (identical
+  pages: 16.8 %) and 7.1 % for GAF (7.6 %). With smart_scan on it was 9.8 % and 4.4 %.
+- **It costs more at the same setting:** about 16 % more ksmd CPU at 10000 × 20 ms, and the median command is
+  26 % slower than KSM off for Rollout (17 % GAF), against 18 % (9 %) with smart_scan on. End-to-end slowdown is at most 1.5 %.
+- **But it is the better trade for Rollout:** 3000 × 20 ms with it off saves more than 10000 × 20 ms with it on
+  (12.2 vs 10.4 %) for less ksmd CPU (0.47 vs 0.58 cores) and the same command time (156 vs 157 ms).
+- **The scan rate still matters most.** At the kernel's default rate the saving stays near zero for Rollout
+  and about 2 % for GAF, whatever smart_scan is.
+- The two sweeps ran one after the other, not interleaved; their KSM-off runs agree within 0.3 % in memory.
 
 ## Page similarity: what can KSM merge at best? (2026-12-09)
 
@@ -196,7 +225,7 @@ cross slightly near the end, when sandboxes exit.
 **`smart_scan` keeps KSM from reaching its ceiling.** `--ksm-check 30` freezes the replay at
 30 s with KSM on, waits 30 s, then counts duplicates in that same memory (one run each):
 
-| 10000 × 20 ms | identical pages | merged, smart_scan = 1 (kernel default; every run so far) | merged, smart_scan = 0 |
+| 10000 × 20 ms | identical pages | merged, smart_scan = 1 (kernel default) | merged, smart_scan = 0 |
 |---|---|---|---|
 | Rollout | 17.2 % | 14.5 % after 30 s frozen (9.5 % when frozen) | **17.2 %** (14.1 % when frozen) |
 | GAF | 7.7 % | 4.9 % (4.2 %) | **7.7 %** (7.1 %) |
@@ -205,8 +234,8 @@ cross slightly near the end, when sandboxes exit.
 - With it on, KSM stops short even after 80–300 more scans of frozen memory. smart_scan makes ksmd
   skip pages that did not merge on earlier scans; why some duplicates stay unmerged for good
   was not traced.
-- So **the 10.4 % / 4.5 % above are smart_scan = 1 results.** The time-averaged saving with
-  it off, and its CPU cost (fewer, longer scans), are not measured yet.
+- So **the 10.4 % / 4.5 % in the pilot and first sweep are smart_scan = 1 results.** With it off the
+  time-averaged saving is 13.6 % / 7.2 % (see the smart_scan-off sweep above).
 
 Other readings:
 - **Duplicates fade as agents diverge:** Rollout's ceiling falls from 22.7 % of private memory at
@@ -226,5 +255,5 @@ pages it counts. Its figure is therefore no evidence that KSM should save 76–9
 
 ## Caveats and next
 
-One small task (aiohttp, short trajectories, ~80 s); a single NUMA node. Next: rerun
-the matrix and sweep with smart_scan off, then the 10-repo collection.
+One small task (aiohttp, short trajectories, ~80 s); a single NUMA node. Next: the
+10-repo collection.

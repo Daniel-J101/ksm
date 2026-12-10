@@ -166,16 +166,17 @@ Details are in each phase's README; here's why things are the way they are.
 - `M(t) = serve Anonymous − baseline − pages_sharing × 4 KiB` (validated in the
   1b gate). NoComp and KSM both run with mergeable mappings; only ksmd differs.
 - KSM pilot knobs are **aggressive** (10 000 pages / 20 ms = 100× the kernel
-  default; 1000× this image's boot setting) → the best saving
+  default; 1000× this image's boot setting) → the best saving with smart_scan on
   measured, not a ceiling: in the scan-rate sweep S was still rising there, and was ≈ 0 at the boot
   setting and 0.4% (Rollout) / 1.8% (GAF) at the kernel default. ksmd ran ~460 full
   scans per 80 s Rollout run. It slows tool execution (median command +17%
   Rollout / +9% GAF) but barely the wall time (+1%), because agents are idle in
   LLM think time most of the time. Sweep table:
   `phase4_replay_ksm/README.md`.
-- **All KSM results so far have `smart_scan=1` (kernel default), which leaves mergeable pages unmerged.** Identical
-  pages are 16.8% (Rollout) / 7.6% (GAF) of private memory; KSM merged 9.8% / 4.4%. With `SMART_SCAN=0` it
-  reached the full ceiling in a frozen-replay check. The saving with it off is not measured yet.
+- **`smart_scan=1` (kernel default, and our pilot setting) leaves mergeable pages unmerged.** With `SMART_SCAN=0` the
+  best saving rises from 10.4% to 13.6% (Rollout) and 4.5% to 7.2% (GAF). KSM then merges 13.7% / 7.1% of private
+  memory, against a ceiling of 16.8% / 7.6% (identical pages). Cost at that setting: ~16% more ksmd CPU, median
+  command +26% / +17% vs KSM off. `tools/ksm_ctl.sh` still defaults to `smart_scan=1`.
 
 ## Conventions
 
