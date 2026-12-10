@@ -8,7 +8,8 @@
 #   sudo -E REPS=1 COHORTS=gaf SETTINGS="100x20 10000x20" SWEEP=try bash run_sweep.sh ...
 #
 # SETTINGS = <pages_to_scan>x<sleep_millisecs>. Result tags: <SWEEP>@nocomp, <SWEEP>@100x20, ...
-# Other knobs come from the environment, e.g. SMART_SCAN=0 SWEEP=smartoff (use one SWEEP name per value).
+# Other knobs come from the environment (default SMART_SCAN=0); use one SWEEP name per value.
+# Existing sweeps: scanrate = SMART_SCAN=1, smartoff = SMART_SCAN=0.
 # Safe to re-run: finished runs of the same SWEEP are skipped. ~95 s per run.
 # Then: $R2E_DIR/.venv/bin/python sweep_report.py --sweep <SWEEP>
 set -euo pipefail

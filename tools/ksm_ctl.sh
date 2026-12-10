@@ -16,7 +16,7 @@
 : "${USE_ZERO_PAGES:=0}"          # 0 = kernel default
 : "${MAX_PAGE_SHARING:=256}"      # kernel default
 : "${ADVISOR_MODE:=none}"         # none = fixed pages_to_scan (reproducible)
-: "${SMART_SCAN:=1}"              # kernel default
+: "${SMART_SCAN:=0}"              # kernel default 1 (6.7+), which leaves mergeable pages unmerged; was 1 here until 2026-12-10
 set -euo pipefail
 
 K=/sys/kernel/mm/ksm
@@ -76,6 +76,6 @@ case "${1:-status}" in
         w advisor_mode "$ADVISOR_MODE"
         w smart_scan "$SMART_SCAN"
         echo 1 > "$K/run"
-        echo "KSM on: pages_to_scan=$PAGES_TO_SCAN sleep_ms=$SLEEP_MILLISECS merge_across_nodes=$MERGE_ACROSS_NODES use_zero_pages=$USE_ZERO_PAGES" >&2 ;;
+        echo "KSM on: pages_to_scan=$PAGES_TO_SCAN sleep_ms=$SLEEP_MILLISECS merge_across_nodes=$MERGE_ACROSS_NODES use_zero_pages=$USE_ZERO_PAGES smart_scan=$SMART_SCAN" >&2 ;;
     *) echo "usage: $0 status|off|on"; exit 1 ;;
 esac

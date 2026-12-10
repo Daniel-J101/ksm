@@ -1,0 +1,695 @@
+{
+ "format": "ksm-trace-v1",
+ "meta": {
+  "mode": "rollout",
+  "k": 2,
+  "cohort": "scrapy-fbb411a80572-rollout",
+  "temperature": 0.333,
+  "role": null,
+  "max_steps": 40,
+  "max_steps_absolute": 50,
+  "model": "deepseek/deepseek-flash",
+  "served_models": [
+   "deepseek-flash"
+  ],
+  "scaffold": "r2egym/fn_calling",
+  "r2e_config": "src/r2egym/agenthub/config/r2egym/edit_fn_calling.yaml",
+  "r2e_llm_label": "gpt-compat/deepseek-flash",
+  "r2e_commit": "0d94c4eb9431cd195c55a7ea3abd54006c9a1735",
+  "task": {
+   "repo": "scrapy",
+   "repo_index": 0,
+   "dataset": "R2E-Gym/R2E-Gym-Lite",
+   "split": "train",
+   "dataset_row": 4102,
+   "commit": "fbb411a805724fec50b786f369be79dc221c798e",
+   "docker_image": "namanjain12/scrapy_final:fbb411a805724fec50b786f369be79dc221c798e"
+  },
+  "template_id": "24cd4bea67d93925",
+  "recorded_utc": "2026-12-10T01:34:12+00:00",
+  "recorder": "ksm/phase3_traces/record.py"
+ },
+ "result": {
+  "exit_reason": "agent",
+  "reward": 1.0,
+  "n_steps": 20,
+  "n_llm_calls": 20,
+  "llm_errors": 0,
+  "wall_s": 89.0,
+  "llm_s": 35.0,
+  "tokens": {
+   "prompt_tokens": 171678,
+   "completion_tokens": 4549,
+   "cache_hit": 162944,
+   "cache_miss": 8734,
+   "reasoning_tokens": 1986
+  },
+  "cost_usd_est": 0.0091,
+  "output_patch_sha": "60c5247347a20e7c",
+  "output_patch_len": 1620
+ },
+ "setup": [
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv /root/.venv",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv/bin/python /root/.local/bin/python",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv/bin/python /root/.local/bin/python3",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /testbed/.venv/bin -type f -executable -exec ln -sf {} /root/.local/bin/ \\;",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "uv pip install chardet",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find . -name '*.pyc' -delete",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find . -name '__pycache__' -exec rm -rf {} +",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /r2e_tests -name '*.pyc' -delete",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /r2e_tests -name '__pycache__' -exec rm -rf {} +",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "mv /testbed/run_tests.sh /root/run_tests.sh",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "mv /testbed/r2e_tests /root/r2e_tests",
+   "error_code": "Error: Exit code 1"
+  },
+  {
+   "kind": "run",
+   "code": "mv /r2e_tests /root/r2e_tests",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /root/r2e_tests /testbed/r2e_tests",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv /root/.venv",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv/bin/python /root/.local/bin/python",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv/bin/python /root/.local/bin/python3",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /testbed/.venv/bin -type f -executable -exec ln -sf {} /root/.local/bin/ \\;",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "uv pip install chardet",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find . -name '*.pyc' -delete",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find . -name '__pycache__' -exec rm -rf {} +",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /r2e_tests -name '*.pyc' -delete",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /r2e_tests -name '__pycache__' -exec rm -rf {} +",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "mv /testbed/run_tests.sh /root/run_tests.sh",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "mv /testbed/r2e_tests /root/r2e_tests",
+   "error_code": "Error: Exit code 1"
+  },
+  {
+   "kind": "run",
+   "code": "mv /r2e_tests /root/r2e_tests",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /root/r2e_tests /testbed/r2e_tests",
+   "error_code": "0"
+  },
+  {
+   "kind": "copy",
+   "src": "src/r2egym/agenthub/tools/r2egym/file_editor.py",
+   "dest": "/usr/local/bin/file_editor"
+  },
+  {
+   "kind": "run",
+   "code": "chmod +x /usr/local/bin/file_editor",
+   "error_code": "0"
+  },
+  {
+   "kind": "copy",
+   "src": "src/r2egym/agenthub/tools/search.py",
+   "dest": "/usr/local/bin/search"
+  },
+  {
+   "kind": "run",
+   "code": "chmod +x /usr/local/bin/search",
+   "error_code": "0"
+  },
+  {
+   "kind": "copy",
+   "src": "src/r2egym/agenthub/tools/r2egym/execute_bash.py",
+   "dest": "/usr/local/bin/execute_bash"
+  },
+  {
+   "kind": "run",
+   "code": "chmod +x /usr/local/bin/execute_bash",
+   "error_code": "0"
+  },
+  {
+   "kind": "copy",
+   "src": "src/r2egym/agenthub/tools/finish.py",
+   "dest": "/usr/local/bin/finish"
+  },
+  {
+   "kind": "run",
+   "code": "chmod +x /usr/local/bin/finish",
+   "error_code": "0"
+  }
+ ],
+ "replay": [
+  {
+   "step": 0,
+   "think_time_ms_before": 1179.2,
+   "code": "execute_bash --cmd 'cd /testbed && ls -la && find . -maxdepth 2 -type d | head -50'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 233.4,
+   "rec_error_code": "0",
+   "rec_output_len": 2585,
+   "rec_output_sha": "88306a57a87881c4"
+  },
+  {
+   "step": 1,
+   "think_time_ms_before": 1124.5,
+   "code": "search --search_term 'class CaselessDict' --path /testbed/scrapy/utils/datatypes.py",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 139.8,
+   "rec_error_code": "0",
+   "rec_output_len": 102,
+   "rec_output_sha": "a18358ffe2e4de1e"
+  },
+  {
+   "step": 2,
+   "think_time_ms_before": 1302.4,
+   "code": "file_editor view --path /testbed/scrapy/utils/datatypes.py --view_range '[1, 80]'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 3754.5,
+   "rec_error_code": "0",
+   "rec_output_len": 3253,
+   "rec_output_sha": "18a53c4a832fe569"
+  },
+  {
+   "step": 3,
+   "think_time_ms_before": 1042.9,
+   "code": "file_editor view --path /testbed/scrapy/utils/datatypes.py --view_range '[180, 300]'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 164.5,
+   "rec_error_code": "0",
+   "rec_output_len": 4133,
+   "rec_output_sha": "7c41b6281da4767f"
+  },
+  {
+   "step": 4,
+   "think_time_ms_before": 1525.2,
+   "code": "search --path /testbed/tests --search_term CaselessDict",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 138.9,
+   "rec_error_code": "0",
+   "rec_output_len": 152,
+   "rec_output_sha": "f9b7d0f5091f2502"
+  },
+  {
+   "step": 5,
+   "think_time_ms_before": 1200.1,
+   "code": "execute_bash --cmd 'cd /testbed && grep -n \"CaselessDict\" tests/test_utils_datatypes.py && sed -n '\"'\"'1,60p'\"'\"' tests/test_utils_datatypes.py && cat setup.py | grep -i python && .venv/bin/python --version'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 131.9,
+   "rec_error_code": "0",
+   "rec_output_len": 2827,
+   "rec_output_sha": "4c5a87d42c1a0836"
+  },
+  {
+   "step": 6,
+   "think_time_ms_before": 2169.4,
+   "code": "execute_bash --cmd 'cd /testbed && .venv/bin/python -c \"import six; print(six.__version__); from six.moves import collections_abc; print(collections_abc.Mapping)\" 2>&1; .venv/bin/python -c \"from collections.abc import Mapping; print(Mapping)\"'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 248.2,
+   "rec_error_code": "0",
+   "rec_output_len": 98,
+   "rec_output_sha": "fd0f289b8bb1206a"
+  },
+  {
+   "step": 7,
+   "think_time_ms_before": 2357.3,
+   "code": "execute_bash --cmd 'cd /testbed && grep -rn \"Mapping\" scrapy tests | head -30 && grep -rn \"collections_abc\\|collections import Mapping\\|collections.abc\" scrapy | head'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 153.6,
+   "rec_error_code": "0",
+   "rec_output_len": 341,
+   "rec_output_sha": "c4a94b36209db3cb"
+  },
+  {
+   "step": 8,
+   "think_time_ms_before": 1300.4,
+   "code": "execute_bash --cmd 'cd /testbed && .venv/bin/python -W error::DeprecationWarning -c \"from collections import Mapping; print(Mapping)\" 2>&1 | head'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 161.4,
+   "rec_error_code": "0",
+   "rec_output_len": 543,
+   "rec_output_sha": "d30004c6f5705e9d"
+  },
+  {
+   "step": 9,
+   "think_time_ms_before": 3044.2,
+   "code": "execute_bash --cmd 'cd /testbed && cat pytest.ini && cat conftest.py && sed -n '\"'\"'1,20p'\"'\"' scrapy/utils/datatypes.py'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 112.6,
+   "rec_error_code": "0",
+   "rec_output_len": 1804,
+   "rec_output_sha": "6ec8b4890d8d77ee"
+  },
+  {
+   "step": 10,
+   "think_time_ms_before": 3689.1,
+   "code": "file_editor create --path /testbed/reproduce_issue.py --file_text 'import signal\nimport sys\n\nfrom collections.abc import Mapping\nfrom scrapy.utils.datatypes import CaselessDict\n\n\nclass MyMapping(Mapping):\n    def __init__(self, **kwargs):\n        self._data = kwargs\n\n    def __getitem__(self, key):\n        return self._data[key]\n\n    def __iter__(self):\n        return iter(self._data)\n\n    def __len__(self):\n        return len(self._data)\n\n\ndef _timeout_handler(signum, frame):\n    print(\"TIMEOUT: reproduce script exceeded 20 seconds\")\n    sys.exit(2)\n\n\ndef main():\n    signal.signal(signal.SIGALRM, _timeout_handler)\n    signal.alarm(20)\n    try:\n        seq = MyMapping(red=1, black=3)\n        d = CaselessDict(seq)\n        assert d['\"'\"'RED'\"'\"'] == 1, d\n        assert d['\"'\"'Black'\"'\"'] == 3, d\n        print(\"SUCCESS: CaselessDict accepted Mapping subclass:\", dict(d))\n    finally:\n        signal.alarm(0)\n\n\nif __name__ == '\"'\"'__main__'\"'\"':\n    main()\n'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 158.3,
+   "rec_error_code": "0",
+   "rec_output_len": 1366,
+   "rec_output_sha": "252096b081f5d983"
+  },
+  {
+   "step": 11,
+   "think_time_ms_before": 1145.6,
+   "code": "execute_bash --cmd 'cd /testbed && .venv/bin/python reproduce_issue.py 2>&1 | tail -30'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 6618.5,
+   "rec_error_code": "0",
+   "rec_output_len": 590,
+   "rec_output_sha": "c8a1a6dfc4627707"
+  },
+  {
+   "step": 12,
+   "think_time_ms_before": 1554.5,
+   "code": "file_editor str_replace --path /testbed/scrapy/utils/datatypes.py --old_str 'import copy\nimport six\nimport warnings\nfrom collections import OrderedDict\n\nfrom scrapy.exceptions import ScrapyDeprecationWarning' --new_str 'import copy\nimport six\nimport warnings\nfrom collections import OrderedDict\n\ntry:\n    from collections.abc import Mapping\nexcept ImportError:  # Python 2\n    from collections import Mapping\n\nfrom scrapy.exceptions import ScrapyDeprecationWarning'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 238.8,
+   "rec_error_code": "0",
+   "rec_output_len": 779,
+   "rec_output_sha": "8ab4000d4e721862"
+  },
+  {
+   "step": 13,
+   "think_time_ms_before": 1219.1,
+   "code": "file_editor str_replace --new_str '    def update(self, seq):\n        seq = seq.items() if isinstance(seq, Mapping) else seq\n        iseq = ((self.normkey(k), self.normvalue(v)) for k, v in seq)\n        super(CaselessDict, self).update(iseq)' --old_str '    def update(self, seq):\n        seq = seq.items() if isinstance(seq, dict) else seq\n        iseq = ((self.normkey(k), self.normvalue(v)) for k, v in seq)\n        super(CaselessDict, self).update(iseq)' --path /testbed/scrapy/utils/datatypes.py",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 170.9,
+   "rec_error_code": "0",
+   "rec_output_len": 763,
+   "rec_output_sha": "da7b73e84f18fa19"
+  },
+  {
+   "step": 14,
+   "think_time_ms_before": 2185.2,
+   "code": "execute_bash --cmd 'cd /testbed && .venv/bin/python reproduce_issue.py 2>&1 | tail -20 && .venv/bin/python -m pytest tests/test_utils_datatypes.py -q 2>&1 | tail -30'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 5268.6,
+   "rec_error_code": "0",
+   "rec_output_len": 1741,
+   "rec_output_sha": "855c83918c8f8bc3"
+  },
+  {
+   "step": 15,
+   "think_time_ms_before": 2423.4,
+   "code": "execute_bash --cmd 'cd /testbed && .venv/bin/python - <<'\"'\"'PY'\"'\"'\nfrom collections import OrderedDict, UserDict, defaultdict\nfrom collections.abc import Mapping\nfrom scrapy.utils.datatypes import CaselessDict\n\ncases = [\n    {'\"'\"'A'\"'\"': 1, '\"'\"'b'\"'\"': 2},\n    [('\"'\"'A'\"'\"', 1), ('\"'\"'b'\"'\"', 2)],\n    (('\"'\"'A'\"'\"', 1), ('\"'\"'b'\"'\"', 2)),\n    OrderedDict([('\"'\"'A'\"'\"', 1), ('\"'\"'b'\"'\"', 2)]),\n    UserDict({'\"'\"'A'\"'\"': 1, '\"'\"'b'\"'\"': 2}),\n    defaultdict(int, {'\"'\"'A'\"'\"': 1, '\"'\"'b'\"'\"': 2}),\n]\nfor c in cases:\n    d = CaselessDict(c)\n    assert d['\"'\"'a'\"'\"'] == 1 and d['\"'\"'B'\"'\"'] == 2, (c, d)\n    assert isinstance(c, Mapping) or True\nprint('\"'\"'all edge cases passed'\"'\"')\n\n# update behavior, including self-update and copy\nd = CaselessDict({'\"'\"'A'\"'\"': 1})\nd.update({'\"'\"'B'\"'\"': 2})\nd.update(OrderedDict([('\"'\"'C'\"'\"', 3)]))\nassert list(sorted(d.items())) == [('\"'\"'a'\"'\"', 1), ('\"'\"'b'\"'\"', 2), ('\"'\"'c'\"'\"', 3)], d\nd.update(d)\nassert d['\"'\"'A'\"'\"'] == 1 and d['\"'\"'C'\"'\"'] == 3\nc = d.copy()\nassert c == d and isinstance(c, CaselessDict)\nprint('\"'\"'update/copy edge cases passed'\"'\"')\nPY'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 650.9,
+   "rec_error_code": "0",
+   "rec_output_len": 75,
+   "rec_output_sha": "4ca7e0ad18587f5f"
+  },
+  {
+   "step": 16,
+   "think_time_ms_before": 1792.7,
+   "code": "execute_bash --cmd 'cd /testbed && rm -f reproduce_issue.py && git diff -- scrapy/utils/datatypes.py && git status --short'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 191.5,
+   "rec_error_code": "0",
+   "rec_output_len": 913,
+   "rec_output_sha": "6d90f5e4bb656c11"
+  },
+  {
+   "step": 17,
+   "think_time_ms_before": 1908.4,
+   "code": "execute_bash --cmd 'cd /testbed && .venv/bin/python -m pytest tests/test_utils_datatypes.py -q 2>&1 | tail -5'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 1134.8,
+   "rec_error_code": "0",
+   "rec_output_len": 260,
+   "rec_output_sha": "da4002b2508c8870"
+  },
+  {
+   "step": 18,
+   "think_time_ms_before": 4033.4,
+   "code": "echo '<<<Finished>>>'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 73.3,
+   "rec_error_code": "0",
+   "rec_output_len": 15,
+   "rec_output_sha": "14bfeef117d3e948"
+  }
+ ],
+ "llm_calls": [
+  {
+   "t_start": 1796866473.0935948,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.333,
+   "t_end": 1796866474.1962347,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 2407,
+   "completion_tokens": 119,
+   "cache_hit": 2176,
+   "cache_miss": 231,
+   "reasoning_tokens": 9
+  },
+  {
+   "t_start": 1796866474.484997,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.333,
+   "t_end": 1796866475.552735,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 3518,
+   "completion_tokens": 76,
+   "cache_hit": 2432,
+   "cache_miss": 1086,
+   "reasoning_tokens": 10
+  },
+  {
+   "t_start": 1796866475.7274053,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.333,
+   "t_end": 1796866476.9996428,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 3647,
+   "completion_tokens": 162,
+   "cache_hit": 3456,
+   "cache_miss": 191,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796866480.811203,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.333,
+   "t_end": 1796866481.795735,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 4584,
+   "completion_tokens": 95,
+   "cache_hit": 3712,
+   "cache_miss": 872,
+   "reasoning_tokens": 9
+  },
+  {
+   "t_start": 1796866482.0043058,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.333,
+   "t_end": 1796866483.4825613,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 5804,
+   "completion_tokens": 232,
+   "cache_hit": 4608,
+   "cache_miss": 1196,
+   "reasoning_tokens": 172
+  },
+  {
+   "t_start": 1796866483.652142,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.333,
+   "t_end": 1796866484.8201146,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 6106,
+   "completion_tokens": 94,
+   "cache_hit": 5888,
+   "cache_miss": 218,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796866485.018541,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.333,
+   "t_end": 1796866487.1212726,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 6922,
+   "completion_tokens": 260,
+   "cache_hit": 6144,
+   "cache_miss": 778,
+   "reasoning_tokens": 158
+  },
+  {
+   "t_start": 1796866487.4124436,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.333,
+   "t_end": 1796866489.5508645,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 7250,
+   "completion_tokens": 273,
+   "cache_hit": 7040,
+   "cache_miss": 210,
+   "reasoning_tokens": 193
+  },
+  {
+   "t_start": 1796866489.912191,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.333,
+   "t_end": 1796866491.189147,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 7656,
+   "completion_tokens": 193,
+   "cache_hit": 7424,
+   "cache_miss": 232,
+   "reasoning_tokens": 119
+  },
+  {
+   "t_start": 1796866491.374613,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.333,
+   "t_end": 1796866494.3869252,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 8049,
+   "completion_tokens": 399,
+   "cache_hit": 7808,
+   "cache_miss": 241,
+   "reasoning_tokens": 329
+  },
+  {
+   "t_start": 1796866494.5568883,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.333,
+   "t_end": 1796866498.1806386,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 8978,
+   "completion_tokens": 708,
+   "cache_hit": 8448,
+   "cache_miss": 530,
+   "reasoning_tokens": 392
+  },
+  {
+   "t_start": 1796866498.4070983,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.333,
+   "t_end": 1796866499.491556,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 10104,
+   "completion_tokens": 60,
+   "cache_hit": 9600,
+   "cache_miss": 504,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796866506.1619759,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.333,
+   "t_end": 1796866507.6530473,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 10387,
+   "completion_tokens": 184,
+   "cache_hit": 10112,
+   "cache_miss": 275,
+   "reasoning_tokens": 7
+  },
+  {
+   "t_start": 1796866507.949161,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.333,
+   "t_end": 1796866509.119399,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 10801,
+   "completion_tokens": 217,
+   "cache_hit": 10496,
+   "cache_miss": 305,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796866509.3488123,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.333,
+   "t_end": 1796866511.4799778,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 11253,
+   "completion_tokens": 222,
+   "cache_hit": 11008,
+   "cache_miss": 245,
+   "reasoning_tokens": 135
+  },
+  {
+   "t_start": 1796866516.8083248,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.333,
+   "t_end": 1796866519.1695712,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 12004,
+   "completion_tokens": 396,
+   "cache_hit": 11392,
+   "cache_miss": 612,
+   "reasoning_tokens": 44
+  },
+  {
+   "t_start": 1796866519.867566,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.333,
+   "t_end": 1796866521.6205385,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 12455,
+   "completion_tokens": 203,
+   "cache_hit": 12288,
+   "cache_miss": 167,
+   "reasoning_tokens": 137
+  },
+  {
+   "t_start": 1796866521.8433437,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.333,
+   "t_end": 1796866523.7199204,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 12961,
+   "completion_tokens": 217,
+   "cache_hit": 12544,
+   "cache_miss": 417,
+   "reasoning_tokens": 148
+  },
+  {
+   "t_start": 1796866524.8846185,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.333,
+   "t_end": 1796866526.867475,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 13288,
+   "completion_tokens": 167,
+   "cache_hit": 13056,
+   "cache_miss": 232,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796866526.9229672,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.333,
+   "t_end": 1796866528.8836675,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 13504,
+   "completion_tokens": 272,
+   "cache_hit": 13312,
+   "cache_miss": 192,
+   "reasoning_tokens": 124
+  }
+ ]
+}

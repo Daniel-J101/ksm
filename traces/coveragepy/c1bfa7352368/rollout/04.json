@@ -1,0 +1,719 @@
+{
+ "format": "ksm-trace-v1",
+ "meta": {
+  "mode": "rollout",
+  "k": 4,
+  "cohort": "coveragepy-c1bfa7352368-rollout",
+  "temperature": 0.467,
+  "role": null,
+  "max_steps": 40,
+  "max_steps_absolute": 50,
+  "model": "deepseek/deepseek-flash",
+  "served_models": [
+   "deepseek-flash"
+  ],
+  "scaffold": "r2egym/fn_calling",
+  "r2e_config": "src/r2egym/agenthub/config/r2egym/edit_fn_calling.yaml",
+  "r2e_llm_label": "gpt-compat/deepseek-flash",
+  "r2e_commit": "0d94c4eb9431cd195c55a7ea3abd54006c9a1735",
+  "task": {
+   "repo": "coveragepy",
+   "repo_index": 0,
+   "dataset": "R2E-Gym/R2E-Gym-Lite",
+   "split": "train",
+   "dataset_row": 299,
+   "commit": "c1bfa7352368b63f3a9b30c02f242408d07a7ab2",
+   "docker_image": "namanjain12/coveragepy_final:c1bfa7352368b63f3a9b30c02f242408d07a7ab2"
+  },
+  "template_id": "9df19f1a018cc35f",
+  "recorded_utc": "2026-12-10T00:44:13+00:00",
+  "recorder": "ksm/phase3_traces/record.py"
+ },
+ "result": {
+  "exit_reason": "agent",
+  "reward": 1.0,
+  "n_steps": 21,
+  "n_llm_calls": 21,
+  "llm_errors": 0,
+  "wall_s": 72.0,
+  "llm_s": 29.3,
+  "tokens": {
+   "prompt_tokens": 166303,
+   "completion_tokens": 2706,
+   "cache_hit": 157568,
+   "cache_miss": 8735,
+   "reasoning_tokens": 790
+  },
+  "cost_usd_est": 0.0068,
+  "output_patch_sha": "56c65e71345dc82f",
+  "output_patch_len": 20666
+ },
+ "setup": [
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv /root/.venv",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv/bin/python /root/.local/bin/python",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv/bin/python /root/.local/bin/python3",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /testbed/.venv/bin -type f -executable -exec ln -sf {} /root/.local/bin/ \\;",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "uv pip install chardet",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find . -name '*.pyc' -delete",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find . -name '__pycache__' -exec rm -rf {} +",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /r2e_tests -name '*.pyc' -delete",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /r2e_tests -name '__pycache__' -exec rm -rf {} +",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "mv /testbed/run_tests.sh /root/run_tests.sh",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "mv /testbed/r2e_tests /root/r2e_tests",
+   "error_code": "Error: Exit code 1"
+  },
+  {
+   "kind": "run",
+   "code": "mv /r2e_tests /root/r2e_tests",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /root/r2e_tests /testbed/r2e_tests",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv /root/.venv",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv/bin/python /root/.local/bin/python",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv/bin/python /root/.local/bin/python3",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /testbed/.venv/bin -type f -executable -exec ln -sf {} /root/.local/bin/ \\;",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "uv pip install chardet",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find . -name '*.pyc' -delete",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find . -name '__pycache__' -exec rm -rf {} +",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /r2e_tests -name '*.pyc' -delete",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /r2e_tests -name '__pycache__' -exec rm -rf {} +",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "mv /testbed/run_tests.sh /root/run_tests.sh",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "mv /testbed/r2e_tests /root/r2e_tests",
+   "error_code": "Error: Exit code 1"
+  },
+  {
+   "kind": "run",
+   "code": "mv /r2e_tests /root/r2e_tests",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /root/r2e_tests /testbed/r2e_tests",
+   "error_code": "0"
+  },
+  {
+   "kind": "copy",
+   "src": "src/r2egym/agenthub/tools/r2egym/file_editor.py",
+   "dest": "/usr/local/bin/file_editor"
+  },
+  {
+   "kind": "run",
+   "code": "chmod +x /usr/local/bin/file_editor",
+   "error_code": "0"
+  },
+  {
+   "kind": "copy",
+   "src": "src/r2egym/agenthub/tools/search.py",
+   "dest": "/usr/local/bin/search"
+  },
+  {
+   "kind": "run",
+   "code": "chmod +x /usr/local/bin/search",
+   "error_code": "0"
+  },
+  {
+   "kind": "copy",
+   "src": "src/r2egym/agenthub/tools/r2egym/execute_bash.py",
+   "dest": "/usr/local/bin/execute_bash"
+  },
+  {
+   "kind": "run",
+   "code": "chmod +x /usr/local/bin/execute_bash",
+   "error_code": "0"
+  },
+  {
+   "kind": "copy",
+   "src": "src/r2egym/agenthub/tools/finish.py",
+   "dest": "/usr/local/bin/finish"
+  },
+  {
+   "kind": "run",
+   "code": "chmod +x /usr/local/bin/finish",
+   "error_code": "0"
+  }
+ ],
+ "replay": [
+  {
+   "step": 0,
+   "think_time_ms_before": 984.3,
+   "code": "execute_bash --cmd 'cd /testbed && ls -la && find . -maxdepth 3 -type f | head -200'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 139.9,
+   "rec_error_code": "0",
+   "rec_output_len": 6599,
+   "rec_output_sha": "8f95248b14fb8470"
+  },
+  {
+   "step": 1,
+   "think_time_ms_before": 942.6,
+   "code": "search --search_term info_formatter --path /testbed",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 126.4,
+   "rec_error_code": "0",
+   "rec_output_len": 198,
+   "rec_output_sha": "457596c9de45f65d"
+  },
+  {
+   "step": 2,
+   "think_time_ms_before": 1232.4,
+   "code": "execute_bash --cmd 'cd /testbed && grep -n -B5 -A15 \"info_formatter\" coverage/debug.py coverage/cmdline.py tests/test_debug.py'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 129.2,
+   "rec_error_code": "0",
+   "rec_output_len": 5696,
+   "rec_output_sha": "0cb483bd71c1d093"
+  },
+  {
+   "step": 3,
+   "think_time_ms_before": 1057.6,
+   "code": "file_editor view --path /testbed/coverage/debug.py --view_range '[1, 80]'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 2652.7,
+   "rec_error_code": "0",
+   "rec_output_len": 93,
+   "rec_output_sha": "d4e68312cbb67c46"
+  },
+  {
+   "step": 4,
+   "think_time_ms_before": 1125.5,
+   "code": "file_editor view --path /testbed/coverage/debug.py",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 169.5,
+   "rec_error_code": "0",
+   "rec_output_len": 2166,
+   "rec_output_sha": "1be780a8e6bc23a9"
+  },
+  {
+   "step": 5,
+   "think_time_ms_before": 1432.9,
+   "code": "file_editor view --path /testbed/tests/test_debug.py",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 162.2,
+   "rec_error_code": "0",
+   "rec_output_len": 1521,
+   "rec_output_sha": "9a5463398039062c"
+  },
+  {
+   "step": 6,
+   "think_time_ms_before": 1996.5,
+   "code": "execute_bash --cmd 'cd /testbed && git log --oneline -8 -- coverage/debug.py && git remote -v && cat setup.py | grep -n \"version\" | head'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 169.6,
+   "rec_error_code": "0",
+   "rec_output_len": 876,
+   "rec_output_sha": "fcc7b63ddc8ca01d"
+  },
+  {
+   "step": 7,
+   "think_time_ms_before": 1372.0,
+   "code": "execute_bash --cmd 'cd /testbed && git log --all --oneline -- coverage/debug.py | head -30 && git status --short'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 214.3,
+   "rec_error_code": "0",
+   "rec_output_len": 1990,
+   "rec_output_sha": "27199fce9307da41"
+  },
+  {
+   "step": 8,
+   "think_time_ms_before": 1325.5,
+   "code": "execute_bash --cmd 'cd /testbed && git log --all --oneline -S '\"'\"'info = list(info)'\"'\"' -- coverage/debug.py && git log --all --oneline -S '\"'\"'list(info)'\"'\"' -- coverage/debug.py | head -20'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 357.3,
+   "rec_error_code": "0",
+   "rec_output_len": 135,
+   "rec_output_sha": "59d549a8e9f32f23"
+  },
+  {
+   "step": 9,
+   "think_time_ms_before": 1174.3,
+   "code": "execute_bash --cmd 'cd /testbed && git show --stat --oneline c1bfa735 && git show c1bfa735 -- coverage/debug.py tests/test_debug.py'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 121.7,
+   "rec_error_code": "0",
+   "rec_output_len": 1229,
+   "rec_output_sha": "18643eaa1ff496a5"
+  },
+  {
+   "step": 10,
+   "think_time_ms_before": 1727.5,
+   "code": "file_editor create --path /testbed/reproduce_issue.py --file_text '\"\"\"Reproduce info_formatter failing with generator input.\"\"\"\nimport signal\nimport sys\n\nfrom coverage.debug import info_formatter\n\n\ndef _timeout(signum, frame):\n    print(\"TIMEOUT: reproduction script exceeded 20 seconds\")\n    sys.exit(1)\n\n\nsignal.signal(signal.SIGALRM, _timeout)\nsignal.alarm(20)\n\nresult = list(info_formatter(('\"'\"'info%d'\"'\"' % i, i) for i in range(3)))\nprint(\"Result:\", result)\nexpected = ['\"'\"'info0: 0'\"'\"', '\"'\"'info1: 1'\"'\"', '\"'\"'info2: 2'\"'\"']\nif result != expected:\n    print(\"FAIL: expected\", expected)\n    sys.exit(1)\nprint(\"PASS\")\nsignal.alarm(0)\n'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 153.3,
+   "rec_error_code": "0",
+   "rec_output_len": 911,
+   "rec_output_sha": "ab5c985e5c8661f3"
+  },
+  {
+   "step": 11,
+   "think_time_ms_before": 1291.6,
+   "code": "execute_bash --cmd 'cd /testbed && .venv/bin/python reproduce_issue.py; echo EXIT:$?'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 381.6,
+   "rec_error_code": "0",
+   "rec_output_len": 93,
+   "rec_output_sha": "c6f52e0bea4c20ed"
+  },
+  {
+   "step": 12,
+   "think_time_ms_before": 1657.3,
+   "code": "file_editor str_replace --path /testbed/coverage/debug.py --old_str '    \"\"\"\n    label_len = max(len(l) for l, _d in info)' --new_str '    \"\"\"\n    info = list(info)\n    label_len = max(len(l) for l, _d in info)'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 200.9,
+   "rec_error_code": "0",
+   "rec_output_len": 619,
+   "rec_output_sha": "abd906e0a3d0057c"
+  },
+  {
+   "step": 13,
+   "think_time_ms_before": 1476.7,
+   "code": "execute_bash --cmd 'cd /testbed && .venv/bin/python reproduce_issue.py && .venv/bin/python -m pytest tests/test_debug.py -q'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 1964.2,
+   "rec_error_code": "0",
+   "rec_output_len": 1216,
+   "rec_output_sha": "d59770d04cd4dd56"
+  },
+  {
+   "step": 14,
+   "think_time_ms_before": 2410.0,
+   "code": "execute_bash --cmd 'cd /testbed && rm -f reproduce_issue.py && git diff -- coverage/debug.py && git status --short'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 136.0,
+   "rec_error_code": "0",
+   "rec_output_len": 561,
+   "rec_output_sha": "defc3b552b629fb4"
+  },
+  {
+   "step": 15,
+   "think_time_ms_before": 1397.9,
+   "code": "execute_bash --cmd 'cd /testbed && ls -la r2e_tests 2>/dev/null | head && find r2e_tests -maxdepth 2 -type f 2>/dev/null | head -50'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 132.4,
+   "rec_error_code": "0",
+   "rec_output_len": 91,
+   "rec_output_sha": "1c3f4e38d0b9b089"
+  },
+  {
+   "step": 16,
+   "think_time_ms_before": 1245.4,
+   "code": "execute_bash --cmd 'ls -la /root/r2e_tests && find /root/r2e_tests -maxdepth 2 -type f | head -50'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 124.5,
+   "rec_error_code": "0",
+   "rec_output_len": 277,
+   "rec_output_sha": "fd7d862aeab19b29"
+  },
+  {
+   "step": 17,
+   "think_time_ms_before": 1061.8,
+   "code": "execute_bash --cmd 'cd /testbed && .venv/bin/python -m pytest /root/r2e_tests/test_1.py -q'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 487.3,
+   "rec_error_code": "0",
+   "rec_output_len": 1166,
+   "rec_output_sha": "37f02ac573ab6f7a"
+  },
+  {
+   "step": 18,
+   "think_time_ms_before": 3926.8,
+   "code": "execute_bash --cmd 'cd /testbed && git diff -- coverage/debug.py && .venv/bin/python -c \"from coverage.debug import info_formatter; print(list(info_formatter(('\"'\"'info%d'\"'\"' % i, i) for i in range(3))))\"'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 222.2,
+   "rec_error_code": "0",
+   "rec_output_len": 409,
+   "rec_output_sha": "28e00e57e40182bd"
+  },
+  {
+   "step": 19,
+   "think_time_ms_before": 1598.9,
+   "code": "echo '<<<Finished>>>'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 68.2,
+   "rec_error_code": "0",
+   "rec_output_len": 15,
+   "rec_output_sha": "14bfeef117d3e948"
+  }
+ ],
+ "llm_calls": [
+  {
+   "t_start": 1796863474.658148,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863475.5848827,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 2408,
+   "completion_tokens": 67,
+   "cache_hit": 2176,
+   "cache_miss": 232,
+   "reasoning_tokens": 6
+  },
+  {
+   "t_start": 1796863475.7736504,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863476.667245,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 3599,
+   "completion_tokens": 63,
+   "cache_hit": 2432,
+   "cache_miss": 1167,
+   "reasoning_tokens": 5
+  },
+  {
+   "t_start": 1796863476.8270633,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863478.0174878,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 3746,
+   "completion_tokens": 71,
+   "cache_hit": 3584,
+   "cache_miss": 162,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796863478.2307332,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863479.2100775,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 4951,
+   "completion_tokens": 112,
+   "cache_hit": 3712,
+   "cache_miss": 1239,
+   "reasoning_tokens": 27
+  },
+  {
+   "t_start": 1796863481.8953445,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863482.98315,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 5118,
+   "completion_tokens": 63,
+   "cache_hit": 4864,
+   "cache_miss": 254,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796863483.207386,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863484.5866926,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 5755,
+   "completion_tokens": 121,
+   "cache_hit": 5120,
+   "cache_miss": 635,
+   "reasoning_tokens": 58
+  },
+  {
+   "t_start": 1796863484.7992675,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863486.7510223,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 6310,
+   "completion_tokens": 227,
+   "cache_hit": 5760,
+   "cache_miss": 550,
+   "reasoning_tokens": 154
+  },
+  {
+   "t_start": 1796863486.9577212,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863488.282268,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 6836,
+   "completion_tokens": 81,
+   "cache_hit": 6528,
+   "cache_miss": 308,
+   "reasoning_tokens": 17
+  },
+  {
+   "t_start": 1796863488.536322,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863489.8250062,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 7556,
+   "completion_tokens": 127,
+   "cache_hit": 6912,
+   "cache_miss": 644,
+   "reasoning_tokens": 41
+  },
+  {
+   "t_start": 1796863490.2262592,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863491.3645895,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 7758,
+   "completion_tokens": 77,
+   "cache_hit": 7552,
+   "cache_miss": 206,
+   "reasoning_tokens": 4
+  },
+  {
+   "t_start": 1796863491.5313451,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863493.2051814,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 8286,
+   "completion_tokens": 307,
+   "cache_hit": 7808,
+   "cache_miss": 478,
+   "reasoning_tokens": 70
+  },
+  {
+   "t_start": 1796863493.4152622,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863494.6589813,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 8893,
+   "completion_tokens": 57,
+   "cache_hit": 8576,
+   "cache_miss": 317,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796863495.070751,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863496.529792,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 9025,
+   "completion_tokens": 144,
+   "cache_hit": 8832,
+   "cache_miss": 193,
+   "reasoning_tokens": 8
+  },
+  {
+   "t_start": 1796863496.9249125,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863498.3748007,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 9362,
+   "completion_tokens": 138,
+   "cache_hit": 9088,
+   "cache_miss": 274,
+   "reasoning_tokens": 70
+  },
+  {
+   "t_start": 1796863500.386785,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863502.749099,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 9927,
+   "completion_tokens": 290,
+   "cache_hit": 9472,
+   "cache_miss": 455,
+   "reasoning_tokens": 227
+  },
+  {
+   "t_start": 1796863502.9163723,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863504.2760267,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 10444,
+   "completion_tokens": 114,
+   "cache_hit": 10112,
+   "cache_miss": 332,
+   "reasoning_tokens": 32
+  },
+  {
+   "t_start": 1796863504.4451036,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863505.6597712,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 10635,
+   "completion_tokens": 79,
+   "cache_hit": 10496,
+   "cache_miss": 139,
+   "reasoning_tokens": 10
+  },
+  {
+   "t_start": 1796863505.8270283,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863506.8470695,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 10871,
+   "completion_tokens": 68,
+   "cache_hit": 10624,
+   "cache_miss": 247,
+   "reasoning_tokens": 4
+  },
+  {
+   "t_start": 1796863507.3749387,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863509.2925994,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 11340,
+   "completion_tokens": 182,
+   "cache_hit": 10880,
+   "cache_miss": 460,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796863509.3318086,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863511.258233,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 11571,
+   "completion_tokens": 158,
+   "cache_hit": 11392,
+   "cache_miss": 179,
+   "reasoning_tokens": 50
+  },
+  {
+   "t_start": 1796863511.5153308,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.467,
+   "t_end": 1796863513.0755248,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 11912,
+   "completion_tokens": 160,
+   "cache_hit": 11648,
+   "cache_miss": 264,
+   "reasoning_tokens": 7
+  }
+ ]
+}

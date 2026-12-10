@@ -158,8 +158,8 @@ Pilot done end to end (Phases 1–4). Next, in any order:
 (b) ✅ done 2026-12-09: similarity analysis (`phase4_replay_ksm/README.md` → Page similarity). KSM's ceiling is
     16.8 % (Rollout) / 7.6 % (GAF); smart_scan, on by default, keeps KSM below it;
 (b2) ✅ done 2026-12-10: scan-rate sweep with `SMART_SCAN=0`: best saving 13.6 % (Rollout) / 7.2 % (GAF), up from
-    10.4 / 4.5 %. Proposed for (c), to be confirmed: `SMART_SCAN=0` at 10000 × 20 ms, plus the kernel default rate (100 × 20 ms);
-(c) full trace collection, 1 task × 10 repos (~$3–15 DeepSeek), then the Phase 4 matrix per repo.
+    10.4 / 4.5 %. For (c): `SMART_SCAN=0` (now the `ksm_ctl.sh` default) at 10000 × 20 ms, plus the kernel default rate (100 × 20 ms);
+(c) ✅ traces recorded 2026-12-10: 1 task × 10 repos (~$2.75 for the 9 new ones). **Next:** the Phase 4 matrix per repo.
 (d) NUMA: sandboxes spread over both sockets (one serve per node, cohort split
     8+8) — NoComp vs KSM merge_across_nodes=1 (remote reads of merged pages) vs =0
     (per-node copies, less saving); optionally pin ksmd. The pilot pinned everything

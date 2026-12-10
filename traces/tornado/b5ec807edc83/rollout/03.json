@@ -1,0 +1,827 @@
+{
+ "format": "ksm-trace-v1",
+ "meta": {
+  "mode": "rollout",
+  "k": 3,
+  "cohort": "tornado-b5ec807edc83-rollout",
+  "temperature": 0.4,
+  "role": null,
+  "max_steps": 40,
+  "max_steps_absolute": 50,
+  "model": "deepseek/deepseek-flash",
+  "served_models": [
+   "deepseek-flash"
+  ],
+  "scaffold": "r2egym/fn_calling",
+  "r2e_config": "src/r2egym/agenthub/config/r2egym/edit_fn_calling.yaml",
+  "r2e_llm_label": "gpt-compat/deepseek-flash",
+  "r2e_commit": "0d94c4eb9431cd195c55a7ea3abd54006c9a1735",
+  "task": {
+   "repo": "tornado",
+   "repo_index": 0,
+   "dataset": "R2E-Gym/R2E-Gym-Lite",
+   "split": "train",
+   "dataset_row": 4317,
+   "commit": "b5ec807edc83c8e7d1d12553d635ebe765e5c614",
+   "docker_image": "namanjain12/tornado_final:b5ec807edc83c8e7d1d12553d635ebe765e5c614"
+  },
+  "template_id": "c62be91ff13804bb",
+  "recorded_utc": "2026-12-10T01:38:28+00:00",
+  "recorder": "ksm/phase3_traces/record.py"
+ },
+ "result": {
+  "exit_reason": "agent",
+  "reward": 1.0,
+  "n_steps": 25,
+  "n_llm_calls": 25,
+  "llm_errors": 0,
+  "wall_s": 93.6,
+  "llm_s": 49.4,
+  "tokens": {
+   "prompt_tokens": 253525,
+   "completion_tokens": 6358,
+   "cache_hit": 242048,
+   "cache_miss": 11477,
+   "reasoning_tokens": 2970
+  },
+  "cost_usd_est": 0.0125,
+  "output_patch_sha": "2848665f6a52c5cd",
+  "output_patch_len": 1654
+ },
+ "setup": [
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv /root/.venv",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv/bin/python /root/.local/bin/python",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv/bin/python /root/.local/bin/python3",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /testbed/.venv/bin -type f -executable -exec ln -sf {} /root/.local/bin/ \\;",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "uv pip install chardet",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find . -name '*.pyc' -delete",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find . -name '__pycache__' -exec rm -rf {} +",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /r2e_tests -name '*.pyc' -delete",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /r2e_tests -name '__pycache__' -exec rm -rf {} +",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "mv /testbed/run_tests.sh /root/run_tests.sh",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "mv /testbed/r2e_tests /root/r2e_tests",
+   "error_code": "Error: Exit code 1"
+  },
+  {
+   "kind": "run",
+   "code": "mv /r2e_tests /root/r2e_tests",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /root/r2e_tests /testbed/r2e_tests",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv /root/.venv",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv/bin/python /root/.local/bin/python",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv/bin/python /root/.local/bin/python3",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /testbed/.venv/bin -type f -executable -exec ln -sf {} /root/.local/bin/ \\;",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "uv pip install chardet",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find . -name '*.pyc' -delete",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find . -name '__pycache__' -exec rm -rf {} +",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /r2e_tests -name '*.pyc' -delete",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /r2e_tests -name '__pycache__' -exec rm -rf {} +",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "mv /testbed/run_tests.sh /root/run_tests.sh",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "mv /testbed/r2e_tests /root/r2e_tests",
+   "error_code": "Error: Exit code 1"
+  },
+  {
+   "kind": "run",
+   "code": "mv /r2e_tests /root/r2e_tests",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /root/r2e_tests /testbed/r2e_tests",
+   "error_code": "0"
+  },
+  {
+   "kind": "copy",
+   "src": "src/r2egym/agenthub/tools/r2egym/file_editor.py",
+   "dest": "/usr/local/bin/file_editor"
+  },
+  {
+   "kind": "run",
+   "code": "chmod +x /usr/local/bin/file_editor",
+   "error_code": "0"
+  },
+  {
+   "kind": "copy",
+   "src": "src/r2egym/agenthub/tools/search.py",
+   "dest": "/usr/local/bin/search"
+  },
+  {
+   "kind": "run",
+   "code": "chmod +x /usr/local/bin/search",
+   "error_code": "0"
+  },
+  {
+   "kind": "copy",
+   "src": "src/r2egym/agenthub/tools/r2egym/execute_bash.py",
+   "dest": "/usr/local/bin/execute_bash"
+  },
+  {
+   "kind": "run",
+   "code": "chmod +x /usr/local/bin/execute_bash",
+   "error_code": "0"
+  },
+  {
+   "kind": "copy",
+   "src": "src/r2egym/agenthub/tools/finish.py",
+   "dest": "/usr/local/bin/finish"
+  },
+  {
+   "kind": "run",
+   "code": "chmod +x /usr/local/bin/finish",
+   "error_code": "0"
+  }
+ ],
+ "replay": [
+  {
+   "step": 0,
+   "think_time_ms_before": 968.1,
+   "code": "execute_bash --cmd 'cd /testbed && ls -la && git log --oneline -5'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 427.2,
+   "rec_error_code": "0",
+   "rec_output_len": 1346,
+   "rec_output_sha": "af0342c95312565d"
+  },
+  {
+   "step": 1,
+   "think_time_ms_before": 1648.2,
+   "code": "execute_bash --cmd 'cd /testbed && grep -n \"websocket_connect\\|partition\\|def __init__\\|HTTPRequest\" tornado/websocket.py | head -60'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 137.2,
+   "rec_error_code": "0",
+   "rec_output_len": 537,
+   "rec_output_sha": "482f131467cbab5b"
+  },
+  {
+   "step": 2,
+   "think_time_ms_before": 831.4,
+   "code": "file_editor view --path /testbed/tornado/websocket.py --view_range '[760, 885]'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 4233.8,
+   "rec_error_code": "0",
+   "rec_output_len": 97,
+   "rec_output_sha": "d357338790a0266b"
+  },
+  {
+   "step": 3,
+   "think_time_ms_before": 1395.9,
+   "code": "file_editor view --path /testbed/tornado/websocket.py --view_range '[760, 871]'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 179.6,
+   "rec_error_code": "0",
+   "rec_output_len": 4979,
+   "rec_output_sha": "23e927ff1a8be4ea"
+  },
+  {
+   "step": 4,
+   "think_time_ms_before": 2459.3,
+   "code": "execute_bash --cmd 'cd /testbed && grep -rn \"websocket_connect\\|HTTPRequest\" tornado/test/websocket_test.py | head -40'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 134.8,
+   "rec_error_code": "0",
+   "rec_output_len": 343,
+   "rec_output_sha": "aecc81905e684dab"
+  },
+  {
+   "step": 5,
+   "think_time_ms_before": 1471.5,
+   "code": "file_editor view --path /testbed/tornado/test/websocket_test.py --view_range '[1, 130]'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 172.3,
+   "rec_error_code": "0",
+   "rec_output_len": 94,
+   "rec_output_sha": "fe37ada1841efc3a"
+  },
+  {
+   "step": 6,
+   "think_time_ms_before": 1353.0,
+   "code": "file_editor view --path /testbed/tornado/test/websocket_test.py",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 159.3,
+   "rec_error_code": "0",
+   "rec_output_len": 3636,
+   "rec_output_sha": "df0fb3f6b700407e"
+  },
+  {
+   "step": 7,
+   "think_time_ms_before": 2084.4,
+   "code": "execute_bash --cmd 'cd /testbed && grep -n \"_RequestProxy\\|class _RequestProxy\\|HTTPHeaders\\|class HTTPRequest\" tornado/httpclient.py | head -30'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 137.8,
+   "rec_error_code": "0",
+   "rec_output_len": 566,
+   "rec_output_sha": "43b89b66bfa9c09c"
+  },
+  {
+   "step": 8,
+   "think_time_ms_before": 1446.5,
+   "code": "file_editor view --path /testbed/tornado/httpclient.py --view_range '[375, 480]'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 158.1,
+   "rec_error_code": "0",
+   "rec_output_len": 4452,
+   "rec_output_sha": "adb8cce28fa631ee"
+  },
+  {
+   "step": 9,
+   "think_time_ms_before": 1304.6,
+   "code": "execute_bash --cmd 'cd /testbed && sed -n '\"'\"'1,30p'\"'\"' tornado/websocket.py && sed -n '\"'\"'235,340p'\"'\"' tornado/httpclient.py'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 129.8,
+   "rec_error_code": "0",
+   "rec_output_len": 6673,
+   "rec_output_sha": "5ccaa9ce7b2b24ad"
+  },
+  {
+   "step": 10,
+   "think_time_ms_before": 982.2,
+   "code": "execute_bash --cmd 'cd /testbed && sed -n '\"'\"'28,55p'\"'\"' tornado/websocket.py'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 112.0,
+   "rec_error_code": "0",
+   "rec_output_len": 637,
+   "rec_output_sha": "c0d5a109b985d9f2"
+  },
+  {
+   "step": 11,
+   "think_time_ms_before": 1438.7,
+   "code": "execute_bash --cmd 'cd /testbed && sed -n '\"'\"'295,335p'\"'\"' tornado/httpclient.py'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 125.3,
+   "rec_error_code": "0",
+   "rec_output_len": 2189,
+   "rec_output_sha": "9a0fc242a80567c8"
+  },
+  {
+   "step": 12,
+   "think_time_ms_before": 8256.1,
+   "code": "execute_bash --cmd 'cd /testbed && .venv/bin/python --version && cat > reproduce_issue.py <<'\"'\"'EOF'\"'\"'\nimport signal\nimport sys\n\n# Timeout logic: abort after 20 seconds\ndef timeout_handler(signum, frame):\n    print(\"TIMEOUT: reproduction script exceeded 20 seconds\")\n    sys.exit(1)\n\nsignal.signal(signal.SIGALRM, timeout_handler)\nsignal.alarm(20)\n\nimport tornado.ioloop\nimport tornado.web\nimport tornado.httpserver\nfrom tornado.testing import bind_unused_port\nfrom tornado.websocket import WebSocketHandler, websocket_connect\nfrom tornado.httpclient import HTTPRequest\nfrom tornado import gen\n\n\nclass EchoHandler(WebSocketHandler):\n    def on_message(self, message):\n        # Verify that the custom header was received by the server\n        print(\"SERVER received X-Test:\", self.request.headers.get('\"'\"'X-Test'\"'\"'))\n        self.write_message(message)\n\n\ndef main():\n    app = tornado.web.Application([(r'\"'\"'/echo'\"'\"', EchoHandler)])\n    sock, port = bind_unused_port()\n    server = tornado.httpserver.HTTPServer(app)\n    server.add_sockets([sock])\n    io_loop = tornado.ioloop.IOLoop.current()\n\n    @gen.coroutine\n    def run():\n        try:\n            request = HTTPRequest(\n                '\"'\"'ws://localhost:%d/echo'\"'\"' % port,\n                headers={'\"'\"'X-Test'\"'\"': '\"'\"'hello'\"'\"'},\n            )\n            ws = yield websocket_connect(request)\n            ws.write_message('\"'\"'hello'\"'\"')\n            response = yield ws.read_message()\n            print(\"CLIENT RESPONSE:\", response)\n            assert response == '\"'\"'hello'\"'\"', response\n            print(\"SUCCESS\")\n        except Exception as e:\n            print(\"ERROR:\", type(e).__name__, e)\n            raise\n        finally:\n            io_loop.stop()\n\n    io_loop.add_callback(run)\n    io_loop.start()\n    server.stop()\n\n\nif __name__ == '\"'\"'__main__'\"'\"':\n    main()\nEOF\n.venv/bin/python reproduce_issue.py'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 825.1,
+   "rec_error_code": "0",
+   "rec_output_len": 109,
+   "rec_output_sha": "e8bcff2ab6276c5c"
+  },
+  {
+   "step": 13,
+   "think_time_ms_before": 1968.5,
+   "code": "file_editor str_replace --path /testbed/tornado/websocket.py --old_str 'from tornado.concurrent import TracebackFuture\nfrom tornado.escape import utf8, native_str\nfrom tornado import httpclient\nfrom tornado.ioloop import IOLoop' --new_str 'from tornado.concurrent import TracebackFuture\nfrom tornado.escape import utf8, native_str\nfrom tornado import httpclient\nfrom tornado import httputil\nfrom tornado.ioloop import IOLoop'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 198.8,
+   "rec_error_code": "0",
+   "rec_output_len": 723,
+   "rec_output_sha": "2d9f69561100e786"
+  },
+  {
+   "step": 14,
+   "think_time_ms_before": 1975.4,
+   "code": "file_editor str_replace --path /testbed/tornado/websocket.py --old_str '    if io_loop is None:\n        io_loop = IOLoop.current()\n    request = httpclient.HTTPRequest(url, connect_timeout=connect_timeout)\n    request = httpclient._RequestProxy(\n        request, httpclient.HTTPRequest._DEFAULTS)' --new_str '    if io_loop is None:\n        io_loop = IOLoop.current()\n    if isinstance(url, httpclient.HTTPRequest):\n        assert connect_timeout is None\n        request = url\n        # Copy and convert the headers dict/object (see comments in\n        # AsyncHTTPClient.fetch)\n        request.headers = httputil.HTTPHeaders(request.headers)\n    else:\n        request = httpclient.HTTPRequest(url, connect_timeout=connect_timeout)\n    request = httpclient._RequestProxy(\n        request, httpclient.HTTPRequest._DEFAULTS)'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 183.6,
+   "rec_error_code": "0",
+   "rec_output_len": 1153,
+   "rec_output_sha": "6e1f4d25045ef553"
+  },
+  {
+   "step": 15,
+   "think_time_ms_before": 1064.0,
+   "code": "execute_bash --cmd 'cd /testbed && .venv/bin/python reproduce_issue.py'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 279.1,
+   "rec_error_code": "0",
+   "rec_output_len": 84,
+   "rec_output_sha": "cf2ffbbcb147960c"
+  },
+  {
+   "step": 16,
+   "think_time_ms_before": 1961.0,
+   "code": "execute_bash --cmd 'cd /testbed && .venv/bin/python -m tornado.test.runtests tornado.test.websocket_test 2>&1 | tail -30'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 336.3,
+   "rec_error_code": "0",
+   "rec_output_len": 1068,
+   "rec_output_sha": "3c6ba6c6cf336433"
+  },
+  {
+   "step": 17,
+   "think_time_ms_before": 4595.5,
+   "code": "execute_bash --cmd 'cd /testbed && cat > /tmp/edge_check.py <<'\"'\"'EOF'\"'\"'\nimport signal, sys\nsignal.signal(signal.SIGALRM, lambda s, f: (print(\"TIMEOUT\"), sys.exit(1)))\nsignal.alarm(20)\n\nimport tornado.ioloop, tornado.web, tornado.httpserver\nfrom tornado.testing import bind_unused_port\nfrom tornado.websocket import WebSocketHandler, websocket_connect\nfrom tornado.httpclient import HTTPRequest\nfrom tornado.httputil import HTTPHeaders\nfrom tornado import gen\n\nseen = {}\n\nclass EchoHandler(WebSocketHandler):\n    def on_message(self, message):\n        seen['\"'\"'x-test'\"'\"'] = self.request.headers.get('\"'\"'X-Test'\"'\"')\n        self.write_message(message)\n\ndef main():\n    app = tornado.web.Application([(r'\"'\"'/echo'\"'\"', EchoHandler)])\n    sock, port = bind_unused_port()\n    server = tornado.httpserver.HTTPServer(app)\n    server.add_sockets([sock])\n    io_loop = tornado.ioloop.IOLoop.current()\n\n    @gen.coroutine\n    def run():\n        try:\n            # HTTPHeaders object case\n            req = HTTPRequest('\"'\"'ws://localhost:%d/echo'\"'\"' % port,\n                              headers=HTTPHeaders({'\"'\"'X-Test'\"'\"': '\"'\"'hello'\"'\"'}))\n            ws = yield websocket_connect(req)\n            ws.write_message('\"'\"'one'\"'\"')\n            r = yield ws.read_message()\n            assert r == '\"'\"'one'\"'\"', r\n            assert seen['\"'\"'x-test'\"'\"'] == '\"'\"'hello'\"'\"', seen\n            ws.close()\n\n            # Plain string url still works\n            ws2 = yield websocket_connect('\"'\"'ws://localhost:%d/echo'\"'\"' % port)\n            ws2.write_message('\"'\"'two'\"'\"')\n            r = yield ws2.read_message()\n            assert r == '\"'\"'two'\"'\"', r\n            ws2.close()\n            print(\"EDGE CASES SUCCESS\")\n        except Exception as e:\n            print(\"ERROR:\", type(e).__name__, e)\n            raise\n        finally:\n            io_loop.stop()\n\n    io_loop.add_callback(run)\n    io_loop.start()\n    server.stop()\n\nmain()\nEOF\n.venv/bin/python /tmp/edge_check.py'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 300.7,
+   "rec_error_code": "0",
+   "rec_output_len": 105,
+   "rec_output_sha": "149ac0a38646476f"
+  },
+  {
+   "step": 18,
+   "think_time_ms_before": 1950.1,
+   "code": "execute_bash --cmd 'cd /testbed && sed -i '\"'\"'/ws.close()/d; /ws2.close()/d'\"'\"' /tmp/edge_check.py && .venv/bin/python /tmp/edge_check.py'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 267.9,
+   "rec_error_code": "0",
+   "rec_output_len": 42,
+   "rec_output_sha": "26371c4fc7dea384"
+  },
+  {
+   "step": 19,
+   "think_time_ms_before": 1968.2,
+   "code": "execute_bash --cmd 'cd /testbed && rm -f reproduce_issue.py && git diff'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 227.5,
+   "rec_error_code": "0",
+   "rec_output_len": 1249,
+   "rec_output_sha": "36075942bb902b8f"
+  },
+  {
+   "step": 20,
+   "think_time_ms_before": 2130.9,
+   "code": "execute_bash --cmd 'cd /testbed && ls -la r2e_tests/ 2>/dev/null | head && grep -rn \"HTTPRequest\\|websocket_connect\" r2e_tests/ 2>/dev/null | head -20'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 134.8,
+   "rec_error_code": "0",
+   "rec_output_len": 1090,
+   "rec_output_sha": "e1737528088aeff2"
+  },
+  {
+   "step": 21,
+   "think_time_ms_before": 1613.8,
+   "code": "file_editor view --path /testbed/r2e_tests/test_1.py",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 173.5,
+   "rec_error_code": "0",
+   "rec_output_len": 4268,
+   "rec_output_sha": "099fcec6db7a23cb"
+  },
+  {
+   "step": 22,
+   "think_time_ms_before": 1860.0,
+   "code": "execute_bash --cmd 'cd /testbed && .venv/bin/python -m tornado.test.runtests r2e_tests.test_1 2>&1 | tail -15'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 289.3,
+   "rec_error_code": "0",
+   "rec_output_len": 1419,
+   "rec_output_sha": "b4e8abd65756962d"
+  },
+  {
+   "step": 23,
+   "think_time_ms_before": 1353.9,
+   "code": "execute_bash --cmd 'cd /testbed && git status --short'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 129.3,
+   "rec_error_code": "0",
+   "rec_output_len": 73,
+   "rec_output_sha": "5cf006acfce027ac"
+  },
+  {
+   "step": 24,
+   "think_time_ms_before": 2722.3,
+   "code": "echo '<<<Finished>>>'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 71.4,
+   "rec_error_code": "0",
+   "rec_output_len": 15,
+   "rec_output_sha": "14bfeef117d3e948"
+  }
+ ],
+ "llm_calls": [
+  {
+   "t_start": 1796866730.106269,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866731.0325851,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 2404,
+   "completion_tokens": 76,
+   "cache_hit": 2176,
+   "cache_miss": 228,
+   "reasoning_tokens": 9
+  },
+  {
+   "t_start": 1796866731.4988904,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866733.1028643,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 3065,
+   "completion_tokens": 86,
+   "cache_hit": 2816,
+   "cache_miss": 249,
+   "reasoning_tokens": 15
+  },
+  {
+   "t_start": 1796866733.2650526,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866734.070905,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 3339,
+   "completion_tokens": 86,
+   "cache_hit": 3072,
+   "cache_miss": 267,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796866738.3370874,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866739.704587,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 3480,
+   "completion_tokens": 86,
+   "cache_hit": 3328,
+   "cache_miss": 152,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796866739.9497619,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866742.3374298,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 4806,
+   "completion_tokens": 312,
+   "cache_hit": 3456,
+   "cache_miss": 1350,
+   "reasoning_tokens": 246
+  },
+  {
+   "t_start": 1796866742.5002136,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866743.9478848,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 5240,
+   "completion_tokens": 88,
+   "cache_hit": 4992,
+   "cache_miss": 248,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796866744.143607,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866745.470004,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 5383,
+   "completion_tokens": 66,
+   "cache_hit": 5248,
+   "cache_miss": 135,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796866745.6764867,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866747.7179906,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 6370,
+   "completion_tokens": 331,
+   "cache_hit": 5376,
+   "cache_miss": 994,
+   "reasoning_tokens": 261
+  },
+  {
+   "t_start": 1796866747.8849895,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866749.2955077,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 6889,
+   "completion_tokens": 85,
+   "cache_hit": 6656,
+   "cache_miss": 233,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796866749.7133486,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866750.761153,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 8090,
+   "completion_tokens": 92,
+   "cache_hit": 6912,
+   "cache_miss": 1178,
+   "reasoning_tokens": 21
+  },
+  {
+   "t_start": 1796866750.9454277,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866751.8731856,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 8957,
+   "completion_tokens": 70,
+   "cache_hit": 8064,
+   "cache_miss": 893,
+   "reasoning_tokens": 13
+  },
+  {
+   "t_start": 1796866752.0174875,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866753.4210033,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 9215,
+   "completion_tokens": 129,
+   "cache_hit": 8960,
+   "cache_miss": 255,
+   "reasoning_tokens": 73
+  },
+  {
+   "t_start": 1796866753.604601,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866761.7864761,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 9895,
+   "completion_tokens": 1759,
+   "cache_hit": 9344,
+   "cache_miss": 551,
+   "reasoning_tokens": 1278
+  },
+  {
+   "t_start": 1796866762.6613593,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866764.5931287,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 11721,
+   "completion_tokens": 286,
+   "cache_hit": 11520,
+   "cache_miss": 201,
+   "reasoning_tokens": 90
+  },
+  {
+   "t_start": 1796866764.8427796,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866766.7660713,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 12221,
+   "completion_tokens": 279,
+   "cache_hit": 11904,
+   "cache_miss": 317,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796866767.0132916,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866768.0200756,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 12816,
+   "completion_tokens": 71,
+   "cache_hit": 12416,
+   "cache_miss": 400,
+   "reasoning_tokens": 6
+  },
+  {
+   "t_start": 1796866768.3486142,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866770.2634501,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 12948,
+   "completion_tokens": 193,
+   "cache_hit": 12800,
+   "cache_miss": 148,
+   "reasoning_tokens": 105
+  },
+  {
+   "t_start": 1796866770.6454444,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866775.182245,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 13494,
+   "completion_tokens": 996,
+   "cache_hit": 13056,
+   "cache_miss": 438,
+   "reasoning_tokens": 462
+  },
+  {
+   "t_start": 1796866775.5304458,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866777.4443338,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 14551,
+   "completion_tokens": 187,
+   "cache_hit": 14336,
+   "cache_miss": 215,
+   "reasoning_tokens": 75
+  },
+  {
+   "t_start": 1796866777.7478151,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866779.676141,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 14788,
+   "completion_tokens": 169,
+   "cache_hit": 14592,
+   "cache_miss": 196,
+   "reasoning_tokens": 99
+  },
+  {
+   "t_start": 1796866779.9654014,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866782.0341997,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 15332,
+   "completion_tokens": 185,
+   "cache_hit": 14848,
+   "cache_miss": 484,
+   "reasoning_tokens": 84
+  },
+  {
+   "t_start": 1796866782.2092988,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866783.7851655,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 15926,
+   "completion_tokens": 66,
+   "cache_hit": 15488,
+   "cache_miss": 438,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796866784.019868,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866785.8239686,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 17063,
+   "completion_tokens": 146,
+   "cache_hit": 15872,
+   "cache_miss": 1191,
+   "reasoning_tokens": 63
+  },
+  {
+   "t_start": 1796866786.173706,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866787.46665,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 17686,
+   "completion_tokens": 99,
+   "cache_hit": 17152,
+   "cache_miss": 534,
+   "reasoning_tokens": 32
+  },
+  {
+   "t_start": 1796866787.6463854,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.4,
+   "t_end": 1796866790.3090978,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 17846,
+   "completion_tokens": 415,
+   "cache_hit": 17664,
+   "cache_miss": 182,
+   "reasoning_tokens": 38
+  }
+ ]
+}

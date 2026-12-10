@@ -18,7 +18,7 @@ The pilot is done end to end on one task (R2E-Gym aiohttp task, commit `f0d74880
 |---|---|---|
 | 1 / 1b | Zeroboot pinned + patched; CoW sharing and isolation proven; **KSM can merge fork pages only with patch 0003** (gate: 458 of 448 MiB ideal) | [phase1_zeroboot_cow](phase1_zeroboot_cow/README.md) |
 | 2 | Persistent, code-running sandboxes; **16 sandboxes × 13.5 min match docker on every step** | [phase2_sandbox](phase2_sandbox/README.md) |
-| 3 | 20 DeepSeek-flash trajectories (16 Rollout + 4 GAF), **all solved**, ≈ $0.11–0.28 | [phase3_traces](phase3_traces/README.md) |
+| 3 | 20 DeepSeek-flash trajectories (16 Rollout + 4 GAF), **all solved**, ≈ $0.11–0.28 ; other 9 repos: 180 more, all solved, ≈ $2.75 (solve rates are not a fair measure: agents can see the fix in git history) | [phase3_traces](phase3_traces/README.md) |
 | 4 | **KSM saves 10.4 ± 0.6 % (Rollout, 16 sandboxes) / 3.5 ± 0.5 % (GAF, 4)** of sandbox-owned memory | [phase4_replay_ksm](phase4_replay_ksm/README.md) |
 
 Next steps are in [`ROADMAP.md`](ROADMAP.md) under "Immediate next step".
@@ -56,7 +56,7 @@ sudo -E $R2E_DIR/.venv/bin/python phase3_traces/record.py --template-dir $T --mo
 
 # --- Phase 4: replay + KSM (~30 min) -----------------------------------------
 cd phase4_replay_ksm
-sudo -E bash run_matrix.sh $T ../traces/aiohttp/f0d74880deec
+sudo -E env SMART_SCAN=1 bash run_matrix.sh $T ../traces/aiohttp/f0d74880deec   # SMART_SCAN=1 = pilot setting; new work uses the default 0
 $R2E_DIR/.venv/bin/python report.py                  # -> results/summary.md + plots
 ```
 
@@ -176,7 +176,8 @@ Details are in each phase's README; here's why things are the way they are.
 - **`smart_scan=1` (kernel default, and our pilot setting) leaves mergeable pages unmerged.** With `SMART_SCAN=0` the
   best saving rises from 10.4% to 13.6% (Rollout) and 4.5% to 7.2% (GAF). KSM then merges 13.7% / 7.1% of private
   memory, against a ceiling of 16.8% / 7.6% (identical pages). Cost at that setting: ~16% more ksmd CPU, median
-  command +26% / +17% vs KSM off. `tools/ksm_ctl.sh` still defaults to `smart_scan=1`.
+  command +26% / +17% vs KSM off. `tools/ksm_ctl.sh` defaults to `SMART_SCAN=0`
+  since 2026-12-10; set `SMART_SCAN=1` to reproduce the pilot.
 
 ## Conventions
 

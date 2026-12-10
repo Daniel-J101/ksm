@@ -1,0 +1,851 @@
+{
+ "format": "ksm-trace-v1",
+ "meta": {
+  "mode": "rollout",
+  "k": 7,
+  "cohort": "orange3-2d9617bd0cb1-rollout",
+  "temperature": 0.667,
+  "role": null,
+  "max_steps": 40,
+  "max_steps_absolute": 50,
+  "model": "deepseek/deepseek-flash",
+  "served_models": [
+   "deepseek-flash"
+  ],
+  "scaffold": "r2egym/fn_calling",
+  "r2e_config": "src/r2egym/agenthub/config/r2egym/edit_fn_calling.yaml",
+  "r2e_llm_label": "gpt-compat/deepseek-flash",
+  "r2e_commit": "0d94c4eb9431cd195c55a7ea3abd54006c9a1735",
+  "task": {
+   "repo": "orange3",
+   "repo_index": 0,
+   "dataset": "R2E-Gym/R2E-Gym-Lite",
+   "split": "train",
+   "dataset_row": 1367,
+   "commit": "2d9617bd0cb1f0ba61771258410ab8fae8e7e24d",
+   "docker_image": "namanjain12/orange3_final:2d9617bd0cb1f0ba61771258410ab8fae8e7e24d"
+  },
+  "template_id": "7af1738433569797",
+  "recorded_utc": "2026-12-10T01:03:24+00:00",
+  "recorder": "ksm/phase3_traces/record.py"
+ },
+ "result": {
+  "exit_reason": "agent",
+  "reward": 1.0,
+  "n_steps": 26,
+  "n_llm_calls": 26,
+  "llm_errors": 0,
+  "wall_s": 210.9,
+  "llm_s": 111.5,
+  "tokens": {
+   "prompt_tokens": 328536,
+   "completion_tokens": 7713,
+   "cache_hit": 314496,
+   "cache_miss": 14040,
+   "reasoning_tokens": 3901
+  },
+  "cost_usd_est": 0.0154,
+  "output_patch_sha": "1a222ec665b8e3c1",
+  "output_patch_len": 4551
+ },
+ "setup": [
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv /root/.venv",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv/bin/python /root/.local/bin/python",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv/bin/python /root/.local/bin/python3",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /testbed/.venv/bin -type f -executable -exec ln -sf {} /root/.local/bin/ \\;",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "uv pip install chardet",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find . -name '*.pyc' -delete",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find . -name '__pycache__' -exec rm -rf {} +",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /r2e_tests -name '*.pyc' -delete",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /r2e_tests -name '__pycache__' -exec rm -rf {} +",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "mv /testbed/run_tests.sh /root/run_tests.sh",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "mv /testbed/r2e_tests /root/r2e_tests",
+   "error_code": "Error: Exit code 1"
+  },
+  {
+   "kind": "run",
+   "code": "mv /r2e_tests /root/r2e_tests",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /root/r2e_tests /testbed/r2e_tests",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv /root/.venv",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv/bin/python /root/.local/bin/python",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /testbed/.venv/bin/python /root/.local/bin/python3",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /testbed/.venv/bin -type f -executable -exec ln -sf {} /root/.local/bin/ \\;",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "uv pip install chardet",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find . -name '*.pyc' -delete",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find . -name '__pycache__' -exec rm -rf {} +",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /r2e_tests -name '*.pyc' -delete",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "find /r2e_tests -name '__pycache__' -exec rm -rf {} +",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "mv /testbed/run_tests.sh /root/run_tests.sh",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "mv /testbed/r2e_tests /root/r2e_tests",
+   "error_code": "Error: Exit code 1"
+  },
+  {
+   "kind": "run",
+   "code": "mv /r2e_tests /root/r2e_tests",
+   "error_code": "0"
+  },
+  {
+   "kind": "run",
+   "code": "ln -s /root/r2e_tests /testbed/r2e_tests",
+   "error_code": "0"
+  },
+  {
+   "kind": "copy",
+   "src": "src/r2egym/agenthub/tools/r2egym/file_editor.py",
+   "dest": "/usr/local/bin/file_editor"
+  },
+  {
+   "kind": "run",
+   "code": "chmod +x /usr/local/bin/file_editor",
+   "error_code": "0"
+  },
+  {
+   "kind": "copy",
+   "src": "src/r2egym/agenthub/tools/search.py",
+   "dest": "/usr/local/bin/search"
+  },
+  {
+   "kind": "run",
+   "code": "chmod +x /usr/local/bin/search",
+   "error_code": "0"
+  },
+  {
+   "kind": "copy",
+   "src": "src/r2egym/agenthub/tools/r2egym/execute_bash.py",
+   "dest": "/usr/local/bin/execute_bash"
+  },
+  {
+   "kind": "run",
+   "code": "chmod +x /usr/local/bin/execute_bash",
+   "error_code": "0"
+  },
+  {
+   "kind": "copy",
+   "src": "src/r2egym/agenthub/tools/finish.py",
+   "dest": "/usr/local/bin/finish"
+  },
+  {
+   "kind": "run",
+   "code": "chmod +x /usr/local/bin/finish",
+   "error_code": "0"
+  }
+ ],
+ "replay": [
+  {
+   "step": 0,
+   "think_time_ms_before": 958.0,
+   "code": "execute_bash --cmd 'cd /testbed && ls -la && find . -maxdepth 2 -type f -name \"*.py\" | head -50'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 134.1,
+   "rec_error_code": "0",
+   "rec_output_len": 2543,
+   "rec_output_sha": "3c13f4763d3669ed"
+  },
+  {
+   "step": 1,
+   "think_time_ms_before": 1589.1,
+   "code": "search --search_term 'class ContextHandler' --path /testbed/Orange",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 262.5,
+   "rec_error_code": "0",
+   "rec_output_len": 165,
+   "rec_output_sha": "54706d8f914a53ec"
+  },
+  {
+   "step": 2,
+   "think_time_ms_before": 34892.2,
+   "code": "search --path /testbed/Orange/widgets/settings.py --search_term IncompatibleContext",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 126.8,
+   "rec_error_code": "0",
+   "rec_output_len": 309,
+   "rec_output_sha": "3713b91a5226a662"
+  },
+  {
+   "step": 3,
+   "think_time_ms_before": 2180.8,
+   "code": "file_editor view --path /testbed/Orange/widgets/settings.py --view_range '[900, 1100]'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 421.8,
+   "rec_error_code": "0",
+   "rec_output_len": 8852,
+   "rec_output_sha": "d100d1c0edea5e90"
+  },
+  {
+   "step": 4,
+   "think_time_ms_before": 2017.9,
+   "code": "search --path /testbed/Orange/widgets/settings.py --search_term 'class ContextHandler'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 123.7,
+   "rec_error_code": "0",
+   "rec_output_len": 118,
+   "rec_output_sha": "41c29cb0e547beb6"
+  },
+  {
+   "step": 5,
+   "think_time_ms_before": 1820.4,
+   "code": "file_editor view --path /testbed/Orange/widgets/settings.py --view_range '[585, 900]'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 185.9,
+   "rec_error_code": "0",
+   "rec_output_len": 10241,
+   "rec_output_sha": "c04fa4b1f112e2b5"
+  },
+  {
+   "step": 6,
+   "think_time_ms_before": 2525.9,
+   "code": "search --path /testbed/Orange/widgets/tests --search_term migrate_context",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 127.5,
+   "rec_error_code": "0",
+   "rec_output_len": 263,
+   "rec_output_sha": "1103092957854665"
+  },
+  {
+   "step": 7,
+   "think_time_ms_before": 1967.3,
+   "code": "search --path /testbed/Orange/widgets/tests/test_context_handler.py --search_term migrate_context",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 131.1,
+   "rec_error_code": "0",
+   "rec_output_len": 938,
+   "rec_output_sha": "aeb1b4d237f70035"
+  },
+  {
+   "step": 8,
+   "think_time_ms_before": 2083.6,
+   "code": "file_editor view --path /testbed/Orange/widgets/tests/test_context_handler.py --view_range '[1, 130]'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 167.9,
+   "rec_error_code": "0",
+   "rec_output_len": 5434,
+   "rec_output_sha": "d1b6bccef69fca89"
+  },
+  {
+   "step": 9,
+   "think_time_ms_before": 2208.4,
+   "code": "execute_bash --cmd 'cd /testbed && grep -rn \"IncompatibleContext\\|foo=13\\|foo == 13\\|migrate\" Orange/widgets/tests/test_context_handler.py Orange/widgets/tests/test_settings_handler.py'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 131.0,
+   "rec_error_code": "0",
+   "rec_output_len": 3676,
+   "rec_output_sha": "7dd2f6279e7469f6"
+  },
+  {
+   "step": 10,
+   "think_time_ms_before": 2513.0,
+   "code": "execute_bash --cmd 'cd /testbed && git log --oneline -10 && echo \"---STATUS---\" && git status'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 538.8,
+   "rec_error_code": "0",
+   "rec_output_len": 933,
+   "rec_output_sha": "e11515f811c04f39"
+  },
+  {
+   "step": 11,
+   "think_time_ms_before": 6852.2,
+   "code": "search --path /testbed/Orange/widgets/settings.py --search_term 'class Context'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 131.7,
+   "rec_error_code": "0",
+   "rec_output_len": 165,
+   "rec_output_sha": "bf8e195e646838d9"
+  },
+  {
+   "step": 12,
+   "think_time_ms_before": 1839.5,
+   "code": "file_editor view --path /testbed/Orange/widgets/settings.py --view_range '[545, 585]'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 192.2,
+   "rec_error_code": "0",
+   "rec_output_len": 1744,
+   "rec_output_sha": "a7c98170793d299f"
+  },
+  {
+   "step": 13,
+   "think_time_ms_before": 4384.3,
+   "code": "file_editor create --path /testbed/reproduce_issue.py --file_text 'import signal\nimport sys\n\n\nclass TimeoutError(Exception):\n    pass\n\n\ndef _timeout_handler(signum, frame):\n    print(\"TIMEOUT: reproduce script exceeded 20 seconds\")\n    sys.exit(124)\n\n\nsignal.signal(signal.SIGALRM, _timeout_handler)\nsignal.alarm(20)\n\ntry:\n    from Orange.widgets.settings import ContextHandler, Context, IncompatibleContext\n\n    class SimpleWidget:\n        settings_version = 1\n\n        @staticmethod\n        def migrate_context(context, _):\n            if context.foo == 13:\n                raise IncompatibleContext()\n\n    handler = ContextHandler()\n    handler.bind(SimpleWidget)\n\n    widget = SimpleWidget()\n    contexts = [Context(foo=i) for i in (13, 13, 0, 1, 13, 2, 13)]\n\n    handler.initialize(widget, dict(context_settings=contexts))\n\n    remaining = [getattr(c, \"foo\", None) for c in widget.context_settings]\n    print(\"Remaining context foo values:\", remaining)\n    assert remaining == [0, 1, 2], \"Incompatible contexts were not removed: %r\" % remaining\n    print(\"SUCCESS: incompatible contexts were removed\")\nfinally:\n    signal.alarm(0)\n'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 160.6,
+   "rec_error_code": "0",
+   "rec_output_len": 1561,
+   "rec_output_sha": "bbea7658476333ce"
+  },
+  {
+   "step": 14,
+   "think_time_ms_before": 2134.0,
+   "code": "execute_bash --cmd 'cd /testbed && timeout 30 python reproduce_issue.py; echo \"Exit code: $?\"'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 1716.2,
+   "rec_error_code": "0",
+   "rec_output_len": 631,
+   "rec_output_sha": "28ef7aa6cc79fb3e"
+  },
+  {
+   "step": 15,
+   "think_time_ms_before": 2586.2,
+   "code": "file_editor str_replace --path /testbed/reproduce_issue.py --old_str '    class SimpleWidget:\n        settings_version = 1\n\n        @staticmethod\n        def migrate_context(context, _):\n            if context.foo == 13:\n                raise IncompatibleContext()' --new_str '    class SimpleWidget:\n        settings_version = 1\n\n        @staticmethod\n        def migrate_settings(settings, version):\n            pass\n\n        @staticmethod\n        def migrate_context(context, _):\n            if context.foo == 13:\n                raise IncompatibleContext()'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 217.3,
+   "rec_error_code": "0",
+   "rec_output_len": 799,
+   "rec_output_sha": "2a05aebf06b50f62"
+  },
+  {
+   "step": 16,
+   "think_time_ms_before": 1777.7,
+   "code": "execute_bash --cmd 'cd /testbed && timeout 30 python reproduce_issue.py; echo \"Exit code: $?\"'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 884.3,
+   "rec_error_code": "0",
+   "rec_output_len": 601,
+   "rec_output_sha": "0f8ed02347c69b4b"
+  },
+  {
+   "step": 17,
+   "think_time_ms_before": 5282.4,
+   "code": "file_editor str_replace --path /testbed/Orange/widgets/settings.py --old_str '    def _migrate_contexts(self, contexts):\n        for context in contexts:\n            self.widget_class.migrate_context(context, context.values.pop(VERSION_KEY, 0))' --new_str '    def _migrate_contexts(self, contexts):\n        for context in contexts[:]:\n            try:\n                self.widget_class.migrate_context(\n                    context, context.values.pop(VERSION_KEY, 0))\n            except IncompatibleContext:\n                contexts.remove(context)'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 330.8,
+   "rec_error_code": "0",
+   "rec_output_len": 984,
+   "rec_output_sha": "9e7ccd8ebce1f3bb"
+  },
+  {
+   "step": 18,
+   "think_time_ms_before": 3438.5,
+   "code": "execute_bash --cmd 'cd /testbed && timeout 30 python reproduce_issue.py; echo \"Exit code: $?\"'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 784.1,
+   "rec_error_code": "0",
+   "rec_output_len": 120,
+   "rec_output_sha": "77f14ce7dbc71ea1"
+  },
+  {
+   "step": 19,
+   "think_time_ms_before": 2152.0,
+   "code": "execute_bash --cmd 'cd /testbed && timeout 300 python -m pytest Orange/widgets/tests/test_context_handler.py Orange/widgets/tests/test_settings_handler.py -q 2>&1 | tail -30; echo \"Exit code: ${PIPESTATUS[0]}\"'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 3278.4,
+   "rec_error_code": "Error: Exit code 2",
+   "rec_output_len": 943,
+   "rec_output_sha": "343865062641b10b"
+  },
+  {
+   "step": 20,
+   "think_time_ms_before": 8078.7,
+   "code": "search --path /testbed/Orange --search_term '_migrate_contexts\\|migrate_context('",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 255.7,
+   "rec_error_code": "0",
+   "rec_output_len": 78,
+   "rec_output_sha": "8916cce28d231b96"
+  },
+  {
+   "step": 21,
+   "think_time_ms_before": 2285.7,
+   "code": "execute_bash --cmd 'cd /testbed && grep -rn \"_migrate_contexts\\|migrate_context(\" Orange --include=\"*.py\" | grep -v tests'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 120.6,
+   "rec_error_code": "0",
+   "rec_output_len": 1154,
+   "rec_output_sha": "e238aaf0569593ff"
+  },
+  {
+   "step": 22,
+   "think_time_ms_before": 7336.6,
+   "code": "execute_bash --cmd 'cd /testbed && timeout 30 python - <<'\"'\"'EOF'\"'\"'\nfrom Orange.widgets.settings import ContextHandler, Context, IncompatibleContext\n\nclass W:\n    settings_version = 1\n    @staticmethod\n    def migrate_settings(settings, version):\n        pass\n    @staticmethod\n    def migrate_context(context, _):\n        if context.foo == 13:\n            raise IncompatibleContext()\n\nh = ContextHandler(); h.bind(W)\n\n# all incompatible\nw = W(); cs = [Context(foo=13) for _ in range(3)]\nh.initialize(w, dict(context_settings=cs))\nassert cs == [] and w.context_settings == [], cs\nprint(\"all-incompatible -> empty: OK\")\n\n# empty\nw = W(); cs = []\nh.initialize(w, dict(context_settings=cs))\nassert cs == []\nprint(\"empty -> empty: OK\")\n\n# none incompatible\nw = W(); cs = [Context(foo=i) for i in (0, 1, 2)]\nh.initialize(w, dict(context_settings=cs))\nassert [c.foo for c in cs] == [0, 1, 2]\nprint(\"none-incompatible preserved: OK\")\n\n# other exception still propagates\nclass W2(W):\n    @staticmethod\n    def migrate_context(context, _):\n        raise ValueError(\"boom\")\nh2 = ContextHandler(); h2.bind(W2)\nw = W2(); cs = [Context(foo=0)]\ntry:\n    h2.initialize(w, dict(context_settings=cs))\nexcept ValueError as e:\n    print(\"other exception propagates: OK\")\nelse:\n    raise AssertionError(\"ValueError should propagate\")\nprint(\"ALL EDGE CASES PASS\")\nEOF\necho \"Exit code: $?\"'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 918.3,
+   "rec_error_code": "0",
+   "rec_output_len": 168,
+   "rec_output_sha": "01fb87c4592879d4"
+  },
+  {
+   "step": 23,
+   "think_time_ms_before": 3609.7,
+   "code": "execute_bash --cmd 'cd /testbed && git diff && rm -f reproduce_issue.py && echo \"--- cleaned up reproduce script ---\" && git status --short'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 147.2,
+   "rec_error_code": "0",
+   "rec_output_len": 973,
+   "rec_output_sha": "244ae27ff0564976"
+  },
+  {
+   "step": 24,
+   "think_time_ms_before": 2256.2,
+   "code": "execute_bash --cmd 'cd /testbed && timeout 300 python -m pytest Orange/widgets/tests/test_context_handler.py Orange/widgets/tests/test_settings_handler.py -q 2>&1 | tail -5'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 1356.2,
+   "rec_error_code": "0",
+   "rec_output_len": 395,
+   "rec_output_sha": "1112666f3f00c267"
+  },
+  {
+   "step": 25,
+   "think_time_ms_before": 4364.8,
+   "code": "echo '<<<Finished>>>'",
+   "timeout": 90,
+   "args": "",
+   "workdir": null,
+   "rec_exec_ms": 59.3,
+   "rec_error_code": "0",
+   "rec_output_len": 15,
+   "rec_output_sha": "14bfeef117d3e948"
+  }
+ ],
+ "llm_calls": [
+  {
+   "t_start": 1796864676.4119685,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864677.3191621,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 2414,
+   "completion_tokens": 91,
+   "cache_hit": 2176,
+   "cache_miss": 238,
+   "reasoning_tokens": 9
+  },
+  {
+   "t_start": 1796864677.5110757,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864679.046644,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 3579,
+   "completion_tokens": 153,
+   "cache_hit": 2432,
+   "cache_miss": 1147,
+   "reasoning_tokens": 17
+  },
+  {
+   "t_start": 1796864679.340387,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864714.0396583,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 3747,
+   "completion_tokens": 120,
+   "cache_hit": 3456,
+   "cache_miss": 291,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796864714.3502595,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864716.5046322,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 3907,
+   "completion_tokens": 87,
+   "cache_hit": 3712,
+   "cache_miss": 195,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796864717.0117517,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864718.9398878,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 6138,
+   "completion_tokens": 109,
+   "cache_hit": 3968,
+   "cache_miss": 2170,
+   "reasoning_tokens": 20
+  },
+  {
+   "t_start": 1796864719.1057441,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864720.8859491,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 6299,
+   "completion_tokens": 86,
+   "cache_hit": 6144,
+   "cache_miss": 155,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796864721.1600165,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864723.5989027,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 8697,
+   "completion_tokens": 236,
+   "cache_hit": 6272,
+   "cache_miss": 2425,
+   "reasoning_tokens": 119
+  },
+  {
+   "t_start": 1796864723.7767198,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864725.699093,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 9028,
+   "completion_tokens": 69,
+   "cache_hit": 8832,
+   "cache_miss": 196,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796864725.881137,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864727.9086545,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 9357,
+   "completion_tokens": 89,
+   "cache_hit": 9088,
+   "cache_miss": 269,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796864728.1706893,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864730.2781227,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 10780,
+   "completion_tokens": 148,
+   "cache_hit": 9344,
+   "cache_miss": 1436,
+   "reasoning_tokens": 38
+  },
+  {
+   "t_start": 1796864730.4964952,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864732.929481,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 11827,
+   "completion_tokens": 121,
+   "cache_hit": 10880,
+   "cache_miss": 947,
+   "reasoning_tokens": 47
+  },
+  {
+   "t_start": 1796864733.5309663,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864740.3184319,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 12270,
+   "completion_tokens": 1016,
+   "cache_hit": 11904,
+   "cache_miss": 366,
+   "reasoning_tokens": 898
+  },
+  {
+   "t_start": 1796864740.5087576,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864742.291757,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 13350,
+   "completion_tokens": 86,
+   "cache_hit": 13184,
+   "cache_miss": 166,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796864742.5544107,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864746.8572545,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 13893,
+   "completion_tokens": 577,
+   "cache_hit": 13312,
+   "cache_miss": 581,
+   "reasoning_tokens": 201
+  },
+  {
+   "t_start": 1796864747.1019554,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864749.162775,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 14926,
+   "completion_tokens": 70,
+   "cache_hit": 14464,
+   "cache_miss": 462,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796864750.9192724,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864753.459975,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 15204,
+   "completion_tokens": 282,
+   "cache_hit": 14976,
+   "cache_miss": 228,
+   "reasoning_tokens": 70
+  },
+  {
+   "t_start": 1796864753.7244012,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864755.4679606,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 15704,
+   "completion_tokens": 59,
+   "cache_hit": 15360,
+   "cache_miss": 344,
+   "reasoning_tokens": 0
+  },
+  {
+   "t_start": 1796864756.3855345,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864761.632365,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 15964,
+   "completion_tokens": 736,
+   "cache_hit": 15744,
+   "cache_miss": 220,
+   "reasoning_tokens": 505
+  },
+  {
+   "t_start": 1796864762.0071926,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864765.3999436,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 16952,
+   "completion_tokens": 132,
+   "cache_hit": 16640,
+   "cache_miss": 312,
+   "reasoning_tokens": 61
+  },
+  {
+   "t_start": 1796864766.2353096,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864768.3294413,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 17156,
+   "completion_tokens": 136,
+   "cache_hit": 16896,
+   "cache_miss": 260,
+   "reasoning_tokens": 20
+  },
+  {
+   "t_start": 1796864771.654593,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864779.6960902,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 17566,
+   "completion_tokens": 970,
+   "cache_hit": 17280,
+   "cache_miss": 286,
+   "reasoning_tokens": 856
+  },
+  {
+   "t_start": 1796864779.9851465,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864782.2365067,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 18583,
+   "completion_tokens": 86,
+   "cache_hit": 18432,
+   "cache_miss": 151,
+   "reasoning_tokens": 16
+  },
+  {
+   "t_start": 1796864782.4298987,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864789.671819,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 19005,
+   "completion_tokens": 1171,
+   "cache_hit": 18560,
+   "cache_miss": 445,
+   "reasoning_tokens": 700
+  },
+  {
+   "t_start": 1796864790.6575286,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864794.2172575,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 20262,
+   "completion_tokens": 268,
+   "cache_hit": 20096,
+   "cache_miss": 166,
+   "reasoning_tokens": 178
+  },
+  {
+   "t_start": 1796864794.4383705,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864796.6205482,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 20811,
+   "completion_tokens": 160,
+   "cache_hit": 20480,
+   "cache_miss": 331,
+   "reasoning_tokens": 64
+  },
+  {
+   "t_start": 1796864798.0180414,
+   "model": "deepseek/deepseek-flash",
+   "temperature": 0.667,
+   "t_end": 1796864802.3158677,
+   "served_model": "deepseek-flash",
+   "prompt_tokens": 21117,
+   "completion_tokens": 655,
+   "cache_hit": 20864,
+   "cache_miss": 253,
+   "reasoning_tokens": 82
+  }
+ ]
+}

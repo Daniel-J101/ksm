@@ -37,6 +37,8 @@ def main():
     # names end in the UTC stamp: sort on it so that the newest run of a rep wins
     for f in sorted(glob.glob(os.path.join(HERE, "results", "*.json")), key=lambda f: f[-20:]):
         r = json.load(open(f))
+        if "summary" not in r:                           # not a replay result (similarity.json)
+            continue
         s = r["summary"]
         if "@" in s["tag"]:                              # run_sweep.sh runs: see sweep_report.py
             continue
@@ -56,6 +58,9 @@ def main():
             print(f"NOTE: {cohort} tag={tag or '-'}: reps {unpaired} lack a nocomp/ksm partner; left out")
         if not reps:
             continue
+        smart = {cfg["ksm"][k]["ksm_status"].get("smart_scan") for k in reps}
+        if len(smart) > 1:
+            print(f"WARNING: {cohort} tag={tag or '-'} mixes KSM runs with smart_scan values {smart}; give them separate tags")
         mn = [cfg["nocomp"][k]["summary"]["M_avg_MiB"] for k in reps]
         mk = [cfg["ksm"][k]["summary"]["M_avg_MiB"] for k in reps]
         S = [100 * (1 - b / x) for x, b in zip(mn, mk)]

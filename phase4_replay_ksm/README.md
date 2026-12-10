@@ -10,7 +10,7 @@ KSM save when N coding agents run concurrently from one template?
 ```bash
 source ../env.sh
 T=$TEMPLATES_DIR/aiohttp/f0d74880deec
-sudo -E bash run_matrix.sh $T ../traces/aiohttp/f0d74880deec      # 3 reps x {rollout,gaf} x {nocomp,ksm}, ~30 min
+sudo -E bash run_matrix.sh $T ../traces/aiohttp/f0d74880deec      # SMART_SCAN=1 reproduces the pilot (default is now 0); 3 reps x {rollout,gaf} x {nocomp,ksm}, ~30 min
 $R2E_DIR/.venv/bin/python report.py                               # table -> results/summary.md, plots -> results/mt-*.png
 $R2E_DIR/.venv/bin/python report.py --tag fresh1209               # print one tag only, write nothing ('' = untagged)
 # one run:

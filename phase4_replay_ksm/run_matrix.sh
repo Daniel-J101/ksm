@@ -4,7 +4,8 @@
 #
 #   sudo -E bash run_matrix.sh $TEMPLATES_DIR/aiohttp/f0d74880deec ../traces/aiohttp/f0d74880deec
 #   sudo -E REPS=1 COHORTS=gaf bash run_matrix.sh ...
-# KSM knobs: tools/ksm_ctl.sh defaults (PAGES_TO_SCAN=10000, SLEEP_MILLISECS=20), env-overridable.
+# KSM knobs: tools/ksm_ctl.sh defaults (PAGES_TO_SCAN=10000, SLEEP_MILLISECS=20, SMART_SCAN=0), env-overridable.
+# The pilot and its fresh-node rerun used SMART_SCAN=1: set that to reproduce them.
 # Then: python3 report.py
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"

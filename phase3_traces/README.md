@@ -21,6 +21,8 @@ Already-recorded trajectories are skipped (`--force` re-records; `--only 3,7` pi
 some). The budget is enforced against the **live DeepSeek balance**, checked
 before each launch. Each child also logs its own token-based cost estimate.
 
+All templates at once, with a total spending cap: `record_all.py --total-usd 6` (runs `record.py` per cohort).
+
 ## What gets recorded
 
 | Workload | Trajectories / task | Varies |
@@ -90,3 +92,35 @@ recorded exit code and output hash give a per-step fidelity check.
   $0.014 per trajectory, with ~95% of prompt tokens served from DeepSeek's cache.
 - **Outputs** are ≤ 30 KB, about 0.3 s over the sandbox serial link, so no
   transport change is needed yet.
+
+### The other 9 repos (recorded 2026-12-10)
+
+First task (`--index 0`) of each repo, 16 Rollout + 4 GAF, recorded with `record_all.py --total-usd 6`.
+**180/180 recorded and solved**, estimated cost **$2.75** (the balance had dropped $2.19 when recording ended; it
+updates late). Every step ran a command. One hour, one cohort at a time. The 4 trajectories of a GAF cohort, and the 16
+of a Rollout cohort, ran concurrently.
+
+| repo | commit | commands (Rollout / GAF) | median steps | est. cost | longest replay (s, Rollout / GAF) | trajectories with the fix commit in a command |
+|---|---|---|---|---|---|---|
+| coveragepy | `c1bfa7352368` | 295 / 73 | 18.5 / 19 | $0.16 | 58 / 45 | 2/20 |
+| datalad | `f5e1d276ab51` | 512 / 128 | 32 / 34 | $0.52 | 149 / 154 | 17/20 |
+| numpy | `14445500bdf6` | 466 / 105 | 30.5 / 26 | $0.36 | 129 / 103 | 4/20 |
+| orange3 | `2d9617bd0cb1` | 441 / 111 | 26 / 26 | $0.26 | 149 / 69 | 4/20 |
+| pandas | `fadb72cf5ef8` | 603 / 157 | 40.5 / 39 | $0.43 | 272 / 152 | 14/20 |
+| pillow | `f644adbb05d6` | 345 / 85 | 21 / 21 | $0.20 | 95 / 60 | 1/20 |
+| pyramid | `fbbb20c79533` | 410 / 118 | 25 / 29.5 | $0.28 | 88 / 100 | 14/20 |
+| scrapy | `fbb411a80572` | 301 / 74 | 18.5 / 18.5 | $0.19 | 66 / 59 | 2/20 |
+| tornado | `b5ec807edc83` | 533 / 127 | 34.5 / 32 | $0.35 | 170 / 78 | 8/20 |
+
+"Longest replay" = think time + recorded command time of the slowest trajectory.
+
+- **Agents can read the official fix.** R2E-Gym's images keep the repo's full upstream git history, including
+  commits made after the task. In 66 of the 180 trajectories a command names the fix commit (e.g. `git show <fix>`);
+  others may have seen it through `git log --all -p`. In the aiohttp pilot none names it, though 18 of 20 ran
+  `git log --all`. So don't read "solved" as the model's ability. We keep the history (decided 2026-12-10): it is
+  R2E-Gym's standard environment and matches the pilot. Memory results still describe the commands that ran.
+- **Step limit:** 15 trajectories (9 of them pandas) ended at R2E's step limit; their fixes still passed.
+- **pandas near the 90 s command limit:** Rollout #9 and #12 each have one pytest run that R2E cut off at 90 s, and #0 has
+  one that took 87 s. Small speed differences can change these exit codes in replay.
+- **orange3 Rollout:** 6 LLM calls failed (DeepSeek dropped the connection) and were retried. That makes a few
+  think times longer (up to 36 s).
