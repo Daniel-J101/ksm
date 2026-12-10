@@ -115,7 +115,9 @@ starts KSM at boot (`qemu-kvm.service`: `run=1`, 100 pages / 200 ms).
 the knobs in effect. The experiments leave KSM **off** when they finish.
 
 Per-run only: `ulimit -n 65536` inside `25_bench.sh` / `30_serve.sh`; serve
-pinned with `numactl` when `NUMA_NODE` is set. No other sysctls, modules or
+pinned with `numactl` when `NUMA_NODE` is set. The NUMA experiments
+(`phase4_replay_ksm/numa/`) also change `kernel.numa_balancing`, `merge_across_nodes` and
+ksmd's CPU affinity while they run, and restore them. No other sysctls, modules or
 services are changed.
 
 Tested on: Ubuntu 24.04.4, host kernel `6.18.0-061800-generic`, 2026-11-19.
@@ -178,6 +180,10 @@ Details are in each phase's README; here's why things are the way they are.
   memory, against a ceiling of 16.8% / 7.6% (identical pages). Cost at that setting: ~16% more ksmd CPU, median
   command +26% / +17% vs KSM off. `tools/ksm_ctl.sh` defaults to `SMART_SCAN=0`
   since 2026-12-10; set `SMART_SCAN=1` to reproduce the pilot.
+- **Merging across NUMA nodes is fine for these agents** (aiohttp): about 1 % more command time than one copy per
+  node, and 13.9 vs 11.6 % saved (Rollout). Remote merged pages only hurt large streaming reads. A second template
+  copy (3 GiB) costs far more than KSM saves (~105 MiB). One server process pays +17 % command time for KSM, two
+  pay +11 %, whatever the node. `phase4_replay_ksm/numa/README.md`.
 
 ## Conventions
 

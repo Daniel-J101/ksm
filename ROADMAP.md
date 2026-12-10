@@ -160,7 +160,6 @@ Pilot done end to end (Phases 1–4). Next, in any order:
 (b2) ✅ done 2026-12-10: scan-rate sweep with `SMART_SCAN=0`: best saving 13.6 % (Rollout) / 7.2 % (GAF), up from
     10.4 / 4.5 %. For (c): `SMART_SCAN=0` (now the `ksm_ctl.sh` default) at 10000 × 20 ms, plus the kernel default rate (100 × 20 ms);
 (c) ✅ traces recorded 2026-12-10: 1 task × 10 repos (~$2.75 for the 9 new ones). **Next:** the Phase 4 matrix per repo.
-(d) NUMA: sandboxes spread over both sockets (one serve per node, cohort split
-    8+8) — NoComp vs KSM merge_across_nodes=1 (remote reads of merged pages) vs =0
-    (per-node copies, less saving); optionally pin ksmd. The pilot pinned everything
-    to node 0, i.e. KSM's best case for latency (free).
+(d) ✅ done 2026-12-10: NUMA (`phase4_replay_ksm/numa/README.md`). Merging across nodes costs about 1 % command time over
+    one copy per node and saves more (Rollout 13.9 vs 11.6 %). Open: share one template between two servers; why one
+    server process pays more for KSM (+17 %) than two (+11 %).

@@ -98,11 +98,11 @@ def sample(pid, anon0):
             "M_kB": priv - saved}
 
 
-def replay_one(trace, idx, t0, out):
+def replay_one(trace, idx, t0, out, **rt_args):
     meta, steps = trace["meta"], trace["replay"]
     rec = {"k": meta["k"], "temperature": meta["temperature"], "role": meta.get("role"),
            "n_cmds": len(steps), "code_match": 0, "sha_match": 0, "mismatches": [], "exec_ms": []}
-    rt = ZerobootRuntime(seed=10_000 + idx)
+    rt = ZerobootRuntime(seed=10_000 + idx, **rt_args)
     rec["t_create"] = round(time.time() - t0, 3)
     prev_end = time.time()
     try:

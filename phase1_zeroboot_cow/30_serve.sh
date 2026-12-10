@@ -28,7 +28,9 @@ export ZEROBOOT_API_KEYS_FILE="${ZEROBOOT_API_KEYS_FILE:-$HERE/api_keys.json}"
 
 [ "$(id -u)" = 0 ] || { echo "run with sudo: sudo bash $0"; exit 1; }
 # pid/log live next to the snapshot (local disk), not in the shared ksm dir.
-PIDF="$WORKDIR/serve.pid"; LOG="$WORKDIR/serve.log"
+# A server on another port gets its own files, so several can run on one template.
+S=serve; [ "$PORT" = 8080 ] || S="serve-$PORT"
+PIDF="$WORKDIR/$S.pid"; LOG="$WORKDIR/$S.log"
 
 if [ "${1:-}" = stop ]; then
     if [ -f "$PIDF" ] && kill "$(cat "$PIDF")" 2>/dev/null; then
@@ -46,9 +48,13 @@ export ZEROBOOT_KSM_MERGEABLE="${ZEROBOOT_KSM_MERGEABLE:-0}"
 # NUMA_NODE=N pins serve's CPUs and memory (incl. the snapshot memfd and every
 # fork's private pages) to one node, so runs don't vary with page placement.
 PIN=()
-[ -n "${NUMA_NODE:-}" ] && PIN=(numactl --cpunodebind="$NUMA_NODE" --membind="$NUMA_NODE")
+# CPU_NODE / MEM_NODE set the two separately (NUMA experiments).
+: "${CPU_NODE:=${NUMA_NODE:-}}" "${MEM_NODE:=${NUMA_NODE:-}}"
+[ -z "$CPU_NODE" ] || PIN+=(--cpunodebind="$CPU_NODE")
+[ -z "$MEM_NODE" ] || PIN+=(--membind="$MEM_NODE")
+[ ${#PIN[@]} = 0 ] || PIN=(numactl "${PIN[@]}")
 
-echo "serving $WORKDIR on 127.0.0.1:$PORT  (KSM_MERGEABLE=$ZEROBOOT_KSM_MERGEABLE NUMA_NODE=${NUMA_NODE:-any})"
+echo "serving $WORKDIR on 127.0.0.1:$PORT  (KSM_MERGEABLE=$ZEROBOOT_KSM_MERGEABLE cpu node ${CPU_NODE:-any}, mem node ${MEM_NODE:-any})"
 if [ "${BACKGROUND:-0}" = "1" ]; then
     nohup "${PIN[@]}" "$ZB" serve "$WORKDIR" "$PORT" >"$LOG" 2>&1 &
     echo $! > "$PIDF"

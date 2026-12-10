@@ -255,5 +255,5 @@ pages it counts. Its figure is therefore no evidence that KSM should save 76–9
 
 ## Caveats and next
 
-One small task (aiohttp, short trajectories, ~80 s); a single NUMA node. Next: the
-10-repo collection.
+One small task (aiohttp, short trajectories, ~80 s). Everything above ran on one NUMA node; for sandboxes on
+both nodes see [`numa/README.md`](numa/README.md). Next: replay the other 9 repos.
