@@ -18,6 +18,7 @@ T="${1:?template dir}"; TR="${2:?traces dir (contains rollout/ gaf/)}"
 : "${REPS:=3}" "${COHORTS:=rollout gaf}" "${SWEEP:=scanrate}"
 : "${SETTINGS:=100x200 100x20 300x20 1000x20 3000x20 10000x20}"
 [ "$(id -u)" = 0 ] || { echo "run with sudo -E"; exit 1; }
+TR="$(cd "$TR" && pwd)"; TASK="$(basename "$(dirname "$TR")")-$(basename "$TR")"      # <repo>-<commit12>, as in result names
 cleanup() {     # also on failure or Ctrl-C: leave no server, KSM off, files owned by the user
     WORKDIR="$T" bash "$HERE/../phase1_zeroboot_cow/30_serve.sh" stop || true
     bash "$HERE/../tools/ksm_ctl.sh" off || true
@@ -31,12 +32,12 @@ for rep in $(seq 0 $((REPS - 1))); do
     for c in $COHORTS; do
         for s in $order; do
             tag="$SWEEP@$s"; cfg=ksm; [ "$s" != nocomp ] || cfg=nocomp
-            if compgen -G "$HERE/results/*-$c-$cfg-$tag-r$rep-*.json" >/dev/null; then
+            if compgen -G "$HERE/results/$TASK-$c-$cfg-$tag-r$rep-*.json" >/dev/null; then
                 echo "=== rep $rep  $c  $s  already done"; continue
             fi
             echo "=== rep $rep  $c  $s  ($(date -u +%H:%M:%S))"
             if [ "$cfg" = ksm ]; then export PAGES_TO_SCAN="${s%x*}" SLEEP_MILLISECS="${s#*x}"; fi
-            python3 "$HERE/replay.py" --template-dir "$T" --cohort "$TR/$c" --config "$cfg" --rep "$rep" \
+            timeout -k 30 "${LIMIT:-900}" python3 "$HERE/replay.py" --template-dir "$T" --cohort "$TR/$c" --config "$cfg" --rep "$rep" \
                 --tag "$tag" | grep -E '^\{|^wrote'
         done
     done

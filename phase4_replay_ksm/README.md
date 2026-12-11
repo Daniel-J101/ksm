@@ -24,6 +24,12 @@ sudo -E bash run_sweep.sh $T ../traces/aiohttp/f0d74880deec
 $R2E_DIR/.venv/bin/python sweep_report.py                         # -> results/sweep-scanrate.{md,png}
 ```
 
+Check that other repos replay like their recordings, once each with KSM off (~40 min; run it detached, see the script header):
+
+```bash
+sudo -E bash check_repos.sh                                       # -> results/exitcheck.md
+```
+
 Runs with different `TAG`s are never mixed: `report.py` gives each cohort + tag its own
 row and plot. `replay.py` refuses traces that were not recorded for the given template.
 
@@ -194,6 +200,54 @@ codes match. Full table: [`results/sweep-smartoff.md`](results/sweep-smartoff.md
   and about 2 % for GAF, whatever smart_scan is.
 - The two sweeps ran one after the other, not interleaved; their KSM-off runs agree within 0.3 % in memory.
 
+## Do the 9 new repos replay like their recordings? (2026-12-10)
+
+`check_repos.sh`: one run per cohort, KSM off. Full table: [`results/exitcheck.md`](results/exitcheck.md).
+4310 of the 4332 commands that ran have the recorded exit code. Three repos are not ready for the matrix:
+
+- **orange3 does not run at all.** `fork failed: File exists`. Its guest has 4352 MiB of RAM, and Zeroboot gives KVM the memory
+  as one block from address 0. Guests above 3328 MiB run into the address range reserved for devices. Needs a Zeroboot
+  patch that maps the memory in two blocks.
+- **tornado: sandboxes have no loopback network.** `lo` is down and `/etc/hosts` is empty, so tests that connect to
+  localhost fail. All 20 trajectories are affected (84 commands), but only 10 exit codes show it: `| tail` hides the rest. Found
+  in no other repo's differing outputs, nor aiohttp's. Needs a guest agent fix and a template rebuild.
+- **pillow Rollout #2 runs out of guest memory.** Its full test run includes `large_memory_test.py`; the guest has 1.4 GiB free.
+  The sandbox hangs and 11 commands are lost, while its memory stays allocated, so this cohort's memory numbers are not usable.
+  The other 15 trajectories and GAF are fine. Needs a template with more RAM, which needs the orange3 patch.
+
+pandas Rollout has one harmless difference: a command cut off at 90 s in the recording finished in 87.8 s.
+
+## KSM on 7 repos (2026-12-10)
+
+`run_repos.sh`: KSM off, 100 × 20 ms (kernel default rate) and 10000 × 20 ms, smart_scan off, 3 interleaved reps per cohort,
+108 runs in about 3.5 h. aiohttp comes from the smart_scan-off sweep above. `repos_report.py` writes the full table with ± sd:
+[`results/repos.md`](results/repos.md).
+
+| 10000 × 20 ms | Rollout: M_avg off | saved | saved at 100 × 20 | typical command | wall | GAF: M_avg off | saved | saved at 100 × 20 | typical command | wall |
+|---|---|---|---|---|---|---|---|---|---|---|
+| aiohttp | 762 MiB | 13.6 % | 0.2 % | +19 % | +1.5 % | 224 MiB | 7.2 % | 2.1 % | +12 % | +1.1 % |
+| coveragepy | 356 | 14.7 % | 0.3 % | +17 % | +1.3 % | 107 | 11.6 % | 4.7 % | +15 % | +1.5 % |
+| datalad | 777 | 15.1 % | 2.2 % | +14 % | +1.3 % | 215 | 9.0 % | 4.8 % | +12 % | +2.1 % |
+| numpy | 539 | **23.2 %** | 0.2 % | +16 % | +0.9 % | 214 | **15.1 %** | 6.9 % | +11 % | +0.6 % |
+| pandas | 1840 | 15.9 % | 0.4 % | +8 % | +1.1 % | 512 | 11.2 % | 6.3 % | +7 % | +0.9 % |
+| pyramid | 649 | 12.9 % | 0.4 % | +16 % | +1.6 % | 173 | 5.8 % | 1.7 % | +10 % | +1.0 % |
+| scrapy | 614 | 14.6 % | 0.8 % | +16 % | +1.4 % | 136 | 8.7 % | 2.7 % | +13 % | +1.2 % |
+| **mean of 7** | | **15.7 %** | 0.6 % | +15 % | +1.3 % | | **9.8 %** | 4.2 % | +11 % | +1.2 % |
+
+- **The pilot result holds:** Rollout saves 13–16 % in six of seven repos, and more than GAF in every one. At the kernel's
+  default rate the Rollout saving is near zero everywhere.
+- **numpy is the outlier at 23 %.** Its saving is front-loaded: in rep 1 ksmd had merged 43 % of private memory 17 s in and about 22 %
+  from 35 s on. Which pages those are was not traced.
+- **GAF varies more** (6–15 %).
+- **At peak memory** the saving is within about 3 points of the average (12.7–22.1 % Rollout, 5.5–14.1 % GAF).
+- **Wall time stays within about 2 %, even for command-heavy repos.** pandas spends 66 s per sandbox in commands, against 4–14 s elsewhere, but
+  its long commands slow down least: +4.7 % total command time (Rollout).
+- **A small slowdown can still trip a time limit.** pandas Rollout #0 command 34 takes 85–87 s with KSM off and has a 90 s limit. With
+  fast KSM it timed out in 2 of 3 reps. This is the only command that failed because of KSM.
+- Exit codes: 34 420 of 34 425 match. The other 3 mismatches are pandas Rollout #12 command 35, which sits at the same limit with KSM off too.
+
+orange3, tornado and pillow are missing until the fixes above are made.
+
 ## Page similarity: what can KSM merge at best? (2026-12-09)
 
 `similarity_capture.py` replays a cohort with KSM off and copies every sandbox's private
@@ -255,5 +309,7 @@ pages it counts. Its figure is therefore no evidence that KSM should save 76–9
 
 ## Caveats and next
 
-One small task (aiohttp, short trajectories, ~80 s). Everything above ran on one NUMA node; for sandboxes on
-both nodes see [`numa/README.md`](numa/README.md). Next: replay the other 9 repos.
+One task per repo, short trajectories (Rollout ~55–260 s). The scan-rate sweep and similarity analysis cover aiohttp only.
+Sandboxes have no disk: the files live in template memory, so a file that is only read costs nothing. VMs that each cache their
+files from a disk would probably give KSM more to merge; not tested. Everything above ran on one NUMA node; for sandboxes on
+both nodes see [`numa/README.md`](numa/README.md). Next: fix orange3, tornado and pillow, then run them the same way.

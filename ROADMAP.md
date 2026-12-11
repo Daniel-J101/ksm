@@ -159,7 +159,10 @@ Pilot done end to end (Phases 1–4). Next, in any order:
     16.8 % (Rollout) / 7.6 % (GAF); smart_scan, on by default, keeps KSM below it;
 (b2) ✅ done 2026-12-10: scan-rate sweep with `SMART_SCAN=0`: best saving 13.6 % (Rollout) / 7.2 % (GAF), up from
     10.4 / 4.5 %. For (c): `SMART_SCAN=0` (now the `ksm_ctl.sh` default) at 10000 × 20 ms, plus the kernel default rate (100 × 20 ms);
-(c) ✅ traces recorded 2026-12-10: 1 task × 10 repos (~$2.75 for the 9 new ones). **Next:** the Phase 4 matrix per repo.
+(c) ✅ traces recorded 2026-12-10: 1 task × 10 repos (~$2.75 for the 9 new ones). ✅ matrix done for 6 of them
+    (`phase4_replay_ksm/run_repos.sh`); with aiohttp, 7 repos save 15.7 % (Rollout) / 9.8 % (GAF) on average. **Next:** fix orange3
+    (Zeroboot memory above 3328 MiB), tornado (loopback in the guest agent) and pillow (more guest RAM, after orange3), then run them
+    the same way (`phase4_replay_ksm/README.md`).
 (d) ✅ done 2026-12-10: NUMA (`phase4_replay_ksm/numa/README.md`). Merging across nodes costs about 1 % command time over
     one copy per node and saves more (Rollout 13.9 vs 11.6 %). Open: share one template between two servers; why one
     server process pays more for KSM (+17 %) than two (+11 %).

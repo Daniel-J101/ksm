@@ -19,7 +19,7 @@ The pilot is done end to end on one task (R2E-Gym aiohttp task, commit `f0d74880
 | 1 / 1b | Zeroboot pinned + patched; CoW sharing and isolation proven; **KSM can merge fork pages only with patch 0003** (gate: 458 of 448 MiB ideal) | [phase1_zeroboot_cow](phase1_zeroboot_cow/README.md) |
 | 2 | Persistent, code-running sandboxes; **16 sandboxes × 13.5 min match docker on every step** | [phase2_sandbox](phase2_sandbox/README.md) |
 | 3 | 20 DeepSeek-flash trajectories (16 Rollout + 4 GAF), **all solved**, ≈ $0.11–0.28 ; other 9 repos: 180 more, all solved, ≈ $2.75 (solve rates are not a fair measure: agents can see the fix in git history) | [phase3_traces](phase3_traces/README.md) |
-| 4 | **KSM saves 10.4 ± 0.6 % (Rollout, 16 sandboxes) / 3.5 ± 0.5 % (GAF, 4)** of sandbox-owned memory | [phase4_replay_ksm](phase4_replay_ksm/README.md) |
+| 4 | **KSM saves 10.4 ± 0.6 % (Rollout, 16 sandboxes) / 3.5 ± 0.5 % (GAF, 4)** of sandbox-owned memory in the pilot (smart_scan on). With smart_scan off, over 7 repos: **15.7 % (12.9–23.2) / 9.8 % (5.8–15.1)**, wall time +1–2 % | [phase4_replay_ksm](phase4_replay_ksm/README.md) |
 
 Next steps are in [`ROADMAP.md`](ROADMAP.md) under "Immediate next step".
 

@@ -1,0 +1,1858 @@
+{
+ "summary": {
+  "cohort": "coveragepy-c1bfa7352368-rollout",
+  "config": "ksm",
+  "rep": 1,
+  "tag": "repos@10000x20",
+  "n_trajectories": 16,
+  "wall_s": 55.35,
+  "M_avg_MiB": 304.94,
+  "private_avg_MiB": 356.62,
+  "M_peak_MiB": 543.89,
+  "ksm_saved_avg_MiB": 51.67,
+  "ksmd_cpu_s": 35.69,
+  "cmds": 295,
+  "code_match": 295,
+  "sha_match": 222,
+  "errors": []
+ },
+ "template": "/mnt/data/templates/coveragepy/c1bfa7352368",
+ "template_id": "9df19f1a018cc35f",
+ "template_build_sha": "7a710e7ce59d716d",
+ "template_mem_mib": 2560,
+ "numa_node": "0",
+ "interval_s": 1.0,
+ "ksm_status": {
+  "advisor_max_cpu": 70,
+  "advisor_max_pages_to_scan": 30000,
+  "advisor_min_pages_to_scan": 500,
+  "advisor_mode": "[none] scan-time",
+  "advisor_target_scan_time": 200,
+  "full_scans": 0,
+  "general_profit": 0,
+  "ksm_zero_pages": 0,
+  "max_page_sharing": 256,
+  "merge_across_nodes": 1,
+  "pages_scanned": 970849777,
+  "pages_shared": 0,
+  "pages_sharing": 0,
+  "pages_skipped": 893381314,
+  "pages_to_scan": 10000,
+  "pages_unshared": 0,
+  "pages_volatile": 0,
+  "run": 1,
+  "sleep_millisecs": 20,
+  "smart_scan": 0,
+  "stable_node_chains": 0,
+  "stable_node_chains_prune_millisecs": 2000,
+  "stable_node_dups": 0,
+  "use_zero_pages": 0,
+  "thp_enabled": "always [madvise] never",
+  "thp_shmem_enabled": "always within_size advise [never] deny force",
+  "thp_defrag": "always defer defer+madvise [madvise] never"
+ },
+ "uname": "6.18.0-061800-generic",
+ "trajectories": {
+  "7": {
+   "k": 7,
+   "temperature": 0.667,
+   "role": null,
+   "n_cmds": 11,
+   "code_match": 11,
+   "sha_match": 7,
+   "mismatches": [],
+   "exec_ms": [
+    219.4,
+    125.6,
+    148.5,
+    134.7,
+    111.9,
+    424.5,
+    219.2,
+    135.3,
+    952.3,
+    577.7,
+    11.3
+   ],
+   "t_create": 0.021,
+   "sha_mismatches": [
+    {
+     "i": 0,
+     "rec_len": 3716,
+     "got_len": 3831,
+     "got": "[STDOUT]\n\ntotal 160\ndrwxr-xr-x  9 root root   620 Dec 10 00:17 .\ndrwxr-xr-x 18 root root   560 Dec 10 00:17 ..\ndrwxr-xr-x  8 root root   260 Jan 17  2025 .git\n-rw-r--r--  1 root root   394 Jan 17  2025 .hgignore\n-rw-r--r--  1 root root  2280 Jan 17  2025 .hgtags\n-rw-r--r--  1 root root   562 Jan 17  2025 .travis.yml\n-rw-r--r--  1 root root   285 Jan 17  2025 .treerc\ndrwxr-xr-x  4 root root   180 Jan 17  2025 .venv\n-rw-r--r--  1 root root   840 Jan 17  2025 AUTHORS.txt\n-rw-r--r--  1 root root 49889 Jan 17  2025 CHANGES.txt\n-rw-r--r--  1 root root   376 Jan 17  2025 MANIFEST.in\n-rw-r--r--  1 root root  2840 Jan 17  2025 Makefile\n-rw-r--r--  1 root root   417 Jan 17  2025 README.txt\n-rw-r--r--  1 root root  8906 Jan 17  2025 TODO.txt\n-rw-r--r--  1 root root   576 Jan 17  2025 __main__.py\ndrwxr-xr-x  4 root root   720 Dec 10 00:17 coverage\ndrwxr-xr-x  2 root root   160 Jan 17  2025 coverage.egg-info\ndrwxr-xr-x  6 root root   460 Jan 17  2025 doc\n-rw-r--r--  1 root root  3146 Jan 17  2025 howto.txt\n-rw-r--r--  1 root root  9695 Jan 17  2025 igor.py\n-rw-rw-r--  1 root root  1149 Jan 17  2025 install.sh\ndrwxr-xr-x  2 root root   260 Jan 17  2025 lab\n-rw-r--r--  1 root root   629 Jan 17  2025 metacov.ini\n-rw-r--r--  1 root root 10497 Jan 17  2025 pylintrc\nlrwxrwxrwx  1 root root    15 Dec 10 00:17 r2e_tests -> /root/r2e_tests\n-rw-r--r--  1 root root    82 Jan 17  2025 requirements.txt\n-rw-r--r--  1 root root  6264 Jan 17  2025 setup.py\n-rw-r--r--  1 root root   349 Jan 17  2025 test_old.sh\ndrwxr-xr-x  8 root root   920 Jan 17  2025 tests\n-rw-r--r--  1 root root  1296 Jan 17  2025 tox.ini\n-rw-r--r--  1 root root   146 Jan 17  2025 tox_winkits.ini\n./tox_winkits.ini\n./tox.ini\n./tests/zipmods.zip\n./tests/try_execfile.py\n./tests/test_xml.py\n./tests/test_testing.py\n./tests/test_templite.py\n./tests/test_summary.py\n./tests/test_results.py\n./tests/test_python.py\n./tests/test_process.py\n./tests/test_plugins.py\n./tests/test_phystokens.py\n./tests/test_parser.py\n./tests/test_oddball.py\n./tests/test_misc.py\n./tests/test_html.py\n./tests/test_files.py\n./tests/test_farm.py\n./tests/test_execfile.py\n./tests/test_debug.py\n./tests/test_data.py\n./tests/test_coverage.py\n./tests/test_config.py\n./tests/test_concurrency.py\n./tests/test_collector.py\n./tests/test_codeunit.py\n./tests/test_cmdline.py\n./tests/test_backward.py\n./tests/test_arcs.py\n./tests/test_api.py\n./tests/stress_phystoken_dos.tok\n./tests/stress_phystoken.tok\n./tests/plugin2.py\n./tests/plugin1.py\n./tests/osinfo.py\n./tests/covmodzip1.py\n./tests/coveragetest.py\n./tests/backtest.py\n./tests/__init__.py\n./test_old.sh\n./setup.py\n./requirements.txt\n./pylintrc\n./metacov.ini\n./lab/trace_sample.py\n./lab/show_pyc.py\n./lab/sample.py\n./lab/parser.py\n./lab/lnotab.py\n./lab/hack_pyc.py\n./lab/disgen.py\n./lab/dataflow.txt\n./lab/coverage-03.dtd\n./lab/cover-plugin.txt\n./lab/branches.py\n./install.sh\n./igor.py\n./howto.txt\n./doc/trouble.rst\n./doc/subprocess.rst\n./doc/source.rst\n./doc/requirements.txt\n./doc/python-coverage.1.txt\n./doc/install.rst\n./doc/index.rst\n./doc/faq.rst\n./doc/excluding.rst\n./doc/dict.txt\n./doc/contributing.rst\n./doc/config.rst\n./doc/conf.py\n./doc/cmd.rst\n./doc/changes.rst\n./doc/branch.rst\n./doc/api.rst\n./coverage.egg-info/top_level.txt\n./coverage.egg-info/not-zip-safe\n./coverage.egg-info/entry_points.txt\n./coverage.egg-info/dependency_links.txt\n./coverage.egg-info/SOURCES.txt\n./coverage.egg-info/PKG-INFO\n./coverage/xmlreport.py\n./coverage/version.py\n./coverage/tracer.cpython-37m-x86_64-linux-gnu.so\n./coverage/tracer.c\n./coverage/test_helpers.py\n./coverage/templite.py\n./coverage/summary.py\n./coverage/results.py\n./coverage/report.py\n./coverage/pytracer.py\n./coverage/python.py\n./coverage/plugin.py\n./coverage/phystokens.py\n./coverage/parser.py\n./coverage/misc.py\n./coverage/html.py\n./coverage/files.py\n./coverage/execfile.py \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 1,
+     "rec_len": 198,
+     "got_len": 198,
+     "got": "Found 8 matches for \"info_formatter\" in /testbed:\n./tests/test_debug.py (4 matches)\n./coverage/debug.py (2 matches)\n./coverage/cmdline.py (2 matches)\nEnd of matches for \"info_formatter\" in /testbed\n"
+    },
+    {
+     "i": 8,
+     "rec_len": 1285,
+     "got_len": 1285,
+     "got": "[STDOUT]\n\nGenerator output: ['info0: 0', 'info1: 1', 'info2: 2']\nPASS: generator inputs are handled correctly\n--- test_debug ---\n......                                                                   [100%]\n=============================== warnings summary ===============================\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\n  /testbed/coverage/__init__.py:50: DeprecationWarning: inspect.getargspec() is deprecated since Python 3.0, use inspect.signature() or inspect.getfullargspec()\n    args, varargs, kw, defaults = inspect.getargspec(meth)\n\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 18 warnings in 0.08s \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 9,
+     "rec_len": 907,
+     "got_len": 907,
+     "got": "[STDOUT]\n\nTraceback:\n/root/.local/share/uv/python/cpython-3.7.9-linux-x86_64-gnu/lib/python3.7/importlib/__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntests/test_cmdline.py:4: in <module>\n    import mock\nE   ModuleNotFoundError: No module named 'mock'\n=========================== short test summary info ============================\nERROR tests/test_cmdline.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.17s\ndiff --git a/coverage/debug.py b/coverage/debug.py\nindex 6e7af242..9f2f2ddd 100644\n--- a/coverage/debug.py\n+++ b/coverage/debug.py\n@@ -41,6 +41,9 @@ def info_formatter(info):\n     nicely formatted, ready to print.\n \n     \"\"\"\n+    info = list(info)\n+    if not info:\n+        return\n     label_len = max(len(l) for l, _d in info)\n     for label, data in info:\n         if data == []: \n\n[STDERR]\n\n\n"
+    }
+   ],
+   "t_end": 22.185
+  },
+  "12": {
+   "k": 12,
+   "temperature": 1.0,
+   "role": null,
+   "n_cmds": 14,
+   "code_match": 14,
+   "sha_match": 11,
+   "mismatches": [],
+   "exec_ms": [
+    194.2,
+    125.9,
+    101.0,
+    358.4,
+    154.6,
+    155.1,
+    126.2,
+    136.3,
+    277.3,
+    121.1,
+    184.0,
+    976.3,
+    116.2,
+    13.8
+   ],
+   "t_create": 0.02,
+   "sha_mismatches": [
+    {
+     "i": 0,
+     "rec_len": 2709,
+     "got_len": 2748,
+     "got": "[STDOUT]\n\ntotal 160\ndrwxr-xr-x  9 root root   620 Dec 10 00:17 .\ndrwxr-xr-x 18 root root   560 Dec 10 00:17 ..\ndrwxr-xr-x  8 root root   260 Jan 17  2025 .git\n-rw-r--r--  1 root root   394 Jan 17  2025 .hgignore\n-rw-r--r--  1 root root  2280 Jan 17  2025 .hgtags\n-rw-r--r--  1 root root   562 Jan 17  2025 .travis.yml\n-rw-r--r--  1 root root   285 Jan 17  2025 .treerc\ndrwxr-xr-x  4 root root   180 Jan 17  2025 .venv\n-rw-r--r--  1 root root   840 Jan 17  2025 AUTHORS.txt\n-rw-r--r--  1 root root 49889 Jan 17  2025 CHANGES.txt\n-rw-r--r--  1 root root   376 Jan 17  2025 MANIFEST.in\n-rw-r--r--  1 root root  2840 Jan 17  2025 Makefile\n-rw-r--r--  1 root root   417 Jan 17  2025 README.txt\n-rw-r--r--  1 root root  8906 Jan 17  2025 TODO.txt\n-rw-r--r--  1 root root   576 Jan 17  2025 __main__.py\ndrwxr-xr-x  4 root root   720 Dec 10 00:17 coverage\ndrwxr-xr-x  2 root root   160 Jan 17  2025 coverage.egg-info\ndrwxr-xr-x  6 root root   460 Jan 17  2025 doc\n-rw-r--r--  1 root root  3146 Jan 17  2025 howto.txt\n-rw-r--r--  1 root root  9695 Jan 17  2025 igor.py\n-rw-rw-r--  1 root root  1149 Jan 17  2025 install.sh\ndrwxr-xr-x  2 root root   260 Jan 17  2025 lab\n-rw-r--r--  1 root root   629 Jan 17  2025 metacov.ini\n-rw-r--r--  1 root root 10497 Jan 17  2025 pylintrc\nlrwxrwxrwx  1 root root    15 Dec 10 00:17 r2e_tests -> /root/r2e_tests\n-rw-r--r--  1 root root    82 Jan 17  2025 requirements.txt\n-rw-r--r--  1 root root  6264 Jan 17  2025 setup.py\n-rw-r--r--  1 root root   349 Jan 17  2025 test_old.sh\ndrwxr-xr-x  8 root root   920 Jan 17  2025 tests\n-rw-r--r--  1 root root  1296 Jan 17  2025 tox.ini\n-rw-r--r--  1 root root   146 Jan 17  2025 tox_winkits.ini\n./tests/try_execfile.py\n./tests/test_xml.py\n./tests/test_testing.py\n./tests/test_templite.py\n./tests/test_summary.py\n./tests/test_results.py\n./tests/test_python.py\n./tests/test_process.py\n./tests/test_plugins.py\n./tests/test_phystokens.py\n./tests/test_parser.py\n./tests/test_oddball.py\n./tests/test_misc.py\n./tests/test_html.py\n./tests/test_files.py\n./tests/test_farm.py\n./tests/test_execfile.py\n./tests/test_debug.py\n./tests/test_data.py\n./tests/test_coverage.py\n./tests/test_config.py\n./tests/test_concurrency.py\n./tests/test_collector.py\n./tests/test_codeunit.py\n./tests/test_cmdline.py\n./tests/test_backward.py\n./tests/test_arcs.py\n./tests/test_api.py\n./tests/plugin2.py\n./tests/plugin1.py\n./tests/osinfo.py\n./tests/covmodzip1.py\n./tests/coveragetest.py\n./tests/backtest.py\n./tests/__init__.py\n./setup.py\n./lab/trace_sample.py\n./lab/show_pyc.py\n./lab/sample.py\n./lab/parser.py\n./lab/lnotab.py\n./lab/hack_pyc.py\n./lab/disgen.py\n./lab/branches.py\n./igor.py\n./doc/conf.py\n./coverage/xmlreport.py\n./coverage/version.py\n./coverage/test_helpers.py\n./coverage/templite.py \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 1,
+     "rec_len": 198,
+     "got_len": 198,
+     "got": "Found 8 matches for \"info_formatter\" in /testbed:\n./tests/test_debug.py (4 matches)\n./coverage/debug.py (2 matches)\n./coverage/cmdline.py (2 matches)\nEnd of matches for \"info_formatter\" in /testbed\n"
+    },
+    {
+     "i": 11,
+     "rec_len": 1079,
+     "got_len": 1079,
+     "got": "[STDOUT]\n\n['              x: hello there', 'very long label: one element', '        regular: abc', '                 def', '        nothing: -none-']\n['         a: 1', '            2', 'long label: z']\n[]\n[]\n[' a: a', 'bb: bb']\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\n  /testbed/coverage/__init__.py:50: DeprecationWarning: inspect.getargspec() is deprecated since Python 3.0, use inspect.signature() or inspect.getfullargspec()\n    args, varargs, kw, defaults = inspect.getargspec(meth)\n\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 18 warnings in 0.09s \n\n[STDERR]\n\n\n"
+    }
+   ],
+   "t_end": 27.187
+  },
+  "2": {
+   "k": 2,
+   "temperature": 0.333,
+   "role": null,
+   "n_cmds": 15,
+   "code_match": 15,
+   "sha_match": 12,
+   "mismatches": [],
+   "exec_ms": [
+    181.2,
+    121.4,
+    93.6,
+    363.3,
+    192.4,
+    102.9,
+    140.1,
+    122.7,
+    166.5,
+    234.9,
+    131.7,
+    193.0,
+    866.0,
+    124.4,
+    61.3
+   ],
+   "t_create": 0.017,
+   "sha_mismatches": [
+    {
+     "i": 0,
+     "rec_len": 2713,
+     "got_len": 2752,
+     "got": "[STDOUT]\n\ntotal 160\ndrwxr-xr-x  9 root root   620 Dec 10 00:17 .\ndrwxr-xr-x 18 root root   560 Dec 10 00:17 ..\ndrwxr-xr-x  8 root root   260 Jan 17  2025 .git\n-rw-r--r--  1 root root   394 Jan 17  2025 .hgignore\n-rw-r--r--  1 root root  2280 Jan 17  2025 .hgtags\n-rw-r--r--  1 root root   562 Jan 17  2025 .travis.yml\n-rw-r--r--  1 root root   285 Jan 17  2025 .treerc\ndrwxr-xr-x  4 root root   180 Jan 17  2025 .venv\n-rw-r--r--  1 root root   840 Jan 17  2025 AUTHORS.txt\n-rw-r--r--  1 root root 49889 Jan 17  2025 CHANGES.txt\n-rw-r--r--  1 root root   376 Jan 17  2025 MANIFEST.in\n-rw-r--r--  1 root root  2840 Jan 17  2025 Makefile\n-rw-r--r--  1 root root   417 Jan 17  2025 README.txt\n-rw-r--r--  1 root root  8906 Jan 17  2025 TODO.txt\n-rw-r--r--  1 root root   576 Jan 17  2025 __main__.py\ndrwxr-xr-x  4 root root   720 Dec 10 00:17 coverage\ndrwxr-xr-x  2 root root   160 Jan 17  2025 coverage.egg-info\ndrwxr-xr-x  6 root root   460 Jan 17  2025 doc\n-rw-r--r--  1 root root  3146 Jan 17  2025 howto.txt\n-rw-r--r--  1 root root  9695 Jan 17  2025 igor.py\n-rw-rw-r--  1 root root  1149 Jan 17  2025 install.sh\ndrwxr-xr-x  2 root root   260 Jan 17  2025 lab\n-rw-r--r--  1 root root   629 Jan 17  2025 metacov.ini\n-rw-r--r--  1 root root 10497 Jan 17  2025 pylintrc\nlrwxrwxrwx  1 root root    15 Dec 10 00:17 r2e_tests -> /root/r2e_tests\n-rw-r--r--  1 root root    82 Jan 17  2025 requirements.txt\n-rw-r--r--  1 root root  6264 Jan 17  2025 setup.py\n-rw-r--r--  1 root root   349 Jan 17  2025 test_old.sh\ndrwxr-xr-x  8 root root   920 Jan 17  2025 tests\n-rw-r--r--  1 root root  1296 Jan 17  2025 tox.ini\n-rw-r--r--  1 root root   146 Jan 17  2025 tox_winkits.ini\n---\n./tests/try_execfile.py\n./tests/test_xml.py\n./tests/test_testing.py\n./tests/test_templite.py\n./tests/test_summary.py\n./tests/test_results.py\n./tests/test_python.py\n./tests/test_process.py\n./tests/test_plugins.py\n./tests/test_phystokens.py\n./tests/test_parser.py\n./tests/test_oddball.py\n./tests/test_misc.py\n./tests/test_html.py\n./tests/test_files.py\n./tests/test_farm.py\n./tests/test_execfile.py\n./tests/test_debug.py\n./tests/test_data.py\n./tests/test_coverage.py\n./tests/test_config.py\n./tests/test_concurrency.py\n./tests/test_collector.py\n./tests/test_codeunit.py\n./tests/test_cmdline.py\n./tests/test_backward.py\n./tests/test_arcs.py\n./tests/test_api.py\n./tests/plugin2.py\n./tests/plugin1.py\n./tests/osinfo.py\n./tests/covmodzip1.py\n./tests/coveragetest.py\n./tests/backtest.py\n./tests/__init__.py\n./setup.py\n./lab/trace_sample.py\n./lab/show_pyc.py\n./lab/sample.py\n./lab/parser.py\n./lab/lnotab.py\n./lab/hack_pyc.py\n./lab/disgen.py\n./lab/branches.py\n./igor.py\n./doc/conf.py\n./coverage/xmlreport.py\n./coverage/version.py\n./coverage/test_helpers.py\n./coverage/templite.py \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 1,
+     "rec_len": 198,
+     "got_len": 198,
+     "got": "Found 8 matches for \"info_formatter\" in /testbed:\n./tests/test_debug.py (4 matches)\n./coverage/debug.py (2 matches)\n./coverage/cmdline.py (2 matches)\nEnd of matches for \"info_formatter\" in /testbed\n"
+    },
+    {
+     "i": 12,
+     "rec_len": 1220,
+     "got_len": 1220,
+     "got": "Error executing command:\n\n[STDOUT]\n\n......                                                                   [100%]\n=============================== warnings summary ===============================\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\n  /testbed/coverage/__init__.py:50: DeprecationWarning: inspect.getargspec() is deprecated since Python 3.0, use inspect.signature() or inspect.getfullargspec()\n    args, varargs, kw, defaults = inspect.getargspec(meth)\n\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 18 warnings in 0.10s \n\n[STDERR]\n\n/bin/sh: 1: Bad substitution\n"
+    }
+   ],
+   "t_end": 28.189
+  },
+  "13": {
+   "k": 13,
+   "temperature": 1.067,
+   "role": null,
+   "n_cmds": 14,
+   "code_match": 14,
+   "sha_match": 9,
+   "mismatches": [],
+   "exec_ms": [
+    287.7,
+    136.4,
+    155.9,
+    108.9,
+    387.0,
+    222.8,
+    132.0,
+    930.0,
+    122.5,
+    193.6,
+    636.2,
+    505.0,
+    561.7,
+    9.7
+   ],
+   "t_create": 0.02,
+   "sha_mismatches": [
+    {
+     "i": 0,
+     "rec_len": 4913,
+     "got_len": 5250,
+     "got": "[STDOUT]\n\n/testbed/tox_winkits.ini\n/testbed/tox.ini\n/testbed/tests/zipmods.zip\n/testbed/tests/try_execfile.py\n/testbed/tests/test_xml.py\n/testbed/tests/test_testing.py\n/testbed/tests/test_templite.py\n/testbed/tests/test_summary.py\n/testbed/tests/test_results.py\n/testbed/tests/test_python.py\n/testbed/tests/test_process.py\n/testbed/tests/test_plugins.py\n/testbed/tests/test_phystokens.py\n/testbed/tests/test_parser.py\n/testbed/tests/test_oddball.py\n/testbed/tests/test_misc.py\n/testbed/tests/test_html.py\n/testbed/tests/test_files.py\n/testbed/tests/test_farm.py\n/testbed/tests/test_execfile.py\n/testbed/tests/test_debug.py\n/testbed/tests/test_data.py\n/testbed/tests/test_coverage.py\n/testbed/tests/test_config.py\n/testbed/tests/test_concurrency.py\n/testbed/tests/test_collector.py\n/testbed/tests/test_codeunit.py\n/testbed/tests/test_cmdline.py\n/testbed/tests/test_backward.py\n/testbed/tests/test_arcs.py\n/testbed/tests/test_api.py\n/testbed/tests/stress_phystoken_dos.tok\n/testbed/tests/stress_phystoken.tok\n/testbed/tests/qunit/qunit.js\n/testbed/tests/qunit/qunit.css\n/testbed/tests/qunit/jquery.tmpl.min.js\n/testbed/tests/plugin2.py\n/testbed/tests/plugin1.py\n/testbed/tests/osinfo.py\n/testbed/tests/moremodules/othermods/sub/osb.py\n/testbed/tests/moremodules/othermods/sub/osa.py\n/testbed/tests/moremodules/othermods/sub/__init__.py\n/testbed/tests/moremodules/othermods/otherb.py\n/testbed/tests/moremodules/othermods/othera.py\n/testbed/tests/moremodules/othermods/__init__.py\n/testbed/tests/modules/usepkgs.py\n/testbed/tests/modules/runmod1.py\n/testbed/tests/modules/plugins/another.py\n/testbed/tests/modules/plugins/a_plugin.py\n/testbed/tests/modules/plugins/__init__.py\n/testbed/tests/modules/pkg2/p2b.py\n/testbed/tests/modules/pkg2/p2a.py\n/testbed/tests/modules/pkg2/__init__.py\n/testbed/tests/modules/pkg1/sub/runmod3.py\n/testbed/tests/modules/pkg1/sub/ps1a.py\n/testbed/tests/modules/pkg1/sub/__main__.py\n/testbed/tests/modules/pkg1/sub/__init__.py\n/testbed/tests/modules/pkg1/runmod2.py\n/testbed/tests/modules/pkg1/p1c.py\n/testbed/tests/modules/pkg1/p1b.py\n/testbed/tests/modules/pkg1/p1a.py\n/testbed/tests/modules/pkg1/__main__.py\n/testbed/tests/modules/pkg1/__init__.py\n/testbed/tests/modules/covmod1.py\n/testbed/tests/modules/aa/zfile.py\n/testbed/tests/modules/aa/bb.odd/bfile.py\n/testbed/tests/modules/aa/bb/cc/cfile.py\n/testbed/tests/modules/aa/bb/cc/__init__.py\n/testbed/tests/modules/aa/bb/bfile.py\n/testbed/tests/modules/aa/bb/bfile.odd.py\n/testbed/tests/modules/aa/bb/__init__.py\n/testbed/tests/modules/aa/afile.py\n/testbed/tests/modules/aa/afile.odd.py\n/testbed/tests/modules/aa/__init__.py\n/testbed/tests/js/tests.js\n/testbed/tests/js/index.html\n/testbed/tests/farm/run/src/xxx\n/testbed/tests/farm/run/src/subdir/placeholder\n/testbed/tests/farm/run/src/showtrace.py\n/testbed/tests/farm/run/src/chdir.py\n/testbed/tests/farm/run/run_xxx.py\n/testbed/tests/farm/run/run_timid.py\n/testbed/tests/farm/run/run_chdir.py\n/testbed/tests/farm/html/src/y.py\n/testbed/tests/farm/html/src/unicode.py\n/testbed/tests/farm/html/src/tabbed.py\n/testbed/tests/farm/html/src/run_a_xml_2.ini\n/testbed/tests/farm/html/src/partial.py\n/testbed/tests/farm/html/src/omit5.ini\n/testbed/tests/farm/html/src/omit4.ini\n/testbed/tests/farm/html/src/main.py\n/testbed/tests/farm/html/src/m3.py\n/testbed/tests/farm/html/src/m2.py\n/testbed/tests/farm/html/src/m1.py\n/testbed/tests/farm/html/src/isolatin1.py\n/testbed/tests/farm/html/src/here.py\n/testbed/tests/farm/html/src/extra.css\n/testbed/tests/farm/html/src/coverage.xml\n/testbed/tests/farm/html/src/bom.py\n/testbed/tests/farm/html/src/b.py\n---\ntotal 160\ndrwxr-xr-x  9 root root   620 Dec 10 00:17 .\ndrwxr-xr-x 18 root root   560 Dec 10 00:17 ..\ndrwxr-xr-x  8 root root   260 Jan 17  2025 .git\n-rw-r--r--  1 root root   394 Jan 17  2025 .hgignore\n-rw-r--r--  1 root root  2280 Jan 17  2025 .hgtags\n-rw-r--r--  1 root root   562 Jan 17  2025 .travis.yml\n-rw-r--r--  1 root root   285 Jan 17  2025 .treerc\ndrwxr-xr-x  4 root root   180 Jan 17  2025 .venv\n-rw-r--r-- "
+    },
+    {
+     "i": 1,
+     "rec_len": 198,
+     "got_len": 198,
+     "got": "Found 8 matches for \"info_formatter\" in /testbed:\n./tests/test_debug.py (4 matches)\n./coverage/debug.py (2 matches)\n./coverage/cmdline.py (2 matches)\nEnd of matches for \"info_formatter\" in /testbed\n"
+    },
+    {
+     "i": 7,
+     "rec_len": 1187,
+     "got_len": 1187,
+     "got": "[STDOUT]\n\nformatted: ['info0: 0', 'info1: 1', 'info2: 2']\nformatted2: [' a: 1', '    2', 'bb: x']\nexit: 1\n===== existing tests =====\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\n  /testbed/coverage/__init__.py:50: DeprecationWarning: inspect.getargspec() is deprecated since Python 3.0, use inspect.signature() or inspect.getfullargspec()\n    args, varargs, kw, defaults = inspect.getargspec(meth)\n\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 18 warnings in 0.09s \n\n[STDERR]\n\nTraceback (most recent call last):\n  File \"reproduce_issue.py\", line 44, in <module>\n    main()\n  File \"reproduce_issue.py\", line 33, in main\n    ], formatted2\nAssertionError: [' a: 1', '    2', 'bb: x']\n"
+    },
+    {
+     "i": 11,
+     "rec_len": 828,
+     "got_len": 828,
+     "got": "[STDOUT]\n\n==================================== ERRORS ====================================\n____________________ ERROR collecting tests/test_cmdline.py ____________________\nImportError while importing test module '/testbed/tests/test_cmdline.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/root/.local/share/uv/python/cpython-3.7.9-linux-x86_64-gnu/lib/python3.7/importlib/__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntests/test_cmdline.py:4: in <module>\n    import mock\nE   ModuleNotFoundError: No module named 'mock'\n=========================== short test summary info ============================\nERROR tests/test_cmdline.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.12s \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 12,
+     "rec_len": 143,
+     "got_len": 143,
+     "got": "[STDOUT]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 18 warnings in 0.08s\nmanual checks OK \n\n[STDERR]\n\n\n"
+    }
+   ],
+   "t_end": 29.605
+  },
+  "14": {
+   "k": 14,
+   "temperature": 1.133,
+   "role": null,
+   "n_cmds": 15,
+   "code_match": 15,
+   "sha_match": 12,
+   "mismatches": [],
+   "exec_ms": [
+    198.6,
+    113.5,
+    104.4,
+    368.7,
+    151.6,
+    147.9,
+    121.9,
+    155.6,
+    263.9,
+    129.2,
+    202.4,
+    995.4,
+    156.3,
+    596.1,
+    9.9
+   ],
+   "t_create": 0.019,
+   "sha_mismatches": [
+    {
+     "i": 0,
+     "rec_len": 2552,
+     "got_len": 2744,
+     "got": "[STDOUT]\n\ntotal 160\ndrwxr-xr-x  9 root root   620 Dec 10 00:17 .\ndrwxr-xr-x 18 root root   560 Dec 10 00:17 ..\ndrwxr-xr-x  8 root root   260 Jan 17  2025 .git\n-rw-r--r--  1 root root   394 Jan 17  2025 .hgignore\n-rw-r--r--  1 root root  2280 Jan 17  2025 .hgtags\n-rw-r--r--  1 root root   562 Jan 17  2025 .travis.yml\n-rw-r--r--  1 root root   285 Jan 17  2025 .treerc\ndrwxr-xr-x  4 root root   180 Jan 17  2025 .venv\n-rw-r--r--  1 root root   840 Jan 17  2025 AUTHORS.txt\n-rw-r--r--  1 root root 49889 Jan 17  2025 CHANGES.txt\n-rw-r--r--  1 root root   376 Jan 17  2025 MANIFEST.in\n-rw-r--r--  1 root root  2840 Jan 17  2025 Makefile\n-rw-r--r--  1 root root   417 Jan 17  2025 README.txt\n-rw-r--r--  1 root root  8906 Jan 17  2025 TODO.txt\n-rw-r--r--  1 root root   576 Jan 17  2025 __main__.py\ndrwxr-xr-x  4 root root   720 Dec 10 00:17 coverage\ndrwxr-xr-x  2 root root   160 Jan 17  2025 coverage.egg-info\ndrwxr-xr-x  6 root root   460 Jan 17  2025 doc\n-rw-r--r--  1 root root  3146 Jan 17  2025 howto.txt\n-rw-r--r--  1 root root  9695 Jan 17  2025 igor.py\n-rw-rw-r--  1 root root  1149 Jan 17  2025 install.sh\ndrwxr-xr-x  2 root root   260 Jan 17  2025 lab\n-rw-r--r--  1 root root   629 Jan 17  2025 metacov.ini\n-rw-r--r--  1 root root 10497 Jan 17  2025 pylintrc\nlrwxrwxrwx  1 root root    15 Dec 10 00:17 r2e_tests -> /root/r2e_tests\n-rw-r--r--  1 root root    82 Jan 17  2025 requirements.txt\n-rw-r--r--  1 root root  6264 Jan 17  2025 setup.py\n-rw-r--r--  1 root root   349 Jan 17  2025 test_old.sh\ndrwxr-xr-x  8 root root   920 Jan 17  2025 tests\n-rw-r--r--  1 root root  1296 Jan 17  2025 tox.ini\n-rw-r--r--  1 root root   146 Jan 17  2025 tox_winkits.ini\n./tox_winkits.ini\n./tox.ini\n./tests/zipmods.zip\n./tests/try_execfile.py\n./tests/test_xml.py\n./tests/test_testing.py\n./tests/test_templite.py\n./tests/test_summary.py\n./tests/test_results.py\n./tests/test_python.py\n./tests/test_process.py\n./tests/test_plugins.py\n./tests/test_phystokens.py\n./tests/test_parser.py\n./tests/test_oddball.py\n./tests/test_misc.py\n./tests/test_html.py\n./tests/test_files.py\n./tests/test_farm.py\n./tests/test_execfile.py\n./tests/test_debug.py\n./tests/test_data.py\n./tests/test_coverage.py\n./tests/test_config.py\n./tests/test_concurrency.py\n./tests/test_collector.py\n./tests/test_codeunit.py\n./tests/test_cmdline.py\n./tests/test_backward.py\n./tests/test_arcs.py\n./tests/test_api.py\n./tests/stress_phystoken_dos.tok\n./tests/stress_phystoken.tok\n./tests/plugin2.py\n./tests/plugin1.py\n./tests/osinfo.py\n./tests/covmodzip1.py\n./tests/coveragetest.py\n./tests/backtest.py\n./tests/__init__.py\n./test_old.sh\n./setup.py\n./requirements.txt\n./pylintrc\n./metacov.ini\n./lab/trace_sample.py\n./lab/show_pyc.py\n./lab/sample.py\n./lab/parser.py\n./lab/lnotab.py \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 1,
+     "rec_len": 198,
+     "got_len": 198,
+     "got": "Found 8 matches for \"info_formatter\" in /testbed:\n./tests/test_debug.py (4 matches)\n./coverage/debug.py (2 matches)\n./coverage/cmdline.py (2 matches)\nEnd of matches for \"info_formatter\" in /testbed\n"
+    },
+    {
+     "i": 11,
+     "rec_len": 1089,
+     "got_len": 1089,
+     "got": "Error executing command:\n\n[STDOUT]\n\nempty gen: []\nempty list: []\ntuple: ['  a: 1', 'bbb: 2']\niter: [' a: x', 'bc: y']\nset: ['s: 1', '   2', '   3']\ntuple data: ['t: a', '   b']\n---- running test_debug.py ----\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\n  /testbed/coverage/__init__.py:50: DeprecationWarning: inspect.getargspec() is deprecated since Python 3.0, use inspect.signature() or inspect.getfullargspec()\n    args, varargs, kw, defaults = inspect.getargspec(meth)\n\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 18 warnings in 0.10s \n\n[STDERR]\n\n/bin/sh: 17: Bad substitution\n"
+    }
+   ],
+   "t_end": 29.987
+  },
+  "3": {
+   "k": 3,
+   "temperature": 0.4,
+   "role": null,
+   "n_cmds": 17,
+   "code_match": 17,
+   "sha_match": 12,
+   "mismatches": [],
+   "exec_ms": [
+    234.3,
+    122.3,
+    139.2,
+    387.3,
+    149.0,
+    176.7,
+    120.4,
+    92.8,
+    148.5,
+    223.4,
+    238.4,
+    131.2,
+    957.7,
+    639.1,
+    119.4,
+    512.0,
+    9.3
+   ],
+   "t_create": 0.017,
+   "sha_mismatches": [
+    {
+     "i": 0,
+     "rec_len": 2709,
+     "got_len": 2748,
+     "got": "[STDOUT]\n\ntotal 160\ndrwxr-xr-x  9 root root   620 Dec 10 00:17 .\ndrwxr-xr-x 18 root root   560 Dec 10 00:17 ..\ndrwxr-xr-x  8 root root   260 Jan 17  2025 .git\n-rw-r--r--  1 root root   394 Jan 17  2025 .hgignore\n-rw-r--r--  1 root root  2280 Jan 17  2025 .hgtags\n-rw-r--r--  1 root root   562 Jan 17  2025 .travis.yml\n-rw-r--r--  1 root root   285 Jan 17  2025 .treerc\ndrwxr-xr-x  4 root root   180 Jan 17  2025 .venv\n-rw-r--r--  1 root root   840 Jan 17  2025 AUTHORS.txt\n-rw-r--r--  1 root root 49889 Jan 17  2025 CHANGES.txt\n-rw-r--r--  1 root root   376 Jan 17  2025 MANIFEST.in\n-rw-r--r--  1 root root  2840 Jan 17  2025 Makefile\n-rw-r--r--  1 root root   417 Jan 17  2025 README.txt\n-rw-r--r--  1 root root  8906 Jan 17  2025 TODO.txt\n-rw-r--r--  1 root root   576 Jan 17  2025 __main__.py\ndrwxr-xr-x  4 root root   720 Dec 10 00:17 coverage\ndrwxr-xr-x  2 root root   160 Jan 17  2025 coverage.egg-info\ndrwxr-xr-x  6 root root   460 Jan 17  2025 doc\n-rw-r--r--  1 root root  3146 Jan 17  2025 howto.txt\n-rw-r--r--  1 root root  9695 Jan 17  2025 igor.py\n-rw-rw-r--  1 root root  1149 Jan 17  2025 install.sh\ndrwxr-xr-x  2 root root   260 Jan 17  2025 lab\n-rw-r--r--  1 root root   629 Jan 17  2025 metacov.ini\n-rw-r--r--  1 root root 10497 Jan 17  2025 pylintrc\nlrwxrwxrwx  1 root root    15 Dec 10 00:17 r2e_tests -> /root/r2e_tests\n-rw-r--r--  1 root root    82 Jan 17  2025 requirements.txt\n-rw-r--r--  1 root root  6264 Jan 17  2025 setup.py\n-rw-r--r--  1 root root   349 Jan 17  2025 test_old.sh\ndrwxr-xr-x  8 root root   920 Jan 17  2025 tests\n-rw-r--r--  1 root root  1296 Jan 17  2025 tox.ini\n-rw-r--r--  1 root root   146 Jan 17  2025 tox_winkits.ini\n./tests/try_execfile.py\n./tests/test_xml.py\n./tests/test_testing.py\n./tests/test_templite.py\n./tests/test_summary.py\n./tests/test_results.py\n./tests/test_python.py\n./tests/test_process.py\n./tests/test_plugins.py\n./tests/test_phystokens.py\n./tests/test_parser.py\n./tests/test_oddball.py\n./tests/test_misc.py\n./tests/test_html.py\n./tests/test_files.py\n./tests/test_farm.py\n./tests/test_execfile.py\n./tests/test_debug.py\n./tests/test_data.py\n./tests/test_coverage.py\n./tests/test_config.py\n./tests/test_concurrency.py\n./tests/test_collector.py\n./tests/test_codeunit.py\n./tests/test_cmdline.py\n./tests/test_backward.py\n./tests/test_arcs.py\n./tests/test_api.py\n./tests/plugin2.py\n./tests/plugin1.py\n./tests/osinfo.py\n./tests/covmodzip1.py\n./tests/coveragetest.py\n./tests/backtest.py\n./tests/__init__.py\n./setup.py\n./lab/trace_sample.py\n./lab/show_pyc.py\n./lab/sample.py\n./lab/parser.py\n./lab/lnotab.py\n./lab/hack_pyc.py\n./lab/disgen.py\n./lab/branches.py\n./igor.py\n./doc/conf.py\n./coverage/xmlreport.py\n./coverage/version.py\n./coverage/test_helpers.py\n./coverage/templite.py \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 1,
+     "rec_len": 198,
+     "got_len": 198,
+     "got": "Found 8 matches for \"info_formatter\" in /testbed:\n./tests/test_debug.py (4 matches)\n./coverage/debug.py (2 matches)\n./coverage/cmdline.py (2 matches)\nEnd of matches for \"info_formatter\" in /testbed\n"
+    },
+    {
+     "i": 7,
+     "rec_len": 281,
+     "got_len": 280,
+     "got": "[STDOUT]\n\ntotal 8\ndrwxr-xr-x 2 root root   80 Jan 17  2025 .\ndrwx------ 6 root root  220 Dec 10 00:17 ..\n-rw-rw-r-- 1 root root    0 Jan 17  2025 __init__.py\n-rw-rw-r-- 1 root root 4115 Jan 17  2025 test_1.py\n---\n/root/r2e_tests/test_1.py\n/root/r2e_tests/__init__.py \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 12,
+     "rec_len": 1166,
+     "got_len": 1166,
+     "got": "[STDOUT]\n\ngenerator result: ['info0: 0', 'info1: 1', 'info2: 2']\nlist result: ['              x: hello there', 'very long label: one element', '        regular: abc', '                 def', '                 ghi', '                 jkl', '        nothing: -none-']\nSUCCESS: all checks passed\nexit=0\n=== pytest ===\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\n  /testbed/coverage/__init__.py:50: DeprecationWarning: inspect.getargspec() is deprecated since Python 3.0, use inspect.signature() or inspect.getfullargspec()\n    args, varargs, kw, defaults = inspect.getargspec(meth)\n\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 18 warnings in 0.09s \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 13,
+     "rec_len": 520,
+     "got_len": 520,
+     "got": "[STDOUT]\n\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n7 passed, 18 warnings in 0.09s\n=== edge cases ===\n['a: 1', '   2', 'b: 3', '   4', 'c: None']\n['x0: 0', 'x1: 1']\nedge cases ok \n\n[STDERR]\n\n\n"
+    }
+   ],
+   "t_end": 34.359
+  },
+  "1": {
+   "k": 1,
+   "temperature": 0.267,
+   "role": null,
+   "n_cmds": 16,
+   "code_match": 16,
+   "sha_match": 11,
+   "mismatches": [],
+   "exec_ms": [
+    232.0,
+    116.8,
+    162.8,
+    368.1,
+    143.7,
+    148.9,
+    180.7,
+    273.0,
+    130.3,
+    196.3,
+    849.5,
+    498.0,
+    620.5,
+    506.1,
+    87.4,
+    33.3
+   ],
+   "t_create": 0.017,
+   "sha_mismatches": [
+    {
+     "i": 0,
+     "rec_len": 3611,
+     "got_len": 3650,
+     "got": "[STDOUT]\n\ntotal 160\ndrwxr-xr-x  9 root root   620 Dec 10 00:17 .\ndrwxr-xr-x 18 root root   560 Dec 10 00:17 ..\ndrwxr-xr-x  8 root root   260 Jan 17  2025 .git\n-rw-r--r--  1 root root   394 Jan 17  2025 .hgignore\n-rw-r--r--  1 root root  2280 Jan 17  2025 .hgtags\n-rw-r--r--  1 root root   562 Jan 17  2025 .travis.yml\n-rw-r--r--  1 root root   285 Jan 17  2025 .treerc\ndrwxr-xr-x  4 root root   180 Jan 17  2025 .venv\n-rw-r--r--  1 root root   840 Jan 17  2025 AUTHORS.txt\n-rw-r--r--  1 root root 49889 Jan 17  2025 CHANGES.txt\n-rw-r--r--  1 root root   376 Jan 17  2025 MANIFEST.in\n-rw-r--r--  1 root root  2840 Jan 17  2025 Makefile\n-rw-r--r--  1 root root   417 Jan 17  2025 README.txt\n-rw-r--r--  1 root root  8906 Jan 17  2025 TODO.txt\n-rw-r--r--  1 root root   576 Jan 17  2025 __main__.py\ndrwxr-xr-x  4 root root   720 Dec 10 00:17 coverage\ndrwxr-xr-x  2 root root   160 Jan 17  2025 coverage.egg-info\ndrwxr-xr-x  6 root root   460 Jan 17  2025 doc\n-rw-r--r--  1 root root  3146 Jan 17  2025 howto.txt\n-rw-r--r--  1 root root  9695 Jan 17  2025 igor.py\n-rw-rw-r--  1 root root  1149 Jan 17  2025 install.sh\ndrwxr-xr-x  2 root root   260 Jan 17  2025 lab\n-rw-r--r--  1 root root   629 Jan 17  2025 metacov.ini\n-rw-r--r--  1 root root 10497 Jan 17  2025 pylintrc\nlrwxrwxrwx  1 root root    15 Dec 10 00:17 r2e_tests -> /root/r2e_tests\n-rw-r--r--  1 root root    82 Jan 17  2025 requirements.txt\n-rw-r--r--  1 root root  6264 Jan 17  2025 setup.py\n-rw-r--r--  1 root root   349 Jan 17  2025 test_old.sh\ndrwxr-xr-x  8 root root   920 Jan 17  2025 tests\n-rw-r--r--  1 root root  1296 Jan 17  2025 tox.ini\n-rw-r--r--  1 root root   146 Jan 17  2025 tox_winkits.ini\n---\n.\n./tox_winkits.ini\n./tox.ini\n./tests\n./tests/zipmods.zip\n./tests/try_execfile.py\n./tests/test_xml.py\n./tests/test_testing.py\n./tests/test_templite.py\n./tests/test_summary.py\n./tests/test_results.py\n./tests/test_python.py\n./tests/test_process.py\n./tests/test_plugins.py\n./tests/test_phystokens.py\n./tests/test_parser.py\n./tests/test_oddball.py\n./tests/test_misc.py\n./tests/test_html.py\n./tests/test_files.py\n./tests/test_farm.py\n./tests/test_execfile.py\n./tests/test_debug.py\n./tests/test_data.py\n./tests/test_coverage.py\n./tests/test_config.py\n./tests/test_concurrency.py\n./tests/test_collector.py\n./tests/test_codeunit.py\n./tests/test_cmdline.py\n./tests/test_backward.py\n./tests/test_arcs.py\n./tests/test_api.py\n./tests/stress_phystoken_dos.tok\n./tests/stress_phystoken.tok\n./tests/qunit\n./tests/plugin2.py\n./tests/plugin1.py\n./tests/osinfo.py\n./tests/moremodules\n./tests/modules\n./tests/js\n./tests/farm\n./tests/eggsrc\n./tests/covmodzip1.py\n./tests/coveragetest.py\n./tests/backtest.py\n./tests/__init__.py\n./test_old.sh\n./setup.py\n./requirements.txt\n./r2e_tests\n./pylintrc\n./metacov.ini\n./lab\n./lab/trace_sample.py\n./lab/show_pyc.py\n./lab/sample.py\n./lab/parser.py\n./lab/lnotab.py\n./lab/hack_pyc.py\n./lab/disgen.py\n./lab/dataflow.txt\n./lab/coverage-03.dtd\n./lab/cover-plugin.txt\n./lab/branches.py\n./install.sh\n./igor.py\n./howto.txt\n./doc\n./doc/trouble.rst\n./doc/subprocess.rst\n./doc/source.rst\n./doc/sample_html\n./doc/requirements.txt\n./doc/python-coverage.1.txt\n./doc/install.rst\n./doc/index.rst\n./doc/faq.rst\n./doc/excluding.rst\n./doc/dict.txt\n./doc/contributing.rst\n./doc/config.rst\n./doc/conf.py\n./doc/cmd.rst\n./doc/changes.rst\n./doc/branch.rst\n./doc/api.rst\n./doc/_templates\n./doc/_static\n./doc/_ext\n./coverage.egg-info\n./coverage.egg-info/top_level.txt\n./coverage.egg-info/not-zip-safe\n./coverage.egg-info/entry_points.txt\n./coverage.egg-info/dependency_links.txt\n./coverage.egg-info/SOURCES.txt\n./coverage.egg-info/PKG-INFO\n./coverage\n./coverage/xmlreport.py \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 1,
+     "rec_len": 198,
+     "got_len": 198,
+     "got": "Found 8 matches for \"info_formatter\" in /testbed:\n./tests/test_debug.py (4 matches)\n./coverage/debug.py (2 matches)\n./coverage/cmdline.py (2 matches)\nEnd of matches for \"info_formatter\" in /testbed\n"
+    },
+    {
+     "i": 10,
+     "rec_len": 1220,
+     "got_len": 1220,
+     "got": "Error executing command:\n\n[STDOUT]\n\n......                                                                   [100%]\n=============================== warnings summary ===============================\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\n  /testbed/coverage/__init__.py:50: DeprecationWarning: inspect.getargspec() is deprecated since Python 3.0, use inspect.signature() or inspect.getfullargspec()\n    args, varargs, kw, defaults = inspect.getargspec(meth)\n\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 18 warnings in 0.09s \n\n[STDERR]\n\n/bin/sh: 1: Bad substitution\n"
+    },
+    {
+     "i": 12,
+     "rec_len": 913,
+     "got_len": 913,
+     "got": "[STDOUT]\n\ndef info_formatter(info):\n    \"\"\"Produce a sequence of formatted lines from info.\n\n    `info` is a sequence of pairs (label, data).  The produced lines are\n    nicely formatted, ready to print.\n\n    \"\"\"\n    info = list(info)\n    if not info:\n        return\n    label_len = max(len(l) for l, _d in info)\n    for label, data in info:\n        if data == []:\n            data = \"-none-\"\n        if isinstance(data, (list, set, tuple)):\n            prefix = \"%*s:\" % (label_len, label)\n            for e in data:\n                yield \"%*s %s\" % (label_len+1, prefix, e)\n=== reproduce ===\ngenerator input -> ['info0: 0', 'info1: 1', 'info2: 2']\nPASS: generator input works\nPASS: list input still works\nPASS: iterator input works\nALL CHECKS PASSED\n=== cmdline tests ===\nERROR tests/test_cmdline.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.12s \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 13,
+     "rec_len": 828,
+     "got_len": 828,
+     "got": "[STDOUT]\n\n==================================== ERRORS ====================================\n____________________ ERROR collecting tests/test_cmdline.py ____________________\nImportError while importing test module '/testbed/tests/test_cmdline.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/root/.local/share/uv/python/cpython-3.7.9-linux-x86_64-gnu/lib/python3.7/importlib/__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntests/test_cmdline.py:4: in <module>\n    import mock\nE   ModuleNotFoundError: No module named 'mock'\n=========================== short test summary info ============================\nERROR tests/test_cmdline.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.12s \n\n[STDERR]\n\n\n"
+    }
+   ],
+   "t_end": 34.453
+  },
+  "4": {
+   "k": 4,
+   "temperature": 0.467,
+   "role": null,
+   "n_cmds": 20,
+   "code_match": 20,
+   "sha_match": 15,
+   "mismatches": [],
+   "exec_ms": [
+    300.8,
+    122.1,
+    161.3,
+    359.1,
+    162.2,
+    150.3,
+    150.4,
+    156.2,
+    374.1,
+    95.7,
+    131.5,
+    226.4,
+    158.8,
+    945.4,
+    95.8,
+    83.5,
+    88.5,
+    486.1,
+    194.2,
+    9.2
+   ],
+   "t_create": 0.019,
+   "sha_mismatches": [
+    {
+     "i": 0,
+     "rec_len": 6599,
+     "got_len": 6526,
+     "got": "[STDOUT]\n\ntotal 160\ndrwxr-xr-x  9 root root   620 Dec 10 00:17 .\ndrwxr-xr-x 18 root root   560 Dec 10 00:17 ..\ndrwxr-xr-x  8 root root   260 Jan 17  2025 .git\n-rw-r--r--  1 root root   394 Jan 17  2025 .hgignore\n-rw-r--r--  1 root root  2280 Jan 17  2025 .hgtags\n-rw-r--r--  1 root root   562 Jan 17  2025 .travis.yml\n-rw-r--r--  1 root root   285 Jan 17  2025 .treerc\ndrwxr-xr-x  4 root root   180 Jan 17  2025 .venv\n-rw-r--r--  1 root root   840 Jan 17  2025 AUTHORS.txt\n-rw-r--r--  1 root root 49889 Jan 17  2025 CHANGES.txt\n-rw-r--r--  1 root root   376 Jan 17  2025 MANIFEST.in\n-rw-r--r--  1 root root  2840 Jan 17  2025 Makefile\n-rw-r--r--  1 root root   417 Jan 17  2025 README.txt\n-rw-r--r--  1 root root  8906 Jan 17  2025 TODO.txt\n-rw-r--r--  1 root root   576 Jan 17  2025 __main__.py\ndrwxr-xr-x  4 root root   720 Dec 10 00:17 coverage\ndrwxr-xr-x  2 root root   160 Jan 17  2025 coverage.egg-info\ndrwxr-xr-x  6 root root   460 Jan 17  2025 doc\n-rw-r--r--  1 root root  3146 Jan 17  2025 howto.txt\n-rw-r--r--  1 root root  9695 Jan 17  2025 igor.py\n-rw-rw-r--  1 root root  1149 Jan 17  2025 install.sh\ndrwxr-xr-x  2 root root   260 Jan 17  2025 lab\n-rw-r--r--  1 root root   629 Jan 17  2025 metacov.ini\n-rw-r--r--  1 root root 10497 Jan 17  2025 pylintrc\nlrwxrwxrwx  1 root root    15 Dec 10 00:17 r2e_tests -> /root/r2e_tests\n-rw-r--r--  1 root root    82 Jan 17  2025 requirements.txt\n-rw-r--r--  1 root root  6264 Jan 17  2025 setup.py\n-rw-r--r--  1 root root   349 Jan 17  2025 test_old.sh\ndrwxr-xr-x  8 root root   920 Jan 17  2025 tests\n-rw-r--r--  1 root root  1296 Jan 17  2025 tox.ini\n-rw-r--r--  1 root root   146 Jan 17  2025 tox_winkits.ini\n./tox_winkits.ini\n./tox.ini\n./tests/zipmods.zip\n./tests/try_execfile.py\n./tests/test_xml.py\n./tests/test_testing.py\n./tests/test_templite.py\n./tests/test_summary.py\n./tests/test_results.py\n./tests/test_python.py\n./tests/test_process.py\n./tests/test_plugins.py\n./tests/test_phystokens.py\n./tests/test_parser.py\n./tests/test_oddball.py\n./tests/test_misc.py\n./tests/test_html.py\n./tests/test_files.py\n./tests/test_farm.py\n./tests/test_execfile.py\n./tests/test_debug.py\n./tests/test_data.py\n./tests/test_coverage.py\n./tests/test_config.py\n./tests/test_concurrency.py\n./tests/test_collector.py\n./tests/test_codeunit.py\n./tests/test_cmdline.py\n./tests/test_backward.py\n./tests/test_arcs.py\n./tests/test_api.py\n./tests/stress_phystoken_dos.tok\n./tests/stress_phystoken.tok\n./tests/qunit/qunit.js\n./tests/qunit/qunit.css\n./tests/qunit/jquery.tmpl.min.js\n./tests/plugin2.py\n./tests/plugin1.py\n./tests/osinfo.py\n./tests/modules/usepkgs.py\n./tests/modules/runmod1.py\n./tests/modules/covmod1.py\n./tests/js/tests.js\n./tests/js/index.html\n./tests/eggsrc/setup.py\n./tests/covmodzip1.py\n./tests/coveragetest.py\n./tests/backtest.py\n./tests/__init__.py\n./test_old.sh\n./setup.py\n./requirements.txt\n./pylintrc\n./metacov.ini\n./lab/trace_sample.py\n./lab/show_pyc.py\n./lab/sample.py\n./lab/parser.py\n./lab/lnotab.py\n./lab/hack_pyc.py\n./lab/disgen.py\n./lab/dataflow.txt\n./lab/coverage-03.dtd\n./lab/cover-plugin.txt\n./lab/branches.py\n./install.sh\n./igor.py\n./howto.txt\n./doc/trouble.rst\n./doc/subprocess.rst\n./doc/source.rst\n./doc/sample_html/style.css\n./doc/sample_html/status.dat\n./doc/sample_html/keybd_open.png\n./doc/sample_html/keybd_closed.png\n./doc/sample_html/jquery.tablesorter.min.js\n./doc/sample_html/jquery.min.js\n./doc/sample_html/jquery.isonscreen.js\n./doc/sample_html/jquery.hotkeys.js\n./doc/sample_html/index.html\n./doc/sample_html/coverage_html.js\n./doc/sample_html/cogapp_whiteutils.html\n./doc/sample_html/cogapp_test_whiteutils.html\n./doc/sample_html/cogapp_test_makefiles.html\n./doc/sample_html/cogapp_test_cogapp.html\n./doc/sample_html/cogapp_makefiles.html\n./doc/sample_html/cogapp_cogapp.html\n./doc/sample_html/cogapp_backward.html\n./doc/sample_html/cogapp___main__.html\n./doc/sample_html/cogapp___init__.html\n./doc/sample_html/README.txt\n./doc/requirements.txt\n./doc/python-coverage.1.txt\n./doc/install.rst\n./doc/index.rst\n./doc/faq.rst"
+    },
+    {
+     "i": 1,
+     "rec_len": 198,
+     "got_len": 198,
+     "got": "Found 8 matches for \"info_formatter\" in /testbed:\n./tests/test_debug.py (4 matches)\n./coverage/debug.py (2 matches)\n./coverage/cmdline.py (2 matches)\nEnd of matches for \"info_formatter\" in /testbed\n"
+    },
+    {
+     "i": 13,
+     "rec_len": 1216,
+     "got_len": 1216,
+     "got": "[STDOUT]\n\nResult: ['info0: 0', 'info1: 1', 'info2: 2']\nPASS\n......                                                                   [100%]\n=============================== warnings summary ===============================\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\n  /testbed/coverage/__init__.py:50: DeprecationWarning: inspect.getargspec() is deprecated since Python 3.0, use inspect.signature() or inspect.getfullargspec()\n    args, varargs, kw, defaults = inspect.getargspec(meth)\n\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 18 warnings in 0.09s \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 15,
+     "rec_len": 91,
+     "got_len": 91,
+     "got": "[STDOUT]\n\nlrwxrwxrwx 1 root root 15 Dec 10 00:17 r2e_tests -> /root/r2e_tests \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 16,
+     "rec_len": 277,
+     "got_len": 276,
+     "got": "[STDOUT]\n\ntotal 8\ndrwxr-xr-x 2 root root   80 Jan 17  2025 .\ndrwx------ 6 root root  220 Dec 10 00:17 ..\n-rw-rw-r-- 1 root root    0 Jan 17  2025 __init__.py\n-rw-rw-r-- 1 root root 4115 Jan 17  2025 test_1.py\n/root/r2e_tests/test_1.py\n/root/r2e_tests/__init__.py \n\n[STDERR]\n\n\n"
+    }
+   ],
+   "t_end": 34.91
+  },
+  "6": {
+   "k": 6,
+   "temperature": 0.6,
+   "role": null,
+   "n_cmds": 19,
+   "code_match": 19,
+   "sha_match": 12,
+   "mismatches": [],
+   "exec_ms": [
+    178.2,
+    111.1,
+    184.7,
+    102.5,
+    356.2,
+    145.1,
+    203.6,
+    249.3,
+    112.4,
+    138.3,
+    140.6,
+    141.1,
+    196.7,
+    887.1,
+    609.3,
+    571.6,
+    533.7,
+    94.6,
+    9.2
+   ],
+   "t_create": 0.02,
+   "sha_mismatches": [
+    {
+     "i": 0,
+     "rec_len": 2713,
+     "got_len": 2752,
+     "got": "[STDOUT]\n\ntotal 160\ndrwxr-xr-x  9 root root   620 Dec 10 00:17 .\ndrwxr-xr-x 18 root root   560 Dec 10 00:17 ..\ndrwxr-xr-x  8 root root   260 Jan 17  2025 .git\n-rw-r--r--  1 root root   394 Jan 17  2025 .hgignore\n-rw-r--r--  1 root root  2280 Jan 17  2025 .hgtags\n-rw-r--r--  1 root root   562 Jan 17  2025 .travis.yml\n-rw-r--r--  1 root root   285 Jan 17  2025 .treerc\ndrwxr-xr-x  4 root root   180 Jan 17  2025 .venv\n-rw-r--r--  1 root root   840 Jan 17  2025 AUTHORS.txt\n-rw-r--r--  1 root root 49889 Jan 17  2025 CHANGES.txt\n-rw-r--r--  1 root root   376 Jan 17  2025 MANIFEST.in\n-rw-r--r--  1 root root  2840 Jan 17  2025 Makefile\n-rw-r--r--  1 root root   417 Jan 17  2025 README.txt\n-rw-r--r--  1 root root  8906 Jan 17  2025 TODO.txt\n-rw-r--r--  1 root root   576 Jan 17  2025 __main__.py\ndrwxr-xr-x  4 root root   720 Dec 10 00:17 coverage\ndrwxr-xr-x  2 root root   160 Jan 17  2025 coverage.egg-info\ndrwxr-xr-x  6 root root   460 Jan 17  2025 doc\n-rw-r--r--  1 root root  3146 Jan 17  2025 howto.txt\n-rw-r--r--  1 root root  9695 Jan 17  2025 igor.py\n-rw-rw-r--  1 root root  1149 Jan 17  2025 install.sh\ndrwxr-xr-x  2 root root   260 Jan 17  2025 lab\n-rw-r--r--  1 root root   629 Jan 17  2025 metacov.ini\n-rw-r--r--  1 root root 10497 Jan 17  2025 pylintrc\nlrwxrwxrwx  1 root root    15 Dec 10 00:17 r2e_tests -> /root/r2e_tests\n-rw-r--r--  1 root root    82 Jan 17  2025 requirements.txt\n-rw-r--r--  1 root root  6264 Jan 17  2025 setup.py\n-rw-r--r--  1 root root   349 Jan 17  2025 test_old.sh\ndrwxr-xr-x  8 root root   920 Jan 17  2025 tests\n-rw-r--r--  1 root root  1296 Jan 17  2025 tox.ini\n-rw-r--r--  1 root root   146 Jan 17  2025 tox_winkits.ini\n---\n./tests/try_execfile.py\n./tests/test_xml.py\n./tests/test_testing.py\n./tests/test_templite.py\n./tests/test_summary.py\n./tests/test_results.py\n./tests/test_python.py\n./tests/test_process.py\n./tests/test_plugins.py\n./tests/test_phystokens.py\n./tests/test_parser.py\n./tests/test_oddball.py\n./tests/test_misc.py\n./tests/test_html.py\n./tests/test_files.py\n./tests/test_farm.py\n./tests/test_execfile.py\n./tests/test_debug.py\n./tests/test_data.py\n./tests/test_coverage.py\n./tests/test_config.py\n./tests/test_concurrency.py\n./tests/test_collector.py\n./tests/test_codeunit.py\n./tests/test_cmdline.py\n./tests/test_backward.py\n./tests/test_arcs.py\n./tests/test_api.py\n./tests/plugin2.py\n./tests/plugin1.py\n./tests/osinfo.py\n./tests/covmodzip1.py\n./tests/coveragetest.py\n./tests/backtest.py\n./tests/__init__.py\n./setup.py\n./lab/trace_sample.py\n./lab/show_pyc.py\n./lab/sample.py\n./lab/parser.py\n./lab/lnotab.py\n./lab/hack_pyc.py\n./lab/disgen.py\n./lab/branches.py\n./igor.py\n./doc/conf.py\n./coverage/xmlreport.py\n./coverage/version.py\n./coverage/test_helpers.py\n./coverage/templite.py \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 1,
+     "rec_len": 198,
+     "got_len": 198,
+     "got": "Found 8 matches for \"info_formatter\" in /testbed:\n./tests/test_debug.py (4 matches)\n./coverage/debug.py (2 matches)\n./coverage/cmdline.py (2 matches)\nEnd of matches for \"info_formatter\" in /testbed\n"
+    },
+    {
+     "i": 9,
+     "rec_len": 1843,
+     "got_len": 1842,
+     "got": "[STDOUT]\n\n\"\"\"Tests of coverage/debug.py\"\"\"\n\nimport os\nimport re\n\nimport coverage\nfrom coverage.backward import StringIO\nfrom coverage.debug import info_formatter\nfrom tests.coveragetest import CoverageTest\n\n\nclass InfoFormatterTest(CoverageTest):\n    \"\"\"Tests of misc.info_formatter.\"\"\"\n\n    run_in_temp_dir = False\n\n    def test_info_formatter(self):\n        lines = list(info_formatter([\n            ('x', 'hello there'),\n            ('very long label', ['one element']),\n            ('regular', ['abc', 'def', 'ghi', 'jkl']),\n            ('nothing', []),\n        ]))\n        self.assertEqual(lines, [\n            '              x: hello there',\n            'very long label: one element',\n            '        regular: abc',\n            '                 def',\n            '                 ghi',\n            '                 jkl',\n            '        nothing: -none-',\n        ])\n\n\nclass DebugTraceTest(CoverageTest):\n    \"\"\"Tests of debug output.\"\"\"\n\n    def f1_debug_output(self, debug):\n        \"\"\"Runs some code with `debug` option, returns the debug output.\"\"\"\n        # Make code to run.\n        self.make_file(\"f1.py\", \"\"\"\\\n            def f1(x):\n                return x+1\n\n            for i in range(5):\n                f1(i)\n            \"\"\")\n\n        debug_out = StringIO()\n        cov = coverage.coverage(debug=debug)\n        cov._debug_file = debug_out\n        self.start_import_stop(cov, \"f1\")\n\n        out_lines = debug_out.getvalue().splitlines()\n        return out_lines\n\n    def test_debug_no_trace(self):\n        out_lines = self.f1_debug_output([])\n\n        # We should have no output at all.\n--- r2e ---\ntotal 8\ndrwxr-xr-x 2 root root   80 Jan 17  2025 .\ndrwx------ 6 root root  220 Dec 10 00:17 ..\n-rw-rw-r-- 1 root root    0 Jan 17  2025 __init__.py\n-rw-rw-r-- 1 root root 4115 Jan 17  2025 test_1.py \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 13,
+     "rec_len": 1221,
+     "got_len": 1221,
+     "got": "Error executing command:\n\n[STDOUT]\n\n.............                                                            [100%]\n=============================== warnings summary ===============================\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\n  /testbed/coverage/__init__.py:50: DeprecationWarning: inspect.getargspec() is deprecated since Python 3.0, use inspect.signature() or inspect.getfullargspec()\n    args, varargs, kw, defaults = inspect.getargspec(meth)\n\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n13 passed, 18 warnings in 0.13s \n\n[STDERR]\n\n/bin/sh: 1: Bad substitution\n"
+    },
+    {
+     "i": 14,
+     "rec_len": 315,
+     "got_len": 315,
+     "got": "[STDOUT]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR tests/test_cmdline.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n18 warnings, 1 error in 0.21s \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 15,
+     "rec_len": 1449,
+     "got_len": 1449,
+     "got": "[STDOUT]\n\n==================================== ERRORS ====================================\n____________________ ERROR collecting tests/test_cmdline.py ____________________\nImportError while importing test module '/testbed/tests/test_cmdline.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/root/.local/share/uv/python/cpython-3.7.9-linux-x86_64-gnu/lib/python3.7/importlib/__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntests/test_cmdline.py:4: in <module>\n    import mock\nE   ModuleNotFoundError: No module named 'mock'\n=============================== warnings summary ===============================\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\n  /testbed/coverage/__init__.py:50: DeprecationWarning: inspect.getargspec() is deprecated since Python 3.0, use inspect.signature() or inspect.getfullargspec()\n    args, varargs, kw, defaults = inspect.getargspec(meth)\n\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\n--\nERROR tests/test_cmdline.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n18 warnings, 1 error in 0.16s \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 16,
+     "rec_len": 920,
+     "got_len": 920,
+     "got": "[STDOUT]\n\ndef info_formatter(info):\n    \"\"\"Produce a sequence of formatted lines from info.\n\n    `info` is a sequence of pairs (label, data).  The produced lines are\n    nicely formatted, ready to print.\n\n    \"\"\"\n    # `info` may be a generator, so materialize it into a list: it is iterated\n    # over more than once below (once to find the longest label, then again to\n    # produce the lines).\n    info = list(info)\n    if not info:\n        return\n    label_len = max(len(l) for l, _d in info)\n    for label, data in info:\n        if data == []:\n            data = \"-none-\"\n        if isinstance(data, (list, set, tuple)):\n            prefix = \"%*s:\" % (label_len, label)\n            for e in data:\n                yield \"%*s %s\" % (label_len+1, prefix, e)\n                prefix = \"\"\n--- tests ---\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n13 passed, 18 warnings in 0.12s \n\n[STDERR]\n\n\n"
+    }
+   ],
+   "t_end": 38.762
+  },
+  "15": {
+   "k": 15,
+   "temperature": 1.2,
+   "role": null,
+   "n_cmds": 18,
+   "code_match": 18,
+   "sha_match": 12,
+   "mismatches": [],
+   "exec_ms": [
+    161.7,
+    115.5,
+    92.3,
+    397.3,
+    86.1,
+    141.4,
+    169.5,
+    249.0,
+    138.7,
+    934.8,
+    91.5,
+    135.3,
+    511.5,
+    210.7,
+    214.9,
+    228.7,
+    491.0,
+    8.8
+   ],
+   "t_create": 0.019,
+   "sha_mismatches": [
+    {
+     "i": 0,
+     "rec_len": 1657,
+     "got_len": 1688,
+     "got": "[STDOUT]\n\n/testbed\ntotal 160\ndrwxr-xr-x  9 root root   620 Dec 10 00:17 .\ndrwxr-xr-x 18 root root   560 Dec 10 00:17 ..\ndrwxr-xr-x  8 root root   260 Jan 17  2025 .git\n-rw-r--r--  1 root root   394 Jan 17  2025 .hgignore\n-rw-r--r--  1 root root  2280 Jan 17  2025 .hgtags\n-rw-r--r--  1 root root   562 Jan 17  2025 .travis.yml\n-rw-r--r--  1 root root   285 Jan 17  2025 .treerc\ndrwxr-xr-x  4 root root   180 Jan 17  2025 .venv\n-rw-r--r--  1 root root   840 Jan 17  2025 AUTHORS.txt\n-rw-r--r--  1 root root 49889 Jan 17  2025 CHANGES.txt\n-rw-r--r--  1 root root   376 Jan 17  2025 MANIFEST.in\n-rw-r--r--  1 root root  2840 Jan 17  2025 Makefile\n-rw-r--r--  1 root root   417 Jan 17  2025 README.txt\n-rw-r--r--  1 root root  8906 Jan 17  2025 TODO.txt\n-rw-r--r--  1 root root   576 Jan 17  2025 __main__.py\ndrwxr-xr-x  4 root root   720 Dec 10 00:17 coverage\ndrwxr-xr-x  2 root root   160 Jan 17  2025 coverage.egg-info\ndrwxr-xr-x  6 root root   460 Jan 17  2025 doc\n-rw-r--r--  1 root root  3146 Jan 17  2025 howto.txt\n-rw-r--r--  1 root root  9695 Jan 17  2025 igor.py\n-rw-rw-r--  1 root root  1149 Jan 17  2025 install.sh\ndrwxr-xr-x  2 root root   260 Jan 17  2025 lab\n-rw-r--r--  1 root root   629 Jan 17  2025 metacov.ini\n-rw-r--r--  1 root root 10497 Jan 17  2025 pylintrc\nlrwxrwxrwx  1 root root    15 Dec 10 00:17 r2e_tests -> /root/r2e_tests\n-rw-r--r--  1 root root    82 Jan 17  2025 requirements.txt\n-rw-r--r--  1 root root  6264 Jan 17  2025 setup.py\n-rw-r--r--  1 root root   349 Jan 17  2025 test_old.sh\ndrwxr-xr-x  8 root root   920 Jan 17  2025 tests\n-rw-r--r--  1 root root  1296 Jan 17  2025 tox.ini\n-rw-r--r--  1 root root   146 Jan 17  2025 tox_winkits.ini \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 1,
+     "rec_len": 198,
+     "got_len": 198,
+     "got": "Found 8 matches for \"info_formatter\" in /testbed:\n./tests/test_debug.py (4 matches)\n./coverage/debug.py (2 matches)\n./coverage/cmdline.py (2 matches)\nEnd of matches for \"info_formatter\" in /testbed\n"
+    },
+    {
+     "i": 9,
+     "rec_len": 1512,
+     "got_len": 1512,
+     "got": "[STDOUT]\n\ngenerator input: ['info0: 0', 'info1: 1', 'info2: 2']\nlist input: ['              x: hello there', 'very long label: one element', '        regular: abc', '                 def', '                 ghi', '                 jkl', '        nothing: -none-']\nSUCCESS: info_formatter handles generators and lists correctly\n---- running test_debug ----\n......                                                                   [100%]\n=============================== warnings summary ===============================\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\n  /testbed/coverage/__init__.py:50: DeprecationWarning: inspect.getargspec() is deprecated since Python 3.0, use inspect.signature() or inspect.getfullargspec()\n    args, varargs, kw, defaults = inspect.getargspec(meth)\n\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 18 warnings in 0.09s \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 10,
+     "rec_len": 644,
+     "got_len": 643,
+     "got": "[STDOUT]\n\ntotal 8\ndrwxr-xr-x 2 root root   80 Jan 17  2025 .\ndrwx------ 6 root root  220 Dec 10 00:17 ..\n-rw-rw-r-- 1 root root    0 Jan 17  2025 __init__.py\n-rw-rw-r-- 1 root root 4115 Jan 17  2025 test_1.py\n----\nr2e_tests/test_1.py:8:from coverage.debug import info_formatter\nr2e_tests/test_1.py:13:    \"\"\"Tests of misc.info_formatter.\"\"\"\nr2e_tests/test_1.py:17:    def test_info_formatter(self):\nr2e_tests/test_1.py:18:        lines = list(info_formatter([\nr2e_tests/test_1.py:34:    def test_info_formatter_with_generator(self):\nr2e_tests/test_1.py:35:        lines = list(info_formatter(('info%d' % i, i) for i in range(3))) \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 12,
+     "rec_len": 568,
+     "got_len": 568,
+     "got": "[STDOUT]\n\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n7 passed, 18 warnings in 0.13s \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 16,
+     "rec_len": 351,
+     "got_len": 351,
+     "got": "[STDOUT]\n\n/testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n13 passed, 18 warnings in 0.12s \n\n[STDERR]\n\n\n"
+    }
+   ],
+   "t_end": 39.197
+  },
+  "0": {
+   "k": 0,
+   "temperature": 0.2,
+   "role": null,
+   "n_cmds": 19,
+   "code_match": 19,
+   "sha_match": 12,
+   "mismatches": [],
+   "exec_ms": [
+    892.6,
+    343.5,
+    146.1,
+    153.3,
+    238.3,
+    132.7,
+    205.6,
+    111.6,
+    147.3,
+    118.2,
+    859.3,
+    230.5,
+    114.3,
+    589.1,
+    82.0,
+    98.4,
+    143.3,
+    472.6,
+    9.7
+   ],
+   "t_create": 0.018,
+   "sha_mismatches": [
+    {
+     "i": 0,
+     "rec_len": 2144,
+     "got_len": 2228,
+     "got": "[STDOUT]\n\n./tox_winkits.ini\n./tox.ini\n./tests/zipmods.zip\n./tests/try_execfile.py\n./tests/test_xml.py\n./tests/test_testing.py\n./tests/test_templite.py\n./tests/test_summary.py\n./tests/test_results.py\n./tests/test_python.py\n./tests/test_process.py\n./tests/test_plugins.py\n./tests/test_phystokens.py\n./tests/test_parser.py\n./tests/test_oddball.py\n./tests/test_misc.py\n./tests/test_html.py\n./tests/test_files.py\n./tests/test_farm.py\n./tests/test_execfile.py\n./tests/test_debug.py\n./tests/test_data.py\n./tests/test_coverage.py\n./tests/test_config.py\n./tests/test_concurrency.py\n./tests/test_collector.py\n./tests/test_codeunit.py\n./tests/test_cmdline.py\n./tests/test_backward.py\n./tests/test_arcs.py\n./tests/test_api.py\n./tests/stress_phystoken_dos.tok\n./tests/stress_phystoken.tok\n./tests/plugin2.py\n./tests/plugin1.py\n./tests/osinfo.py\n./tests/covmodzip1.py\n./tests/coveragetest.py\n./tests/backtest.py\n./tests/__init__.py\n./test_old.sh\n./setup.py\n./requirements.txt\n./pylintrc\n./metacov.ini\n./lab/trace_sample.py\n./lab/show_pyc.py\n./lab/sample.py\n./lab/parser.py\n./lab/lnotab.py\n./lab/hack_pyc.py\n./lab/disgen.py\n./lab/dataflow.txt\n./lab/coverage-03.dtd\n./lab/cover-plugin.txt\n./lab/branches.py\n./install.sh\n./igor.py\n./howto.txt\n./doc/trouble.rst\n./doc/subprocess.rst\n./doc/source.rst\n./doc/requirements.txt\n./doc/python-coverage.1.txt\n./doc/install.rst\n./doc/index.rst\n./doc/faq.rst\n./doc/excluding.rst\n./doc/dict.txt\n./doc/contributing.rst\n./doc/config.rst\n./doc/conf.py\n./doc/cmd.rst\n./doc/changes.rst\n./doc/branch.rst\n./doc/api.rst\n./coverage.egg-info/top_level.txt\n./coverage.egg-info/not-zip-safe\n./coverage.egg-info/entry_points.txt\n./coverage.egg-info/dependency_links.txt\n./coverage.egg-info/SOURCES.txt\n./coverage.egg-info/PKG-INFO\n./coverage/xmlreport.py\n./coverage/version.py\n./coverage/tracer.cpython-37m-x86_64-linux-gnu.so\n./coverage/tracer.c\n./coverage/test_helpers.py\n./coverage/templite.py\n./coverage/summary.py\n./coverage/results.py\n./coverage/report.py\n./coverage/pytracer.py\n./coverage/python.py\n./coverage/plugin.py\n./coverage/phystokens.py\n./coverage/parser.py\n./coverage/misc.py\n./coverage/html.py\n./coverage/files.py\n./coverage/execfile.py\n---\n./coverage/debug.py:37:def info_formatter(info): \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 7,
+     "rec_len": 1114,
+     "got_len": 1114,
+     "got": "[STDOUT]\n\n./reproduce_issue.py:1:\"\"\"Reproduce the info_formatter generator issue with a 20s timeout guard.\"\"\"\n./reproduce_issue.py:5:from coverage.debug import info_formatter\n./reproduce_issue.py:17:result = list(info_formatter(('info%d' % i, i) for i in range(3)))\n./reproduce_issue.py:23:result_list = list(info_formatter([('a', 1), ('bb', [2, 3])]))\n./tests/test_debug.py:8:from coverage.debug import info_formatter\n./tests/test_debug.py:13:    \"\"\"Tests of misc.info_formatter.\"\"\"\n./tests/test_debug.py:17:    def test_info_formatter(self):\n./tests/test_debug.py:18:        lines = list(info_formatter([\n./coverage/debug.py:31:    def write_formatted_info(self, info):\n./coverage/debug.py:33:        for line in info_formatter(info):\n./coverage/debug.py:37:def info_formatter(info):\n./coverage/control.py:299:            self.debug.write_formatted_info(config_info)\n./coverage/control.py:303:            self.debug.write_formatted_info(self.sysinfo())\n./coverage/cmdline.py:12:from coverage.debug import info_formatter\n./coverage/cmdline.py:575:                for line in info_formatter(sysinfo): \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 10,
+     "rec_len": 1220,
+     "got_len": 1220,
+     "got": "Error executing command:\n\n[STDOUT]\n\n......                                                                   [100%]\n=============================== warnings summary ===============================\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\n  /testbed/coverage/__init__.py:50: DeprecationWarning: inspect.getargspec() is deprecated since Python 3.0, use inspect.signature() or inspect.getfullargspec()\n    args, varargs, kw, defaults = inspect.getargspec(meth)\n\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 18 warnings in 0.11s \n\n[STDERR]\n\n/bin/sh: 1: Bad substitution\n"
+    },
+    {
+     "i": 13,
+     "rec_len": 267,
+     "got_len": 267,
+     "got": "[STDOUT]\n\ngenerator input result: ['info0: 0', 'info1: 1', 'info2: 2']\nlist input result: [' a: 1', 'bb: 2', '    3']\nALL CHECKS PASSED\n=== tests ===\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 18 warnings in 0.09s \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 14,
+     "rec_len": 95,
+     "got_len": 95,
+     "got": "[STDOUT]\n\n---\nlrwxrwxrwx 1 root root 15 Dec 10 00:17 r2e_tests -> /root/r2e_tests \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 15,
+     "rec_len": 289,
+     "got_len": 288,
+     "got": "[STDOUT]\n\ntotal 8\ndrwxr-xr-x 2 root root   80 Jan 17  2025 .\ndrwx------ 6 root root  220 Dec 10 00:17 ..\n-rw-rw-r-- 1 root root    0 Jan 17  2025 __init__.py\n-rw-rw-r-- 1 root root 4115 Jan 17  2025 test_1.py\n---files---\n/root/r2e_tests/test_1.py\n/root/r2e_tests/__init__.py \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 17,
+     "rec_len": 424,
+     "got_len": 424,
+     "got": "[STDOUT]\n\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n7 passed, 18 warnings in 0.09s \n\n[STDERR]\n\n\n"
+    }
+   ],
+   "t_end": 40.535
+  },
+  "5": {
+   "k": 5,
+   "temperature": 0.533,
+   "role": null,
+   "n_cmds": 21,
+   "code_match": 21,
+   "sha_match": 18,
+   "mismatches": [],
+   "exec_ms": [
+    223.2,
+    141.6,
+    126.9,
+    403.0,
+    129.3,
+    144.7,
+    136.2,
+    105.0,
+    152.1,
+    156.6,
+    321.2,
+    140.3,
+    679.0,
+    159.0,
+    208.5,
+    819.8,
+    194.8,
+    519.7,
+    109.6,
+    458.5,
+    9.2
+   ],
+   "t_create": 0.017,
+   "sha_mismatches": [
+    {
+     "i": 0,
+     "rec_len": 2709,
+     "got_len": 2748,
+     "got": "[STDOUT]\n\ntotal 160\ndrwxr-xr-x  9 root root   620 Dec 10 00:17 .\ndrwxr-xr-x 18 root root   560 Dec 10 00:17 ..\ndrwxr-xr-x  8 root root   260 Jan 17  2025 .git\n-rw-r--r--  1 root root   394 Jan 17  2025 .hgignore\n-rw-r--r--  1 root root  2280 Jan 17  2025 .hgtags\n-rw-r--r--  1 root root   562 Jan 17  2025 .travis.yml\n-rw-r--r--  1 root root   285 Jan 17  2025 .treerc\ndrwxr-xr-x  4 root root   180 Jan 17  2025 .venv\n-rw-r--r--  1 root root   840 Jan 17  2025 AUTHORS.txt\n-rw-r--r--  1 root root 49889 Jan 17  2025 CHANGES.txt\n-rw-r--r--  1 root root   376 Jan 17  2025 MANIFEST.in\n-rw-r--r--  1 root root  2840 Jan 17  2025 Makefile\n-rw-r--r--  1 root root   417 Jan 17  2025 README.txt\n-rw-r--r--  1 root root  8906 Jan 17  2025 TODO.txt\n-rw-r--r--  1 root root   576 Jan 17  2025 __main__.py\ndrwxr-xr-x  4 root root   720 Dec 10 00:17 coverage\ndrwxr-xr-x  2 root root   160 Jan 17  2025 coverage.egg-info\ndrwxr-xr-x  6 root root   460 Jan 17  2025 doc\n-rw-r--r--  1 root root  3146 Jan 17  2025 howto.txt\n-rw-r--r--  1 root root  9695 Jan 17  2025 igor.py\n-rw-rw-r--  1 root root  1149 Jan 17  2025 install.sh\ndrwxr-xr-x  2 root root   260 Jan 17  2025 lab\n-rw-r--r--  1 root root   629 Jan 17  2025 metacov.ini\n-rw-r--r--  1 root root 10497 Jan 17  2025 pylintrc\nlrwxrwxrwx  1 root root    15 Dec 10 00:17 r2e_tests -> /root/r2e_tests\n-rw-r--r--  1 root root    82 Jan 17  2025 requirements.txt\n-rw-r--r--  1 root root  6264 Jan 17  2025 setup.py\n-rw-r--r--  1 root root   349 Jan 17  2025 test_old.sh\ndrwxr-xr-x  8 root root   920 Jan 17  2025 tests\n-rw-r--r--  1 root root  1296 Jan 17  2025 tox.ini\n-rw-r--r--  1 root root   146 Jan 17  2025 tox_winkits.ini\n./tests/try_execfile.py\n./tests/test_xml.py\n./tests/test_testing.py\n./tests/test_templite.py\n./tests/test_summary.py\n./tests/test_results.py\n./tests/test_python.py\n./tests/test_process.py\n./tests/test_plugins.py\n./tests/test_phystokens.py\n./tests/test_parser.py\n./tests/test_oddball.py\n./tests/test_misc.py\n./tests/test_html.py\n./tests/test_files.py\n./tests/test_farm.py\n./tests/test_execfile.py\n./tests/test_debug.py\n./tests/test_data.py\n./tests/test_coverage.py\n./tests/test_config.py\n./tests/test_concurrency.py\n./tests/test_collector.py\n./tests/test_codeunit.py\n./tests/test_cmdline.py\n./tests/test_backward.py\n./tests/test_arcs.py\n./tests/test_api.py\n./tests/plugin2.py\n./tests/plugin1.py\n./tests/osinfo.py\n./tests/covmodzip1.py\n./tests/coveragetest.py\n./tests/backtest.py\n./tests/__init__.py\n./setup.py\n./lab/trace_sample.py\n./lab/show_pyc.py\n./lab/sample.py\n./lab/parser.py\n./lab/lnotab.py\n./lab/hack_pyc.py\n./lab/disgen.py\n./lab/branches.py\n./igor.py\n./doc/conf.py\n./coverage/xmlreport.py\n./coverage/version.py\n./coverage/test_helpers.py\n./coverage/templite.py \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 1,
+     "rec_len": 198,
+     "got_len": 198,
+     "got": "Found 8 matches for \"info_formatter\" in /testbed:\n./tests/test_debug.py (4 matches)\n./coverage/debug.py (2 matches)\n./coverage/cmdline.py (2 matches)\nEnd of matches for \"info_formatter\" in /testbed\n"
+    },
+    {
+     "i": 15,
+     "rec_len": 861,
+     "got_len": 861,
+     "got": "[STDOUT]\n\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\n  /testbed/coverage/__init__.py:50: DeprecationWarning: inspect.getargspec() is deprecated since Python 3.0, use inspect.signature() or inspect.getfullargspec()\n    args, varargs, kw, defaults = inspect.getargspec(meth)\n\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 18 warnings in 0.08s \n\n[STDERR]\n\n\n"
+    }
+   ],
+   "t_end": 42.606
+  },
+  "11": {
+   "k": 11,
+   "temperature": 0.933,
+   "role": null,
+   "n_cmds": 22,
+   "code_match": 22,
+   "sha_match": 19,
+   "mismatches": [],
+   "exec_ms": [
+    227.5,
+    116.9,
+    111.7,
+    93.6,
+    391.9,
+    144.6,
+    86.6,
+    148.9,
+    121.4,
+    180.6,
+    240.4,
+    135.4,
+    222.0,
+    153.9,
+    316.7,
+    814.0,
+    76.7,
+    75.3,
+    193.5,
+    205.8,
+    490.9,
+    9.5
+   ],
+   "t_create": 0.021,
+   "sha_mismatches": [
+    {
+     "i": 0,
+     "rec_len": 2713,
+     "got_len": 2752,
+     "got": "[STDOUT]\n\ntotal 160\ndrwxr-xr-x  9 root root   620 Dec 10 00:17 .\ndrwxr-xr-x 18 root root   560 Dec 10 00:17 ..\ndrwxr-xr-x  8 root root   260 Jan 17  2025 .git\n-rw-r--r--  1 root root   394 Jan 17  2025 .hgignore\n-rw-r--r--  1 root root  2280 Jan 17  2025 .hgtags\n-rw-r--r--  1 root root   562 Jan 17  2025 .travis.yml\n-rw-r--r--  1 root root   285 Jan 17  2025 .treerc\ndrwxr-xr-x  4 root root   180 Jan 17  2025 .venv\n-rw-r--r--  1 root root   840 Jan 17  2025 AUTHORS.txt\n-rw-r--r--  1 root root 49889 Jan 17  2025 CHANGES.txt\n-rw-r--r--  1 root root   376 Jan 17  2025 MANIFEST.in\n-rw-r--r--  1 root root  2840 Jan 17  2025 Makefile\n-rw-r--r--  1 root root   417 Jan 17  2025 README.txt\n-rw-r--r--  1 root root  8906 Jan 17  2025 TODO.txt\n-rw-r--r--  1 root root   576 Jan 17  2025 __main__.py\ndrwxr-xr-x  4 root root   720 Dec 10 00:17 coverage\ndrwxr-xr-x  2 root root   160 Jan 17  2025 coverage.egg-info\ndrwxr-xr-x  6 root root   460 Jan 17  2025 doc\n-rw-r--r--  1 root root  3146 Jan 17  2025 howto.txt\n-rw-r--r--  1 root root  9695 Jan 17  2025 igor.py\n-rw-rw-r--  1 root root  1149 Jan 17  2025 install.sh\ndrwxr-xr-x  2 root root   260 Jan 17  2025 lab\n-rw-r--r--  1 root root   629 Jan 17  2025 metacov.ini\n-rw-r--r--  1 root root 10497 Jan 17  2025 pylintrc\nlrwxrwxrwx  1 root root    15 Dec 10 00:17 r2e_tests -> /root/r2e_tests\n-rw-r--r--  1 root root    82 Jan 17  2025 requirements.txt\n-rw-r--r--  1 root root  6264 Jan 17  2025 setup.py\n-rw-r--r--  1 root root   349 Jan 17  2025 test_old.sh\ndrwxr-xr-x  8 root root   920 Jan 17  2025 tests\n-rw-r--r--  1 root root  1296 Jan 17  2025 tox.ini\n-rw-r--r--  1 root root   146 Jan 17  2025 tox_winkits.ini\n---\n./tests/try_execfile.py\n./tests/test_xml.py\n./tests/test_testing.py\n./tests/test_templite.py\n./tests/test_summary.py\n./tests/test_results.py\n./tests/test_python.py\n./tests/test_process.py\n./tests/test_plugins.py\n./tests/test_phystokens.py\n./tests/test_parser.py\n./tests/test_oddball.py\n./tests/test_misc.py\n./tests/test_html.py\n./tests/test_files.py\n./tests/test_farm.py\n./tests/test_execfile.py\n./tests/test_debug.py\n./tests/test_data.py\n./tests/test_coverage.py\n./tests/test_config.py\n./tests/test_concurrency.py\n./tests/test_collector.py\n./tests/test_codeunit.py\n./tests/test_cmdline.py\n./tests/test_backward.py\n./tests/test_arcs.py\n./tests/test_api.py\n./tests/plugin2.py\n./tests/plugin1.py\n./tests/osinfo.py\n./tests/covmodzip1.py\n./tests/coveragetest.py\n./tests/backtest.py\n./tests/__init__.py\n./setup.py\n./lab/trace_sample.py\n./lab/show_pyc.py\n./lab/sample.py\n./lab/parser.py\n./lab/lnotab.py\n./lab/hack_pyc.py\n./lab/disgen.py\n./lab/branches.py\n./igor.py\n./doc/conf.py\n./coverage/xmlreport.py\n./coverage/version.py\n./coverage/test_helpers.py\n./coverage/templite.py \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 1,
+     "rec_len": 198,
+     "got_len": 198,
+     "got": "Found 8 matches for \"info_formatter\" in /testbed:\n./tests/test_debug.py (4 matches)\n./coverage/debug.py (2 matches)\n./coverage/cmdline.py (2 matches)\nEnd of matches for \"info_formatter\" in /testbed\n"
+    },
+    {
+     "i": 15,
+     "rec_len": 1220,
+     "got_len": 1220,
+     "got": "Error executing command:\n\n[STDOUT]\n\n......                                                                   [100%]\n=============================== warnings summary ===============================\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\n  /testbed/coverage/__init__.py:50: DeprecationWarning: inspect.getargspec() is deprecated since Python 3.0, use inspect.signature() or inspect.getfullargspec()\n    args, varargs, kw, defaults = inspect.getargspec(meth)\n\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 18 warnings in 0.09s \n\n[STDERR]\n\n/bin/sh: 1: Bad substitution\n"
+    }
+   ],
+   "t_end": 44.18
+  },
+  "8": {
+   "k": 8,
+   "temperature": 0.733,
+   "role": null,
+   "n_cmds": 25,
+   "code_match": 25,
+   "sha_match": 21,
+   "mismatches": [],
+   "exec_ms": [
+    238.8,
+    123.5,
+    118.9,
+    382.5,
+    148.3,
+    96.4,
+    102.3,
+    112.5,
+    78.5,
+    137.2,
+    184.2,
+    286.4,
+    157.1,
+    252.3,
+    156.7,
+    111.4,
+    144.8,
+    139.4,
+    156.0,
+    764.0,
+    118.3,
+    132.9,
+    951.5,
+    97.4,
+    10.1
+   ],
+   "t_create": 0.021,
+   "sha_mismatches": [
+    {
+     "i": 0,
+     "rec_len": 3364,
+     "got_len": 3448,
+     "got": "[STDOUT]\n\n/testbed/tox_winkits.ini\n/testbed/tox.ini\n/testbed/tests/zipmods.zip\n/testbed/tests/try_execfile.py\n/testbed/tests/test_xml.py\n/testbed/tests/test_testing.py\n/testbed/tests/test_templite.py\n/testbed/tests/test_summary.py\n/testbed/tests/test_results.py\n/testbed/tests/test_python.py\n/testbed/tests/test_process.py\n/testbed/tests/test_plugins.py\n/testbed/tests/test_phystokens.py\n/testbed/tests/test_parser.py\n/testbed/tests/test_oddball.py\n/testbed/tests/test_misc.py\n/testbed/tests/test_html.py\n/testbed/tests/test_files.py\n/testbed/tests/test_farm.py\n/testbed/tests/test_execfile.py\n/testbed/tests/test_debug.py\n/testbed/tests/test_data.py\n/testbed/tests/test_coverage.py\n/testbed/tests/test_config.py\n/testbed/tests/test_concurrency.py\n/testbed/tests/test_collector.py\n/testbed/tests/test_codeunit.py\n/testbed/tests/test_cmdline.py\n/testbed/tests/test_backward.py\n/testbed/tests/test_arcs.py\n/testbed/tests/test_api.py\n/testbed/tests/stress_phystoken_dos.tok\n/testbed/tests/stress_phystoken.tok\n/testbed/tests/plugin2.py\n/testbed/tests/plugin1.py\n/testbed/tests/osinfo.py\n/testbed/tests/covmodzip1.py\n/testbed/tests/coveragetest.py\n/testbed/tests/backtest.py\n/testbed/tests/__init__.py\n/testbed/test_old.sh\n/testbed/setup.py\n/testbed/requirements.txt\n/testbed/pylintrc\n/testbed/metacov.ini\n/testbed/lab/trace_sample.py\n/testbed/lab/show_pyc.py\n/testbed/lab/sample.py\n/testbed/lab/parser.py\n/testbed/lab/lnotab.py\n/testbed/lab/hack_pyc.py\n/testbed/lab/disgen.py\n/testbed/lab/dataflow.txt\n/testbed/lab/coverage-03.dtd\n/testbed/lab/cover-plugin.txt\n/testbed/lab/branches.py\n/testbed/install.sh\n/testbed/igor.py\n/testbed/howto.txt\n/testbed/doc/trouble.rst\n/testbed/doc/subprocess.rst\n/testbed/doc/source.rst\n/testbed/doc/requirements.txt\n/testbed/doc/python-coverage.1.txt\n/testbed/doc/install.rst\n/testbed/doc/index.rst\n/testbed/doc/faq.rst\n/testbed/doc/excluding.rst\n/testbed/doc/dict.txt\n/testbed/doc/contributing.rst\n/testbed/doc/config.rst\n/testbed/doc/conf.py\n/testbed/doc/cmd.rst\n/testbed/doc/changes.rst\n/testbed/doc/branch.rst\n/testbed/doc/api.rst\n/testbed/coverage.egg-info/top_level.txt\n/testbed/coverage.egg-info/not-zip-safe\n/testbed/coverage.egg-info/entry_points.txt\n/testbed/coverage.egg-info/dependency_links.txt\n/testbed/coverage.egg-info/SOURCES.txt\n/testbed/coverage.egg-info/PKG-INFO\n/testbed/coverage/xmlreport.py\n/testbed/coverage/version.py\n/testbed/coverage/tracer.cpython-37m-x86_64-linux-gnu.so\n/testbed/coverage/tracer.c\n/testbed/coverage/test_helpers.py\n/testbed/coverage/templite.py\n/testbed/coverage/summary.py\n/testbed/coverage/results.py\n/testbed/coverage/report.py\n/testbed/coverage/pytracer.py\n/testbed/coverage/python.py\n/testbed/coverage/plugin.py\n/testbed/coverage/phystokens.py\n/testbed/coverage/parser.py\n/testbed/coverage/misc.py\n/testbed/coverage/html.py\n/testbed/coverage/files.py\n/testbed/coverage/execfile.py\n---DIRS---\n/testbed\n/testbed/tests\n/testbed/tests/qunit\n/testbed/tests/moremodules\n/testbed/tests/modules\n/testbed/tests/js\n/testbed/tests/farm\n/testbed/tests/eggsrc\n/testbed/lab\n/testbed/doc\n/testbed/doc/sample_html\n/testbed/doc/_templates\n/testbed/doc/_static\n/testbed/doc/_ext\n/testbed/coverage.egg-info\n/testbed/coverage\n/testbed/coverage/htmlfiles\n/testbed/coverage/fullcoverage\n/testbed/.venv\n/testbed/.venv/lib\n/testbed/.venv/bin\n/testbed/.git\n/testbed/.git/refs\n/testbed/.git/objects\n/testbed/.git/logs\n/testbed/.git/info\n/testbed/.git/hooks\n/testbed/.git/branches \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 1,
+     "rec_len": 198,
+     "got_len": 198,
+     "got": "Found 8 matches for \"info_formatter\" in /testbed:\n./tests/test_debug.py (4 matches)\n./coverage/debug.py (2 matches)\n./coverage/cmdline.py (2 matches)\nEnd of matches for \"info_formatter\" in /testbed\n"
+    },
+    {
+     "i": 19,
+     "rec_len": 861,
+     "got_len": 861,
+     "got": "[STDOUT]\n\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\n  /testbed/coverage/__init__.py:50: DeprecationWarning: inspect.getargspec() is deprecated since Python 3.0, use inspect.signature() or inspect.getfullargspec()\n    args, varargs, kw, defaults = inspect.getargspec(meth)\n\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n2 passed, 18 warnings in 0.05s \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 22,
+     "rec_len": 996,
+     "got_len": 996,
+     "got": "[STDOUT]\n\ngenerator result: ['info0: 0', 'info1: 1', 'info2: 2']\nlist result: ['              x: hello there', 'very long label: one element', '        regular: abc', '                 def', '                 ghi', '                 jkl', '        nothing: -none-']\nALL GOOD\n=== HIDDEN TESTS ===\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n7 passed, 18 warnings in 0.09s\n=== EXISTING DEBUG TESTS ===\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 18 warnings in 0.08s \n\n[STDERR]\n\n\n"
+    }
+   ],
+   "t_end": 46.482
+  },
+  "10": {
+   "k": 10,
+   "temperature": 0.867,
+   "role": null,
+   "n_cmds": 24,
+   "code_match": 24,
+   "sha_match": 19,
+   "mismatches": [],
+   "exec_ms": [
+    185.5,
+    113.5,
+    111.6,
+    381.5,
+    157.6,
+    89.2,
+    194.0,
+    117.6,
+    117.2,
+    142.8,
+    93.3,
+    96.5,
+    163.5,
+    234.6,
+    125.8,
+    185.3,
+    842.8,
+    484.3,
+    195.5,
+    111.0,
+    107.2,
+    443.2,
+    559.6,
+    9.1
+   ],
+   "t_create": 0.02,
+   "sha_mismatches": [
+    {
+     "i": 0,
+     "rec_len": 3754,
+     "got_len": 3835,
+     "got": "[STDOUT]\n\ntotal 160\ndrwxr-xr-x  9 root root   620 Dec 10 00:17 .\ndrwxr-xr-x 18 root root   560 Dec 10 00:17 ..\ndrwxr-xr-x  8 root root   260 Jan 17  2025 .git\n-rw-r--r--  1 root root   394 Jan 17  2025 .hgignore\n-rw-r--r--  1 root root  2280 Jan 17  2025 .hgtags\n-rw-r--r--  1 root root   562 Jan 17  2025 .travis.yml\n-rw-r--r--  1 root root   285 Jan 17  2025 .treerc\ndrwxr-xr-x  4 root root   180 Jan 17  2025 .venv\n-rw-r--r--  1 root root   840 Jan 17  2025 AUTHORS.txt\n-rw-r--r--  1 root root 49889 Jan 17  2025 CHANGES.txt\n-rw-r--r--  1 root root   376 Jan 17  2025 MANIFEST.in\n-rw-r--r--  1 root root  2840 Jan 17  2025 Makefile\n-rw-r--r--  1 root root   417 Jan 17  2025 README.txt\n-rw-r--r--  1 root root  8906 Jan 17  2025 TODO.txt\n-rw-r--r--  1 root root   576 Jan 17  2025 __main__.py\ndrwxr-xr-x  4 root root   720 Dec 10 00:17 coverage\ndrwxr-xr-x  2 root root   160 Jan 17  2025 coverage.egg-info\ndrwxr-xr-x  6 root root   460 Jan 17  2025 doc\n-rw-r--r--  1 root root  3146 Jan 17  2025 howto.txt\n-rw-r--r--  1 root root  9695 Jan 17  2025 igor.py\n-rw-rw-r--  1 root root  1149 Jan 17  2025 install.sh\ndrwxr-xr-x  2 root root   260 Jan 17  2025 lab\n-rw-r--r--  1 root root   629 Jan 17  2025 metacov.ini\n-rw-r--r--  1 root root 10497 Jan 17  2025 pylintrc\nlrwxrwxrwx  1 root root    15 Dec 10 00:17 r2e_tests -> /root/r2e_tests\n-rw-r--r--  1 root root    82 Jan 17  2025 requirements.txt\n-rw-r--r--  1 root root  6264 Jan 17  2025 setup.py\n-rw-r--r--  1 root root   349 Jan 17  2025 test_old.sh\ndrwxr-xr-x  8 root root   920 Jan 17  2025 tests\n-rw-r--r--  1 root root  1296 Jan 17  2025 tox.ini\n-rw-r--r--  1 root root   146 Jan 17  2025 tox_winkits.ini\n---\n./tox_winkits.ini\n./tox.ini\n./tests/zipmods.zip\n./tests/try_execfile.py\n./tests/test_xml.py\n./tests/test_testing.py\n./tests/test_templite.py\n./tests/test_summary.py\n./tests/test_results.py\n./tests/test_python.py\n./tests/test_process.py\n./tests/test_plugins.py\n./tests/test_phystokens.py\n./tests/test_parser.py\n./tests/test_oddball.py\n./tests/test_misc.py\n./tests/test_html.py\n./tests/test_files.py\n./tests/test_farm.py\n./tests/test_execfile.py\n./tests/test_debug.py\n./tests/test_data.py\n./tests/test_coverage.py\n./tests/test_config.py\n./tests/test_concurrency.py\n./tests/test_collector.py\n./tests/test_codeunit.py\n./tests/test_cmdline.py\n./tests/test_backward.py\n./tests/test_arcs.py\n./tests/test_api.py\n./tests/stress_phystoken_dos.tok\n./tests/stress_phystoken.tok\n./tests/plugin2.py\n./tests/plugin1.py\n./tests/osinfo.py\n./tests/covmodzip1.py\n./tests/coveragetest.py\n./tests/backtest.py\n./tests/__init__.py\n./test_old.sh\n./setup.py\n./requirements.txt\n./pylintrc\n./metacov.ini\n./lab/trace_sample.py\n./lab/show_pyc.py\n./lab/sample.py\n./lab/parser.py\n./lab/lnotab.py\n./lab/hack_pyc.py\n./lab/disgen.py\n./lab/dataflow.txt\n./lab/coverage-03.dtd\n./lab/cover-plugin.txt\n./lab/branches.py\n./install.sh\n./igor.py\n./howto.txt\n./doc/trouble.rst\n./doc/subprocess.rst\n./doc/source.rst\n./doc/requirements.txt\n./doc/python-coverage.1.txt\n./doc/install.rst\n./doc/index.rst\n./doc/faq.rst\n./doc/excluding.rst\n./doc/dict.txt\n./doc/contributing.rst\n./doc/config.rst\n./doc/conf.py\n./doc/cmd.rst\n./doc/changes.rst\n./doc/branch.rst\n./doc/api.rst\n./coverage.egg-info/top_level.txt\n./coverage.egg-info/not-zip-safe\n./coverage.egg-info/entry_points.txt\n./coverage.egg-info/dependency_links.txt\n./coverage.egg-info/SOURCES.txt\n./coverage.egg-info/PKG-INFO\n./coverage/xmlreport.py\n./coverage/version.py\n./coverage/tracer.cpython-37m-x86_64-linux-gnu.so\n./coverage/tracer.c\n./coverage/test_helpers.py\n./coverage/templite.py\n./coverage/summary.py\n./coverage/results.py\n./coverage/report.py\n./coverage/pytracer.py\n./coverage/python.py\n./coverage/plugin.py\n./coverage/phystokens.py\n./coverage/parser.py\n./coverage/misc.py\n./coverage/html.py\n./coverage/files.py\n./coverage/execfile.py \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 1,
+     "rec_len": 198,
+     "got_len": 198,
+     "got": "Found 8 matches for \"info_formatter\" in /testbed:\n./tests/test_debug.py (4 matches)\n./coverage/debug.py (2 matches)\n./coverage/cmdline.py (2 matches)\nEnd of matches for \"info_formatter\" in /testbed\n"
+    },
+    {
+     "i": 16,
+     "rec_len": 1166,
+     "got_len": 1166,
+     "got": "[STDOUT]\n\n......                                                                   [100%]\n=============================== warnings summary ===============================\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\n  /testbed/coverage/__init__.py:50: DeprecationWarning: inspect.getargspec() is deprecated since Python 3.0, use inspect.signature() or inspect.getfullargspec()\n    args, varargs, kw, defaults = inspect.getargspec(meth)\n\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 18 warnings in 0.13s \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 17,
+     "rec_len": 828,
+     "got_len": 828,
+     "got": "[STDOUT]\n\n==================================== ERRORS ====================================\n____________________ ERROR collecting tests/test_cmdline.py ____________________\nImportError while importing test module '/testbed/tests/test_cmdline.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/root/.local/share/uv/python/cpython-3.7.9-linux-x86_64-gnu/lib/python3.7/importlib/__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntests/test_cmdline.py:4: in <module>\n    import mock\nE   ModuleNotFoundError: No module named 'mock'\n=========================== short test summary info ============================\nERROR tests/test_cmdline.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.12s \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 18,
+     "rec_len": 140,
+     "got_len": 140,
+     "got": "[STDOUT]\n\ntuple: ['     a: 1', 'longer: 2', '        3']\nset: ['s: a', '   b']\nwrite: ' k0: 0\\n k1: 1\\n'\nempty list: []\nexit=0 \n\n[STDERR]\n\n\n"
+    }
+   ],
+   "t_end": 50.444
+  },
+  "9": {
+   "k": 9,
+   "temperature": 0.8,
+   "role": null,
+   "n_cmds": 25,
+   "code_match": 25,
+   "sha_match": 20,
+   "mismatches": [],
+   "exec_ms": [
+    195.1,
+    134.5,
+    90.8,
+    98.9,
+    343.5,
+    135.1,
+    151.2,
+    120.7,
+    104.7,
+    178.9,
+    228.5,
+    132.1,
+    195.4,
+    795.5,
+    163.5,
+    91.0,
+    128.9,
+    558.4,
+    501.8,
+    465.2,
+    189.1,
+    114.9,
+    462.0,
+    113.1,
+    8.4
+   ],
+   "t_create": 0.02,
+   "sha_mismatches": [
+    {
+     "i": 0,
+     "rec_len": 2725,
+     "got_len": 3066,
+     "got": "[STDOUT]\n\ntotal 160\ndrwxr-xr-x  9 root root   620 Dec 10 00:17 .\ndrwxr-xr-x 18 root root   560 Dec 10 00:17 ..\ndrwxr-xr-x  8 root root   260 Jan 17  2025 .git\n-rw-r--r--  1 root root   394 Jan 17  2025 .hgignore\n-rw-r--r--  1 root root  2280 Jan 17  2025 .hgtags\n-rw-r--r--  1 root root   562 Jan 17  2025 .travis.yml\n-rw-r--r--  1 root root   285 Jan 17  2025 .treerc\ndrwxr-xr-x  4 root root   180 Jan 17  2025 .venv\n-rw-r--r--  1 root root   840 Jan 17  2025 AUTHORS.txt\n-rw-r--r--  1 root root 49889 Jan 17  2025 CHANGES.txt\n-rw-r--r--  1 root root   376 Jan 17  2025 MANIFEST.in\n-rw-r--r--  1 root root  2840 Jan 17  2025 Makefile\n-rw-r--r--  1 root root   417 Jan 17  2025 README.txt\n-rw-r--r--  1 root root  8906 Jan 17  2025 TODO.txt\n-rw-r--r--  1 root root   576 Jan 17  2025 __main__.py\ndrwxr-xr-x  4 root root   720 Dec 10 00:17 coverage\ndrwxr-xr-x  2 root root   160 Jan 17  2025 coverage.egg-info\ndrwxr-xr-x  6 root root   460 Jan 17  2025 doc\n-rw-r--r--  1 root root  3146 Jan 17  2025 howto.txt\n-rw-r--r--  1 root root  9695 Jan 17  2025 igor.py\n-rw-rw-r--  1 root root  1149 Jan 17  2025 install.sh\ndrwxr-xr-x  2 root root   260 Jan 17  2025 lab\n-rw-r--r--  1 root root   629 Jan 17  2025 metacov.ini\n-rw-r--r--  1 root root 10497 Jan 17  2025 pylintrc\nlrwxrwxrwx  1 root root    15 Dec 10 00:17 r2e_tests -> /root/r2e_tests\n-rw-r--r--  1 root root    82 Jan 17  2025 requirements.txt\n-rw-r--r--  1 root root  6264 Jan 17  2025 setup.py\n-rw-r--r--  1 root root   349 Jan 17  2025 test_old.sh\ndrwxr-xr-x  8 root root   920 Jan 17  2025 tests\n-rw-r--r--  1 root root  1296 Jan 17  2025 tox.ini\n-rw-r--r--  1 root root   146 Jan 17  2025 tox_winkits.ini\n./tests/try_execfile.py\n./tests/test_xml.py\n./tests/test_testing.py\n./tests/test_templite.py\n./tests/test_summary.py\n./tests/test_results.py\n./tests/test_python.py\n./tests/test_process.py\n./tests/test_plugins.py\n./tests/test_phystokens.py\n./tests/test_parser.py\n./tests/test_oddball.py\n./tests/test_misc.py\n./tests/test_html.py\n./tests/test_files.py\n./tests/test_farm.py\n./tests/test_execfile.py\n./tests/test_debug.py\n./tests/test_data.py\n./tests/test_coverage.py\n./tests/test_config.py\n./tests/test_concurrency.py\n./tests/test_collector.py\n./tests/test_codeunit.py\n./tests/test_cmdline.py\n./tests/test_backward.py\n./tests/test_arcs.py\n./tests/test_api.py\n./tests/plugin2.py\n./tests/plugin1.py\n./tests/osinfo.py\n./tests/moremodules/othermods/sub/osb.py\n./tests/moremodules/othermods/sub/osa.py\n./tests/moremodules/othermods/sub/__init__.py\n./tests/moremodules/othermods/otherb.py\n./tests/moremodules/othermods/othera.py\n./tests/moremodules/othermods/__init__.py\n./tests/modules/usepkgs.py\n./tests/modules/runmod1.py\n./tests/modules/plugins/another.py\n./tests/modules/plugins/a_plugin.py\n./tests/modules/plugins/__init__.py\n./tests/modules/pkg2/p2b.py\n./tests/modules/pkg2/p2a.py\n./tests/modules/pkg2/__init__.py\n./tests/modules/pkg1/sub/runmod3.py\n./tests/modules/pkg1/sub/ps1a.py\n./tests/modules/pkg1/sub/__main__.py\n./tests/modules/pkg1/sub/__init__.py\n./tests/modules/pkg1/runmod2.py \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 1,
+     "rec_len": 198,
+     "got_len": 198,
+     "got": "Found 8 matches for \"info_formatter\" in /testbed:\n./tests/test_debug.py (4 matches)\n./coverage/debug.py (2 matches)\n./coverage/cmdline.py (2 matches)\nEnd of matches for \"info_formatter\" in /testbed\n"
+    },
+    {
+     "i": 13,
+     "rec_len": 1220,
+     "got_len": 1220,
+     "got": "Error executing command:\n\n[STDOUT]\n\n......                                                                   [100%]\n=============================== warnings summary ===============================\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\ncoverage/__init__.py:50\n  /testbed/coverage/__init__.py:50: DeprecationWarning: inspect.getargspec() is deprecated since Python 3.0, use inspect.signature() or inspect.getfullargspec()\n    args, varargs, kw, defaults = inspect.getargspec(meth)\n\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\ncoverage/__init__.py:51\n  /testbed/coverage/__init__.py:51: DeprecationWarning: `formatargspec` is deprecated since Python 3.5. Use `signature` and the `Signature` object directly\n    argspec = inspect.formatargspec(args[1:], varargs, kw, defaults)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 18 warnings in 0.09s \n\n[STDERR]\n\n/bin/sh: 1: Bad substitution\n"
+    },
+    {
+     "i": 18,
+     "rec_len": 828,
+     "got_len": 828,
+     "got": "[STDOUT]\n\n==================================== ERRORS ====================================\n____________________ ERROR collecting tests/test_cmdline.py ____________________\nImportError while importing test module '/testbed/tests/test_cmdline.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/root/.local/share/uv/python/cpython-3.7.9-linux-x86_64-gnu/lib/python3.7/importlib/__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntests/test_cmdline.py:4: in <module>\n    import mock\nE   ModuleNotFoundError: No module named 'mock'\n=========================== short test summary info ============================\nERROR tests/test_cmdline.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.12s \n\n[STDERR]\n\n\n"
+    },
+    {
+     "i": 19,
+     "rec_len": 522,
+     "got_len": 522,
+     "got": "[STDOUT]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 18 warnings in 0.08s\n--- DIFF ---\ndiff --git a/coverage/debug.py b/coverage/debug.py\nindex 6e7af242..9f2f2ddd 100644\n--- a/coverage/debug.py\n+++ b/coverage/debug.py\n@@ -41,6 +41,9 @@ def info_formatter(info):\n     nicely formatted, ready to print.\n \n     \"\"\"\n+    info = list(info)\n+    if not info:\n+        return\n     label_len = max(len(l) for l, _d in info)\n     for label, data in info:\n         if data == []: \n\n[STDERR]\n\n\n"
+    }
+   ],
+   "t_end": 55.346
+  }
+ },
+ "series": [
+  {
+   "t": 0.0,
+   "Anonymous_kB": 804,
+   "Rss_kB": 4364,
+   "Pss_kB": 2232,
+   "Private_Dirty_kB": 804,
+   "ksm_pages_shared": 0,
+   "ksm_pages_sharing": 0,
+   "ksm_full_scans": 1,
+   "MemAvailable_kB": 256288364,
+   "private_kB": 0,
+   "ksm_saved_kB": 0,
+   "M_kB": 0
+  },
+  {
+   "t": 1.01,
+   "Anonymous_kB": 35928,
+   "Rss_kB": 277628,
+   "Pss_kB": 80571,
+   "Private_Dirty_kB": 43100,
+   "ksm_pages_shared": 91,
+   "ksm_pages_sharing": 1036,
+   "ksm_full_scans": 38,
+   "MemAvailable_kB": 256268992,
+   "private_kB": 35124,
+   "ksm_saved_kB": 4144,
+   "M_kB": 30980
+  },
+  {
+   "t": 2.02,
+   "Anonymous_kB": 207892,
+   "Rss_kB": 1036532,
+   "Pss_kB": 316713,
+   "Private_Dirty_kB": 264080,
+   "ksm_pages_shared": 1234,
+   "ksm_pages_sharing": 11460,
+   "ksm_full_scans": 42,
+   "MemAvailable_kB": 256144064,
+   "private_kB": 207088,
+   "ksm_saved_kB": 45840,
+   "M_kB": 161248
+  },
+  {
+   "t": 3.05,
+   "Anonymous_kB": 222432,
+   "Rss_kB": 1094964,
+   "Pss_kB": 321031,
+   "Private_Dirty_kB": 265284,
+   "ksm_pages_shared": 1371,
+   "ksm_pages_sharing": 13496,
+   "ksm_full_scans": 44,
+   "MemAvailable_kB": 256187956,
+   "private_kB": 221628,
+   "ksm_saved_kB": 53984,
+   "M_kB": 167644
+  },
+  {
+   "t": 4.08,
+   "Anonymous_kB": 233956,
+   "Rss_kB": 1112960,
+   "Pss_kB": 345620,
+   "Private_Dirty_kB": 289940,
+   "ksm_pages_shared": 1348,
+   "ksm_pages_sharing": 11736,
+   "ksm_full_scans": 47,
+   "MemAvailable_kB": 256186944,
+   "private_kB": 233152,
+   "ksm_saved_kB": 46944,
+   "M_kB": 186208
+  },
+  {
+   "t": 5.12,
+   "Anonymous_kB": 297440,
+   "Rss_kB": 1191388,
+   "Pss_kB": 405545,
+   "Private_Dirty_kB": 345536,
+   "ksm_pages_shared": 1429,
+   "ksm_pages_sharing": 12487,
+   "ksm_full_scans": 50,
+   "MemAvailable_kB": 256164564,
+   "private_kB": 296636,
+   "ksm_saved_kB": 49948,
+   "M_kB": 246688
+  },
+  {
+   "t": 6.17,
+   "Anonymous_kB": 429972,
+   "Rss_kB": 1349620,
+   "Pss_kB": 535140,
+   "Private_Dirty_kB": 471548,
+   "ksm_pages_shared": 2127,
+   "ksm_pages_sharing": 13237,
+   "ksm_full_scans": 52,
+   "MemAvailable_kB": 256085828,
+   "private_kB": 429168,
+   "ksm_saved_kB": 52948,
+   "M_kB": 376220
+  },
+  {
+   "t": 7.2,
+   "Anonymous_kB": 456116,
+   "Rss_kB": 1381192,
+   "Pss_kB": 543280,
+   "Private_Dirty_kB": 476536,
+   "ksm_pages_shared": 2876,
+   "ksm_pages_sharing": 17886,
+   "ksm_full_scans": 53,
+   "MemAvailable_kB": 256081060,
+   "private_kB": 455312,
+   "ksm_saved_kB": 71544,
+   "M_kB": 383768
+  },
+  {
+   "t": 8.23,
+   "Anonymous_kB": 465948,
+   "Rss_kB": 1392752,
+   "Pss_kB": 543332,
+   "Private_Dirty_kB": 475576,
+   "ksm_pages_shared": 3197,
+   "ksm_pages_sharing": 21227,
+   "ksm_full_scans": 54,
+   "MemAvailable_kB": 256107112,
+   "private_kB": 465144,
+   "ksm_saved_kB": 84908,
+   "M_kB": 380236
+  },
+  {
+   "t": 9.27,
+   "Anonymous_kB": 485132,
+   "Rss_kB": 1425472,
+   "Pss_kB": 573845,
+   "Private_Dirty_kB": 503968,
+   "ksm_pages_shared": 3062,
+   "ksm_pages_sharing": 20110,
+   "ksm_full_scans": 56,
+   "MemAvailable_kB": 256109128,
+   "private_kB": 484328,
+   "ksm_saved_kB": 80440,
+   "M_kB": 403888
+  },
+  {
+   "t": 10.32,
+   "Anonymous_kB": 486336,
+   "Rss_kB": 1439416,
+   "Pss_kB": 578278,
+   "Private_Dirty_kB": 502176,
+   "ksm_pages_shared": 3137,
+   "ksm_pages_sharing": 20872,
+   "ksm_full_scans": 57,
+   "MemAvailable_kB": 256136528,
+   "private_kB": 485532,
+   "ksm_saved_kB": 83488,
+   "M_kB": 402044
+  },
+  {
+   "t": 11.36,
+   "Anonymous_kB": 504300,
+   "Rss_kB": 1461112,
+   "Pss_kB": 592890,
+   "Private_Dirty_kB": 516552,
+   "ksm_pages_shared": 3134,
+   "ksm_pages_sharing": 21263,
+   "ksm_full_scans": 58,
+   "MemAvailable_kB": 256143624,
+   "private_kB": 503496,
+   "ksm_saved_kB": 85052,
+   "M_kB": 418444
+  },
+  {
+   "t": 12.4,
+   "Anonymous_kB": 505688,
+   "Rss_kB": 1471764,
+   "Pss_kB": 601995,
+   "Private_Dirty_kB": 524676,
+   "ksm_pages_shared": 3240,
+   "ksm_pages_sharing": 21599,
+   "ksm_full_scans": 59,
+   "MemAvailable_kB": 256157504,
+   "private_kB": 504884,
+   "ksm_saved_kB": 86396,
+   "M_kB": 418488
+  },
+  {
+   "t": 13.45,
+   "Anonymous_kB": 506768,
+   "Rss_kB": 1481176,
+   "Pss_kB": 606354,
+   "Private_Dirty_kB": 528392,
+   "ksm_pages_shared": 3270,
+   "ksm_pages_sharing": 20774,
+   "ksm_full_scans": 60,
+   "MemAvailable_kB": 256169204,
+   "private_kB": 505964,
+   "ksm_saved_kB": 83096,
+   "M_kB": 422868
+  },
+  {
+   "t": 14.5,
+   "Anonymous_kB": 520272,
+   "Rss_kB": 1506292,
+   "Pss_kB": 625072,
+   "Private_Dirty_kB": 545640,
+   "ksm_pages_shared": 3209,
+   "ksm_pages_sharing": 19674,
+   "ksm_full_scans": 62,
+   "MemAvailable_kB": 256165868,
+   "private_kB": 519468,
+   "ksm_saved_kB": 78696,
+   "M_kB": 440772
+  },
+  {
+   "t": 15.55,
+   "Anonymous_kB": 521388,
+   "Rss_kB": 1514628,
+   "Pss_kB": 628179,
+   "Private_Dirty_kB": 548304,
+   "ksm_pages_shared": 3282,
+   "ksm_pages_sharing": 22032,
+   "ksm_full_scans": 63,
+   "MemAvailable_kB": 256186312,
+   "private_kB": 520584,
+   "ksm_saved_kB": 88128,
+   "M_kB": 432456
+  },
+  {
+   "t": 16.59,
+   "Anonymous_kB": 534460,
+   "Rss_kB": 1537120,
+   "Pss_kB": 641132,
+   "Private_Dirty_kB": 557332,
+   "ksm_pages_shared": 3220,
+   "ksm_pages_sharing": 20656,
+   "ksm_full_scans": 64,
+   "MemAvailable_kB": 256195636,
+   "private_kB": 533656,
+   "ksm_saved_kB": 82624,
+   "M_kB": 451032
+  },
+  {
+   "t": 17.64,
+   "Anonymous_kB": 535440,
+   "Rss_kB": 1541872,
+   "Pss_kB": 637892,
+   "Private_Dirty_kB": 551524,
+   "ksm_pages_shared": 3891,
+   "ksm_pages_sharing": 21512,
+   "ksm_full_scans": 65,
+   "MemAvailable_kB": 256207424,
+   "private_kB": 534636,
+   "ksm_saved_kB": 86048,
+   "M_kB": 448588
+  },
+  {
+   "t": 18.68,
+   "Anonymous_kB": 541172,
+   "Rss_kB": 1551888,
+   "Pss_kB": 650725,
+   "Private_Dirty_kB": 565160,
+   "ksm_pages_shared": 3666,
+   "ksm_pages_sharing": 21827,
+   "ksm_full_scans": 66,
+   "MemAvailable_kB": 256221832,
+   "private_kB": 540368,
+   "ksm_saved_kB": 87308,
+   "M_kB": 453060
+  },
+  {
+   "t": 19.72,
+   "Anonymous_kB": 549112,
+   "Rss_kB": 1579224,
+   "Pss_kB": 656183,
+   "Private_Dirty_kB": 563636,
+   "ksm_pages_shared": 3688,
+   "ksm_pages_sharing": 21557,
+   "ksm_full_scans": 68,
+   "MemAvailable_kB": 256239228,
+   "private_kB": 548308,
+   "ksm_saved_kB": 86228,
+   "M_kB": 462080
+  },
+  {
+   "t": 20.77,
+   "Anonymous_kB": 572760,
+   "Rss_kB": 1611356,
+   "Pss_kB": 671843,
+   "Private_Dirty_kB": 578020,
+   "ksm_pages_shared": 3746,
+   "ksm_pages_sharing": 21619,
+   "ksm_full_scans": 69,
+   "MemAvailable_kB": 256249884,
+   "private_kB": 571956,
+   "ksm_saved_kB": 86476,
+   "M_kB": 485480
+  },
+  {
+   "t": 21.82,
+   "Anonymous_kB": 628744,
+   "Rss_kB": 1692560,
+   "Pss_kB": 755031,
+   "Private_Dirty_kB": 661520,
+   "ksm_pages_shared": 3717,
+   "ksm_pages_sharing": 22337,
+   "ksm_full_scans": 70,
+   "MemAvailable_kB": 256204456,
+   "private_kB": 627940,
+   "ksm_saved_kB": 89348,
+   "M_kB": 538592
+  },
+  {
+   "t": 22.88,
+   "Anonymous_kB": 622428,
+   "Rss_kB": 1756900,
+   "Pss_kB": 852973,
+   "Private_Dirty_kB": 755760,
+   "ksm_pages_shared": 3608,
+   "ksm_pages_sharing": 21890,
+   "ksm_full_scans": 71,
+   "MemAvailable_kB": 256203332,
+   "private_kB": 621624,
+   "ksm_saved_kB": 87560,
+   "M_kB": 534064
+  },
+  {
+   "t": 23.93,
+   "Anonymous_kB": 622660,
+   "Rss_kB": 1757368,
+   "Pss_kB": 835639,
+   "Private_Dirty_kB": 736284,
+   "ksm_pages_shared": 4019,
+   "ksm_pages_sharing": 22115,
+   "ksm_full_scans": 72,
+   "MemAvailable_kB": 256239012,
+   "private_kB": 621856,
+   "ksm_saved_kB": 88460,
+   "M_kB": 533396
+  },
+  {
+   "t": 24.99,
+   "Anonymous_kB": 632096,
+   "Rss_kB": 1804592,
+   "Pss_kB": 855134,
+   "Private_Dirty_kB": 753248,
+   "ksm_pages_shared": 3838,
+   "ksm_pages_sharing": 23482,
+   "ksm_full_scans": 73,
+   "MemAvailable_kB": 256243016,
+   "private_kB": 631292,
+   "ksm_saved_kB": 93928,
+   "M_kB": 537364
+  },
+  {
+   "t": 26.04,
+   "Anonymous_kB": 647564,
+   "Rss_kB": 1826772,
+   "Pss_kB": 862414,
+   "Private_Dirty_kB": 759812,
+   "ksm_pages_shared": 3965,
+   "ksm_pages_sharing": 22454,
+   "ksm_full_scans": 74,
+   "MemAvailable_kB": 256234916,
+   "private_kB": 646760,
+   "ksm_saved_kB": 89816,
+   "M_kB": 556944
+  },
+  {
+   "t": 27.08,
+   "Anonymous_kB": 650984,
+   "Rss_kB": 1839792,
+   "Pss_kB": 866516,
+   "Private_Dirty_kB": 763704,
+   "ksm_pages_shared": 4048,
+   "ksm_pages_sharing": 23772,
+   "ksm_full_scans": 75,
+   "MemAvailable_kB": 256241424,
+   "private_kB": 650180,
+   "ksm_saved_kB": 95088,
+   "M_kB": 555092
+  },
+  {
+   "t": 28.13,
+   "Anonymous_kB": 609556,
+   "Rss_kB": 1731800,
+   "Pss_kB": 830286,
+   "Private_Dirty_kB": 728084,
+   "ksm_pages_shared": 4101,
+   "ksm_pages_sharing": 21789,
+   "ksm_full_scans": 76,
+   "MemAvailable_kB": 256268800,
+   "private_kB": 608752,
+   "ksm_saved_kB": 87156,
+   "M_kB": 521596
+  },
+  {
+   "t": 29.19,
+   "Anonymous_kB": 576708,
+   "Rss_kB": 1644656,
+   "Pss_kB": 806456,
+   "Private_Dirty_kB": 706476,
+   "ksm_pages_shared": 3821,
+   "ksm_pages_sharing": 18792,
+   "ksm_full_scans": 77,
+   "MemAvailable_kB": 256278916,
+   "private_kB": 575904,
+   "ksm_saved_kB": 75168,
+   "M_kB": 500736
+  },
+  {
+   "t": 30.23,
+   "Anonymous_kB": 492932,
+   "Rss_kB": 1423820,
+   "Pss_kB": 731484,
+   "Private_Dirty_kB": 634688,
+   "ksm_pages_shared": 3740,
+   "ksm_pages_sharing": 15925,
+   "ksm_full_scans": 78,
+   "MemAvailable_kB": 256348636,
+   "private_kB": 492128,
+   "ksm_saved_kB": 63700,
+   "M_kB": 428428
+  },
+  {
+   "t": 31.27,
+   "Anonymous_kB": 510148,
+   "Rss_kB": 1447768,
+   "Pss_kB": 750667,
+   "Private_Dirty_kB": 654840,
+   "ksm_pages_shared": 3686,
+   "ksm_pages_sharing": 16184,
+   "ksm_full_scans": 79,
+   "MemAvailable_kB": 256341516,
+   "private_kB": 509344,
+   "ksm_saved_kB": 64736,
+   "M_kB": 444608
+  },
+  {
+   "t": 32.31,
+   "Anonymous_kB": 510784,
+   "Rss_kB": 1451148,
+   "Pss_kB": 738878,
+   "Private_Dirty_kB": 641380,
+   "ksm_pages_shared": 3695,
+   "ksm_pages_sharing": 17297,
+   "ksm_full_scans": 80,
+   "MemAvailable_kB": 256369352,
+   "private_kB": 509980,
+   "ksm_saved_kB": 69188,
+   "M_kB": 440792
+  },
+  {
+   "t": 33.35,
+   "Anonymous_kB": 522228,
+   "Rss_kB": 1465764,
+   "Pss_kB": 758443,
+   "Private_Dirty_kB": 661348,
+   "ksm_pages_shared": 3561,
+   "ksm_pages_sharing": 16647,
+   "ksm_full_scans": 81,
+   "MemAvailable_kB": 256375744,
+   "private_kB": 521424,
+   "ksm_saved_kB": 66588,
+   "M_kB": 454836
+  },
+  {
+   "t": 34.4,
+   "Anonymous_kB": 480132,
+   "Rss_kB": 1359944,
+   "Pss_kB": 717253,
+   "Private_Dirty_kB": 620740,
+   "ksm_pages_shared": 3530,
+   "ksm_pages_sharing": 17001,
+   "ksm_full_scans": 83,
+   "MemAvailable_kB": 256417144,
+   "private_kB": 479328,
+   "ksm_saved_kB": 68004,
+   "M_kB": 411324
+  },
+  {
+   "t": 35.45,
+   "Anonymous_kB": 390820,
+   "Rss_kB": 1118432,
+   "Pss_kB": 624001,
+   "Private_Dirty_kB": 530112,
+   "ksm_pages_shared": 3504,
+   "ksm_pages_sharing": 14597,
+   "ksm_full_scans": 84,
+   "MemAvailable_kB": 256510748,
+   "private_kB": 390016,
+   "ksm_saved_kB": 58388,
+   "M_kB": 331628
+  },
+  {
+   "t": 36.49,
+   "Anonymous_kB": 391512,
+   "Rss_kB": 1124200,
+   "Pss_kB": 634391,
+   "Private_Dirty_kB": 541584,
+   "ksm_pages_shared": 3367,
+   "ksm_pages_sharing": 11272,
+   "ksm_full_scans": 86,
+   "MemAvailable_kB": 256531224,
+   "private_kB": 390708,
+   "ksm_saved_kB": 45088,
+   "M_kB": 345620
+  },
+  {
+   "t": 37.53,
+   "Anonymous_kB": 391580,
+   "Rss_kB": 1124216,
+   "Pss_kB": 627777,
+   "Private_Dirty_kB": 534152,
+   "ksm_pages_shared": 3417,
+   "ksm_pages_sharing": 12441,
+   "ksm_full_scans": 87,
+   "MemAvailable_kB": 256542156,
+   "private_kB": 390776,
+   "ksm_saved_kB": 49764,
+   "M_kB": 341012
+  },
+  {
+   "t": 38.58,
+   "Anonymous_kB": 392048,
+   "Rss_kB": 1129692,
+   "Pss_kB": 630970,
+   "Private_Dirty_kB": 537540,
+   "ksm_pages_shared": 3442,
+   "ksm_pages_sharing": 12214,
+   "ksm_full_scans": 89,
+   "MemAvailable_kB": 256540692,
+   "private_kB": 391244,
+   "ksm_saved_kB": 48856,
+   "M_kB": 342388
+  },
+  {
+   "t": 39.6,
+   "Anonymous_kB": 300408,
+   "Rss_kB": 903528,
+   "Pss_kB": 550096,
+   "Private_Dirty_kB": 458892,
+   "ksm_pages_shared": 3261,
+   "ksm_pages_sharing": 8773,
+   "ksm_full_scans": 91,
+   "MemAvailable_kB": 256623660,
+   "private_kB": 299604,
+   "ksm_saved_kB": 35092,
+   "M_kB": 264512
+  },
+  {
+   "t": 40.63,
+   "Anonymous_kB": 255004,
+   "Rss_kB": 714008,
+   "Pss_kB": 428558,
+   "Private_Dirty_kB": 343600,
+   "ksm_pages_shared": 3123,
+   "ksm_pages_sharing": 7702,
+   "ksm_full_scans": 93,
+   "MemAvailable_kB": 256690416,
+   "private_kB": 254200,
+   "ksm_saved_kB": 30808,
+   "M_kB": 223392
+  },
+  {
+   "t": 41.66,
+   "Anonymous_kB": 255584,
+   "Rss_kB": 714704,
+   "Pss_kB": 428919,
+   "Private_Dirty_kB": 343916,
+   "ksm_pages_shared": 2931,
+   "ksm_pages_sharing": 6364,
+   "ksm_full_scans": 95,
+   "MemAvailable_kB": 256716140,
+   "private_kB": 254780,
+   "ksm_saved_kB": 25456,
+   "M_kB": 229324
+  },
+  {
+   "t": 42.68,
+   "Anonymous_kB": 182832,
+   "Rss_kB": 460068,
+   "Pss_kB": 244128,
+   "Private_Dirty_kB": 166792,
+   "ksm_pages_shared": 2784,
+   "ksm_pages_sharing": 5461,
+   "ksm_full_scans": 98,
+   "MemAvailable_kB": 256788128,
+   "private_kB": 182028,
+   "ksm_saved_kB": 21844,
+   "M_kB": 160184
+  },
+  {
+   "t": 43.71,
+   "Anonymous_kB": 182856,
+   "Rss_kB": 460068,
+   "Pss_kB": 244952,
+   "Private_Dirty_kB": 167600,
+   "ksm_pages_shared": 2765,
+   "ksm_pages_sharing": 5252,
+   "ksm_full_scans": 101,
+   "MemAvailable_kB": 256786396,
+   "private_kB": 182052,
+   "ksm_saved_kB": 21008,
+   "M_kB": 161044
+  },
+  {
+   "t": 44.73,
+   "Anonymous_kB": 138316,
+   "Rss_kB": 347868,
+   "Pss_kB": 205724,
+   "Private_Dirty_kB": 131000,
+   "ksm_pages_shared": 2599,
+   "ksm_pages_sharing": 3394,
+   "ksm_full_scans": 105,
+   "MemAvailable_kB": 256838564,
+   "private_kB": 137512,
+   "ksm_saved_kB": 13576,
+   "M_kB": 123936
+  },
+  {
+   "t": 45.74,
+   "Anonymous_kB": 138316,
+   "Rss_kB": 347868,
+   "Pss_kB": 205724,
+   "Private_Dirty_kB": 131000,
+   "ksm_pages_shared": 2599,
+   "ksm_pages_sharing": 3394,
+   "ksm_full_scans": 109,
+   "MemAvailable_kB": 256848648,
+   "private_kB": 137512,
+   "ksm_saved_kB": 13576,
+   "M_kB": 123936
+  },
+  {
+   "t": 46.76,
+   "Anonymous_kB": 93920,
+   "Rss_kB": 232660,
+   "Pss_kB": 157996,
+   "Private_Dirty_kB": 86440,
+   "ksm_pages_shared": 2350,
+   "ksm_pages_sharing": 1714,
+   "ksm_full_scans": 114,
+   "MemAvailable_kB": 256923208,
+   "private_kB": 93116,
+   "ksm_saved_kB": 6856,
+   "M_kB": 86260
+  },
+  {
+   "t": 47.77,
+   "Anonymous_kB": 94020,
+   "Rss_kB": 232724,
+   "Pss_kB": 159234,
+   "Private_Dirty_kB": 88228,
+   "ksm_pages_shared": 2247,
+   "ksm_pages_sharing": 1432,
+   "ksm_full_scans": 121,
+   "MemAvailable_kB": 256933984,
+   "private_kB": 93216,
+   "ksm_saved_kB": 5728,
+   "M_kB": 87488
+  },
+  {
+   "t": 48.78,
+   "Anonymous_kB": 94156,
+   "Rss_kB": 232740,
+   "Pss_kB": 159420,
+   "Private_Dirty_kB": 88532,
+   "ksm_pages_shared": 2129,
+   "ksm_pages_sharing": 1436,
+   "ksm_full_scans": 128,
+   "MemAvailable_kB": 256931376,
+   "private_kB": 93352,
+   "ksm_saved_kB": 5744,
+   "M_kB": 87608
+  },
+  {
+   "t": 49.79,
+   "Anonymous_kB": 94136,
+   "Rss_kB": 232720,
+   "Pss_kB": 158096,
+   "Private_Dirty_kB": 86588,
+   "ksm_pages_shared": 2139,
+   "ksm_pages_sharing": 1723,
+   "ksm_full_scans": 134,
+   "MemAvailable_kB": 256932308,
+   "private_kB": 93332,
+   "ksm_saved_kB": 6892,
+   "M_kB": 86440
+  },
+  {
+   "t": 50.81,
+   "Anonymous_kB": 49464,
+   "Rss_kB": 120992,
+   "Pss_kB": 117548,
+   "Private_Dirty_kB": 116004,
+   "ksm_pages_shared": 1653,
+   "ksm_pages_sharing": 297,
+   "ksm_full_scans": 142,
+   "MemAvailable_kB": 256983276,
+   "private_kB": 48660,
+   "ksm_saved_kB": 1188,
+   "M_kB": 47472
+  },
+  {
+   "t": 51.81,
+   "Anonymous_kB": 49440,
+   "Rss_kB": 120968,
+   "Pss_kB": 117524,
+   "Private_Dirty_kB": 115980,
+   "ksm_pages_shared": 1653,
+   "ksm_pages_sharing": 297,
+   "ksm_full_scans": 154,
+   "MemAvailable_kB": 256983780,
+   "private_kB": 48636,
+   "ksm_saved_kB": 1188,
+   "M_kB": 47448
+  },
+  {
+   "t": 52.82,
+   "Anonymous_kB": 49428,
+   "Rss_kB": 120952,
+   "Pss_kB": 117833,
+   "Private_Dirty_kB": 116300,
+   "ksm_pages_shared": 1632,
+   "ksm_pages_sharing": 297,
+   "ksm_full_scans": 166,
+   "MemAvailable_kB": 256987120,
+   "private_kB": 48624,
+   "ksm_saved_kB": 1188,
+   "M_kB": 47436
+  },
+  {
+   "t": 53.82,
+   "Anonymous_kB": 49428,
+   "Rss_kB": 120952,
+   "Pss_kB": 117620,
+   "Private_Dirty_kB": 116088,
+   "ksm_pages_shared": 1335,
+   "ksm_pages_sharing": 269,
+   "ksm_full_scans": 177,
+   "MemAvailable_kB": 257002960,
+   "private_kB": 48624,
+   "ksm_saved_kB": 1076,
+   "M_kB": 47548
+  },
+  {
+   "t": 54.83,
+   "Anonymous_kB": 49404,
+   "Rss_kB": 120928,
+   "Pss_kB": 117597,
+   "Private_Dirty_kB": 116064,
+   "ksm_pages_shared": 1335,
+   "ksm_pages_sharing": 269,
+   "ksm_full_scans": 189,
+   "MemAvailable_kB": 257004220,
+   "private_kB": 48600,
+   "ksm_saved_kB": 1076,
+   "M_kB": 47524
+  },
+  {
+   "t": 55.83,
+   "Anonymous_kB": 2648,
+   "Rss_kB": 6400,
+   "Pss_kB": 4144,
+   "Private_Dirty_kB": 2648,
+   "ksm_pages_shared": 0,
+   "ksm_pages_sharing": 0,
+   "ksm_full_scans": 196,
+   "MemAvailable_kB": 257058368,
+   "private_kB": 1844,
+   "ksm_saved_kB": 0,
+   "M_kB": 1844
+  },
+  {
+   "t": 56.83,
+   "Anonymous_kB": 2636,
+   "Rss_kB": 6388,
+   "Pss_kB": 4132,
+   "Private_Dirty_kB": 2636,
+   "ksm_pages_shared": 0,
+   "ksm_pages_sharing": 0,
+   "ksm_full_scans": 196,
+   "MemAvailable_kB": 257061624,
+   "private_kB": 1832,
+   "ksm_saved_kB": 0,
+   "M_kB": 1832
+  },
+  {
+   "t": 57.84,
+   "Anonymous_kB": 2624,
+   "Rss_kB": 6376,
+   "Pss_kB": 4120,
+   "Private_Dirty_kB": 2624,
+   "ksm_pages_shared": 0,
+   "ksm_pages_sharing": 0,
+   "ksm_full_scans": 196,
+   "MemAvailable_kB": 257062964,
+   "private_kB": 1820,
+   "ksm_saved_kB": 0,
+   "M_kB": 1820
+  },
+  {
+   "t": 58.84,
+   "Anonymous_kB": 2612,
+   "Rss_kB": 6364,
+   "Pss_kB": 4108,
+   "Private_Dirty_kB": 2612,
+   "ksm_pages_shared": 0,
+   "ksm_pages_sharing": 0,
+   "ksm_full_scans": 196,
+   "MemAvailable_kB": 257071936,
+   "private_kB": 1808,
+   "ksm_saved_kB": 0,
+   "M_kB": 1808
+  },
+  {
+   "t": 59.84,
+   "Anonymous_kB": 2612,
+   "Rss_kB": 6364,
+   "Pss_kB": 4109,
+   "Private_Dirty_kB": 2612,
+   "ksm_pages_shared": 0,
+   "ksm_pages_sharing": 0,
+   "ksm_full_scans": 196,
+   "MemAvailable_kB": 257073376,
+   "private_kB": 1808,
+   "ksm_saved_kB": 0,
+   "M_kB": 1808
+  }
+ ]
+}
